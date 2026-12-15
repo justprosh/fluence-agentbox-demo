@@ -1,12 +1,12 @@
 /*
  * Pult design system as plain CSS, for prototypes.
  * Source: @fluencelabs/ui 0.1.44 (styles/theme.css, typography.css, fonts.css,
- * primitives/button.tsx, badge.tsx, input.tsx, segmented-control.tsx) and the
- * Agentbox widgets of the console. Values are copied, not approximated.
+ * primitives/button.tsx, badge.tsx, input.tsx, segmented-control.tsx, switch.tsx,
+ * textarea.tsx) and the Agentbox widgets of the console.
  *
  * Rules the console keeps:
- *  - two weights only: 500 everywhere, 600 for display/* and heading/*; no 400
- *  - sizes from the scale only: 38 27 25 20 18 15 | 16 14 12 11 9 — no half pixels
+ *  - two weights only: 500 everywhere, 600 for display/* and heading/*; no regular sans
+ *  - sizes from the scale only: 27 20 18 15 | 16 14 12 11 — no half pixels
  *  - panels are filled, not outlined: a card is #191c2c on #0e101a with no border
  *  - selection is a 1px inset brand ring on the same fill
  *  - Roboto Mono only for codes, commands and versions
@@ -26,11 +26,11 @@
   /* surfaces */
   --surface-app: #0e101a;
   --surface-panel: #191c2c;        /* card */
-  --surface-panel-hover: #23263a;  /* secondary, pill button */
+  --surface-panel-hover: #222539;  /* secondary, pill button */
   --surface-soft: #303348;         /* muted, segmented track */
   --surface-inset: #151724;        /* code well */
   --divider-subtle: #26293c;
-  --shell-border: #23263a;
+  --shell-border: #1f2131;
   --border-strong: #303348;
 
   /* text */
@@ -75,13 +75,17 @@
   --control-padding-x: 15px;
   --shadow-control: 0 1px 1px 0 rgb(82 88 102 / 0.06);
 
-  /* motion */
-  --duration-fast: 100ms;
-  --duration-base: 150ms;
+  /* motion — Emil Kowalski (animations.dev) easing & <260ms snappy UI tokens */
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-default: var(--ease-out-quart);
+  --ease-out: var(--ease-out-quint);
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
   --duration-slow: 200ms;
-  --duration-page: 300ms;
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-disclosure: 220ms;
+  --duration-page: 200ms;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -107,10 +111,9 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--font-mono); }
 .muted { color: var(--fg-muted); }
 
-/* ---- type: one class per Console Design System text style ---- */
-.t-display-xl  { font-size: 38px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+/* ---- type: Console Design System text scale ---- */
 .t-heading-xl  { font-size: 27px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; } /* page title */
-.t-heading-lg  { font-size: 25px; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.t-heading-lg  { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
 .t-heading-md  { font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
 .t-heading-sm  { font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; } /* section title */
 .t-heading-xs  { font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; } /* card title */
@@ -128,11 +131,14 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 1px solid transparent; background: none; cursor: pointer; white-space: nowrap;
   text-decoration: none; user-select: none; outline: none;
-  transition: background-color var(--duration-base) var(--ease-default),
-    border-color var(--duration-base) var(--ease-default),
-    color var(--duration-base) var(--ease-default),
-    box-shadow var(--duration-base) var(--ease-default);
+  transition:
+    transform var(--duration-fast) var(--ease-out-quint),
+    background-color var(--duration-base) var(--ease-out-quint),
+    border-color var(--duration-base) var(--ease-out-quint),
+    color var(--duration-base) var(--ease-out-quint),
+    box-shadow var(--duration-base) var(--ease-out-quint);
 }
+.btn:not([disabled]):not([aria-disabled="true"]):not(.is-locked):active { transform: scale(0.98); }
 .btn:focus-visible { box-shadow: 0 0 0 2px rgb(45 104 255 / 0.4); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
 .btn svg { width: 16px; height: 16px; flex: none; }
@@ -140,7 +146,7 @@ button { font: inherit; color: inherit; }
 /* size=form: the page's main action */
 .btn-form { height: var(--height-action); border-radius: var(--radius-control); padding: 0 24px; font-size: 14px; letter-spacing: -0.006em; }
 /* size=pill: toolbar and chip actions */
-.btn-pill { height: 40px; border-radius: var(--radius-pill); padding: 0 16px; gap: 6px; font-size: 12px; letter-spacing: -0.006em; }
+.btn-pill { height: 40px; border-radius: var(--radius-pill); padding: 0 var(--control-padding-x); gap: var(--control-gap); font-size: 12px; letter-spacing: -0.006em; }
 /* size=sm: inline row actions */
 .btn-sm { height: 28px; border-radius: var(--radius-soft); padding: 0 10px; gap: 4px; font-size: 12px; }
 .btn-sm svg { width: 14px; height: 14px; }
@@ -155,33 +161,80 @@ button { font: inherit; color: inherit; }
 .btn-action:hover { background: var(--surface-soft); }
 
 /* tool pill: a pill action that latches */
-.tool-pill[aria-pressed="true"] { background: var(--surface-panel); box-shadow: inset 0 0 0 1px var(--primary); }
+.tool-pill[aria-pressed="true"],
+.tool-pill[aria-checked="true"] {
+  background: var(--surface-panel);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.tool-pill.is-locked { pointer-events: none; opacity: 1; }
 
-.link { color: var(--fg-muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; font-size: 12px; letter-spacing: -0.006em; transition: color var(--duration-base) var(--ease-default); }
+.link {
+  color: var(--fg-muted); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: none; font-size: 12px; letter-spacing: -0.006em;
+  transition: color var(--duration-base) var(--ease-out-quint);
+}
 .link:hover { color: var(--foreground); }
 .link:focus-visible { outline: 2px solid rgb(45 104 255 / 0.4); outline-offset: 3px; border-radius: 4px; }
 
 /* ---- option card: a radio that looks like a card ---- */
 .option {
-  display: flex; flex-direction: column; gap: 6px; min-height: 84px; padding: 20px; text-align: left;
-  background: var(--surface-panel); border: 0; border-radius: var(--radius-control); cursor: pointer; outline: none;
-  transition: box-shadow var(--duration-base) var(--ease-default), background-color var(--duration-base) var(--ease-default);
+  display: flex; flex-direction: column; gap: 6px; min-height: 80px; padding: 18px 20px; text-align: left;
+  background: var(--surface-panel); border: 0; border-radius: var(--radius-card); cursor: pointer; outline: none;
+  transition:
+    transform var(--duration-fast) var(--ease-out-quint),
+    box-shadow var(--duration-base) var(--ease-out-quint),
+    background-color var(--duration-base) var(--ease-out-quint);
 }
 .option:hover { background: var(--surface-panel-hover); }
+.option:active { transform: scale(0.98); }
 .option[aria-checked="true"] { background: var(--surface-panel); box-shadow: inset 0 0 0 1px var(--primary); }
 .option:focus-visible { box-shadow: inset 0 0 0 1px var(--primary), 0 0 0 2px rgb(45 104 255 / 0.4); }
 .option-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
 
-/* ---- segmented control ---- */
-.segmented { display: flex; height: var(--height-control-shell); padding: var(--control-gap); border-radius: var(--radius-control); background: var(--surface-soft); }
-.segmented button {
-  flex: 1; height: var(--height-action); border: 0; border-radius: var(--radius-control); background: none; cursor: pointer; outline: none;
-  font-size: 14px; letter-spacing: -0.006em; color: var(--foreground);
-  transition: background-color var(--duration-base) var(--ease-default);
+/* ---- segmented control (with optional sliding .seg-thumb) ---- */
+.segmented {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count, 2), minmax(0, 1fr));
+  height: var(--height-control-shell);
+  padding: var(--control-gap);
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
 }
-.segmented button:hover { background: var(--surface-panel-hover); }
-.segmented button[aria-checked="true"] { background: var(--surface-panel); }
+.seg-thumb {
+  position: absolute;
+  top: var(--control-gap);
+  bottom: var(--control-gap);
+  left: var(--control-gap);
+  width: calc((100% - (var(--control-gap) * 2)) / var(--count, 2));
+  border-radius: var(--radius-control);
+  background: var(--surface-panel);
+  box-shadow: var(--shadow-control);
+  pointer-events: none;
+  transform: translateX(calc(var(--idx, 0) * 100%));
+  transition: transform var(--duration-slow) var(--ease-out-quint);
+  will-change: transform;
+}
+.segmented button {
+  position: relative;
+  z-index: 1;
+  height: var(--height-action); border: 0; border-radius: var(--radius-control); background: none; cursor: pointer; outline: none;
+  font-size: 14px; letter-spacing: -0.006em; color: var(--fg-muted);
+  transition:
+    color var(--duration-base) var(--ease-out-quint),
+    background-color var(--duration-base) var(--ease-out-quint);
+}
+.segmented button:hover { color: var(--foreground); }
+.segmented:not(.has-thumb) button:hover { background: var(--surface-panel-hover); }
+.segmented button[aria-checked="true"] { color: var(--foreground); }
+.segmented:not(.has-thumb) button[aria-checked="true"] { background: var(--surface-panel); }
 .segmented button:focus-visible { box-shadow: 0 0 0 2px rgb(45 104 255 / 0.4); }
+
+/* ---- segmented control, compact: 40px shell ---- */
+.segmented-sm { --control-gap: 3px; height: 40px; padding: 3px; border-radius: 12px; }
+.segmented-sm .seg-thumb { border-radius: var(--radius-soft); }
+.segmented-sm button { height: 34px; padding: 0 12px; border-radius: var(--radius-soft); font-size: 12px; }
 
 /* ---- tag ---- */
 .tag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-pill); font-size: 12px; letter-spacing: -0.006em; white-space: nowrap; }
@@ -197,20 +250,78 @@ button { font: inherit; color: inherit; }
   width: 100%; height: var(--height-action); padding: 0 18px; border-radius: var(--radius-control);
   border: 1px solid transparent; background: var(--surface-panel); color: var(--foreground); outline: none;
   font: 500 14px/1.4 var(--font-sans); letter-spacing: -0.006em; caret-color: var(--primary);
-  transition: border-color var(--duration-base) var(--ease-default), box-shadow var(--duration-base) var(--ease-default);
+  transition: border-color var(--duration-base) var(--ease-out-quint), box-shadow var(--duration-base) var(--ease-out-quint);
 }
 .input::placeholder { color: var(--fg-muted); }
-.input:focus-visible { border-color: var(--primary); }
+.input:focus-visible { border-color: rgb(45 104 255 / 0.8); }
 
-/* ---- brand bubble ---- */
+/* ---- input, variant=pill (primitives/input.tsx): 40px, pill radius ---- */
+.input-pill { height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); font-size: 12px; box-shadow: var(--shadow-control); }
+.input-pill::placeholder { color: var(--fg-subtle); }
+
+/* ---- textarea (primitives/textarea.tsx) ---- */
+.textarea {
+  display: block; width: 100%; min-height: 88px; padding: 14px 16px; border-radius: var(--radius-control);
+  border: 1px solid var(--surface-panel); background: var(--surface-panel); color: var(--foreground); outline: none; resize: vertical;
+  font: 500 12px/1.6 var(--font-sans); letter-spacing: -0.006em; caret-color: var(--primary);
+  transition: border-color var(--duration-base) var(--ease-out-quint);
+}
+.textarea::placeholder { color: var(--fg-muted); }
+.textarea:focus-visible { border-color: rgb(45 104 255 / 0.8); }
+.textarea.mono { font-family: var(--font-mono); }
+
+/* fields inside a card use the inset surface & strong border */
+.card .input, .card .textarea { background: var(--surface-inset); border: 1px solid var(--border-strong); }
+.card .input:focus-visible, .card .textarea:focus-visible { border-color: rgb(45 104 255 / 0.8); }
+.input.mono, .textarea.mono { font-family: var(--font-mono); }
+
+/* ---- switch (primitives/switch.tsx): 40x24 track, 20px thumb, 16px travel ---- */
+.switch {
+  position: relative; display: inline-flex; align-items: center; flex: none;
+  width: 40px; height: 24px; padding: 2px; border: 0; border-radius: var(--radius-pill);
+  background: var(--surface-soft); cursor: pointer; outline: none;
+  transition: background-color var(--duration-base) var(--ease-out-quint);
+}
+.switch:empty::after,
+.switch-knob {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--shadow-control);
+  transition: transform var(--duration-base) var(--ease-out-quint);
+}
+.switch.on,
+.switch[aria-checked="true"] { background: var(--primary); }
+.switch.on:empty::after,
+.switch[aria-checked="true"]:empty::after,
+.switch.on .switch-knob,
+.switch[aria-checked="true"] .switch-knob { transform: translateX(16px); }
+.switch:focus-visible { box-shadow: 0 0 0 2px rgb(45 104 255 / 0.4); }
+.switch[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- brand bubble & overlapping stack ---- */
 .bubble { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; flex: none; background: var(--surface-soft); color: var(--foreground); }
 .bubble svg { width: 16px; height: 16px; }
 .bubble-sm { width: 28px; height: 28px; }
 .bubble-sm svg { width: 14px; height: 14px; }
 .bubble-claude { background: var(--claude-soft); color: var(--claude); box-shadow: inset 0 0 0 1px var(--claude-ring); }
 
+.stack, .bubble-stack { display: inline-flex; align-items: center; }
+.stack .bubble, .bubble-stack .bubble-sm { box-shadow: 0 0 0 2px var(--surface-panel); transition: box-shadow var(--duration-base) var(--ease-out-quint); }
+.stack .bubble-claude, .bubble-stack .bubble-claude { box-shadow: 0 0 0 2px var(--surface-panel), inset 0 0 0 1px var(--claude-ring); }
+.stack .bubble + .bubble, .bubble-stack .bubble-sm + .bubble-sm { margin-left: -7px; }
+.option:hover .stack .bubble, .option:hover .bubble-stack .bubble-sm, .box-card:hover .bubble-stack .bubble-sm { box-shadow: 0 0 0 2px var(--surface-panel-hover); }
+.option:hover .stack .bubble-claude, .option:hover .bubble-stack .bubble-claude, .box-card:hover .bubble-stack .bubble-claude { box-shadow: 0 0 0 2px var(--surface-panel-hover), inset 0 0 0 1px var(--claude-ring); }
+
 /* ---- step glyph of the setup timeline ---- */
-.glyph { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--surface-soft); color: var(--fg-muted); }
+.glyph {
+  display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; flex: none;
+  background: var(--surface-soft); color: var(--fg-muted);
+  transition: background-color var(--duration-slow) var(--ease-out-quint), color var(--duration-slow) var(--ease-out-quint);
+}
 .glyph::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .glyph svg { display: none; width: 12px; height: 12px; }
 .glyph[data-state="active"] { background: var(--brand-soft); color: var(--primary); }
@@ -222,6 +333,7 @@ button { font: inherit; color: inherit; }
 /* ---- code well ---- */
 .code-well { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 4px 4px 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface-inset); }
 .code-well code { flex: 1; min-width: 0; font: 500 14px/1.4 var(--font-mono); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.code-well-cmd code { letter-spacing: 0; font-size: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
