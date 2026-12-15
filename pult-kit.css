@@ -108,7 +108,7 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 600; }
 p { font-weight: 500; }
 strong, b { font-weight: 600; }
 th { font-weight: 500; }
-button, input, select, textarea { font: inherit; font-weight: 500; color: inherit; }
+button, input, select, option, textarea { font: inherit; font-weight: 500; color: inherit; }
 code, pre, kbd, samp { font-family: var(--font-mono); font-weight: 500; font-size: inherit; }
 .tabular { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--font-mono); font-weight: 500; }

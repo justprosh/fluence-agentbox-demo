@@ -951,6 +951,77 @@
     .seg-inline-2 { min-width: 240px; flex: none; }
     .seg-inline-3 { min-width: 220px; flex: none; }
 
+    .mosh-mark { display: inline-grid; width: 16px; height: 16px; flex: none; }
+    .mosh-mark svg { width: 16px; height: 16px; display: block; }
+
+    .qr-box {
+      width: 176px;
+      height: 176px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .qr-box svg {
+      width: 148px;
+      height: 148px;
+      display: block;
+    }
+    .phone-note {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-inset);
+      padding: 14px 16px;
+      border-radius: 16px;
+    }
+
+    /* Calm uniform B2 Box Overview Setup rows */
+    .setup-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 10px 0;
+    }
+    .setup-row + .setup-row,
+    .row + .setup-row {
+      border-top: 1px solid var(--divider-subtle);
+    }
+    .setup-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
+      max-width: 380px;
+      text-align: right;
+    }
+    .setup-status-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .setup-check {
+      color: #6ce8a6;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+    }
+    .setup-check svg { width: 13px; height: 13px; }
+    .setup-btn {
+      height: 32px;
+      min-width: 80px;
+      padding: 0 14px;
+      justify-content: center;
+      flex: none;
+    }
+
     /* Metrics & Copy Cells */
     .bar { height: 5px; border-radius: var(--radius-pill); background: var(--surface-inset); overflow: hidden; margin-top: 10px; }
     .bar-fill { height: 100%; border-radius: var(--radius-pill); background: var(--primary); transition: width var(--duration-slow) var(--ease-out-quint); }
@@ -1127,7 +1198,7 @@
       width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 10px;
       padding: 9px 12px;
       border: 0;
@@ -1140,8 +1211,20 @@
       outline: none;
       transition: background-color var(--duration-fast) var(--ease-out-quint);
     }
+    .pop-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--fg-muted);
+    }
+    .pop-item > span {
+      flex: 1;
+      min-width: 0;
+    }
     .pop-item:hover, .pop-item:focus-visible { background: var(--surface-soft); }
+    .pop-item:hover svg, .pop-item:focus-visible svg { color: var(--foreground); }
     .pop-item.danger { color: var(--status-danger); }
+    .pop-item.danger svg, .pop-item.danger:hover svg, .pop-item.danger:focus-visible svg { color: inherit; }
     .pop-sep { height: 1px; background: var(--border-strong); margin: 5px 4px; }
     .pop-head { padding: 6px 12px 4px; color: var(--fg-muted); font-size: 11px; }
 
@@ -1214,11 +1297,16 @@
       .row-rich { flex-wrap: wrap; }
       .row-rich .row-main { flex: 1 1 165px; }
       .row-rich .row-right { margin-left: auto; }
+      .setup-row { flex-wrap: wrap; }
+      .setup-status { max-width: 100%; order: 3; flex-basis: 100%; justify-content: flex-start; padding-left: 48px; text-align: left; }
       .code-well-cmd { gap: 8px; }
       .code-well-cmd code { overflow-x: auto; text-overflow: clip; scrollbar-width: none; flex: 1; min-width: 0; }
       .code-well-cmd code::-webkit-scrollbar { display: none; }
-      .seg-inline-cap, .seg-inline-topup, .seg-inline-2, .seg-inline-3 { width: 100%; min-width: 0; }
-      .row:has(.segmented) { flex-wrap: wrap; }
+      .seg-inline-cap, .seg-inline-topup, .seg-inline-2 { width: 100%; min-width: 0; }
+      .row:has(.segmented) { flex-wrap: wrap; padding: 10px 0; }
+      .seg-inline-3 { width: 174px; min-width: 174px; }
+      .row:has(.seg-inline-3) { flex-wrap: nowrap; padding: 0; }
+      .row:has(.seg-inline-3) .row-main { flex: 1 1 auto; }
       .segmented-sm button { padding: 0 6px; }
       .ssh-strip { border-radius: var(--radius-card); padding: 12px 14px; }
       .ssh-strip-end { margin-left: 0; width: 100%; }
@@ -1226,6 +1314,10 @@
       .tab { font-size: 14px; }
       .demo-dock { padding: 10px 12px; gap: 8px; }
       .spend-chart { gap: 3px; }
+    }
+    @media (max-width: 360px) {
+      .seg-inline-3 { width: 100%; min-width: 0; }
+      .row:has(.seg-inline-3) { flex-wrap: wrap; padding: 10px 0; }
     }
   </style>
 </head>
@@ -1377,7 +1469,25 @@
       sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>`,
       sparkle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m18.5 16.5.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg>`,
       term24: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>`,
-      globe24: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
+      globe24: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+      mTerm: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="m5 6.5 2 1.75L5 10M8.5 10h2.5"/></svg>`,
+      mSliders: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h6.5M11.5 5h2M2.5 11h2.5M7.5 11h6"/><circle cx="10.25" cy="5" r="1.4"/><circle cx="6.25" cy="11" r="1.4"/></svg>`,
+      mDuplicate: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>`,
+      mReboot: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6L13 6"/><path d="M13 2.75V6H9.75"/></svg>`,
+      mZap: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 1.8 3.5 9h4.3l-.6 5.2L12.5 7H8.2l.6-5.2Z"/></svg>`,
+      mStop: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="2"/></svg>`,
+      mPlay: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 3.2 8 4.8-8 4.8V3.2Z"/></svg>`,
+      mTrash: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 4.5h10.5M6 2.5h4m-5.5 2 .6 8.3a1.4 1.4 0 0 0 1.4 1.2h3a1.4 1.4 0 0 0 1.4-1.2l.6-8.3"/></svg>`,
+      mConnect: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5v3M10.5 2.5v3M4 5.5h8v1.8a4 4 0 0 1-8 0V5.5ZM8 11.3v2.2"/></svg>`,
+      mDesktop: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.8" width="12" height="8" rx="1.6"/><path d="M5.5 13.5h5M8 10.8v2.7"/></svg>`,
+      mQr: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2" width="7" height="12" rx="1.5"/><path d="M7 11.8h2"/></svg>`,
+      mKey: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="10.5" r="2.8"/><path d="m7.6 8.4 5.6-5.6m-2 2 1.5 1.5m-3.2.2 1.5 1.5"/></svg>`,
+      mLock: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="10" height="6.5" rx="1.6"/><path d="M5.5 7.5V5.2a2.5 2.5 0 0 1 5 0v2.3"/></svg>`,
+      mWallet: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="2"/><path d="M1.8 6.5h12.4"/></svg>`,
+      mPlus: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5.3v5.4M5.3 8h5.4"/></svg>`,
+      mAlert: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5.2v3.2M8 10.9h.01"/></svg>`,
+      mMoon: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 9.8A5.5 5.5 0 0 1 6.2 3.2a5.5 5.5 0 1 0 6.6 6.6Z"/></svg>`,
+      mCheck: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m5.5 8.2 1.8 1.8 3.4-3.8"/></svg>`
     };
 
     const FLAGS = {
@@ -1401,7 +1511,7 @@
       gitlab: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m22.65 14.39-1.82-5.6-1.84-5.68a.43.43 0 0 0-.82 0l-1.84 5.68H7.67L5.83 3.11a.43.43 0 0 0-.82 0L3.17 8.79l-1.82 5.6a.88.88 0 0 0 .32.98L12 22.9l10.33-7.53a.88.88 0 0 0 .32-.98Z" fill="#fc6d26"/><path d="m12 22.9 4.33-14.11H7.67L12 22.9Z" fill="#e24329"/><path d="M12 22.9 7.67 8.79H3.17L12 22.9Zm0 0 4.33-14.11h4.5L12 22.9Z" fill="#fc6d26"/><path d="M3.17 8.79 1.35 14.39a.88.88 0 0 0 .32.98L12 22.9 3.17 8.79Zm17.66 0 1.82 5.6a.88.88 0 0 1-.32.98L12 22.9l8.83-14.11Z" fill="#fca326"/></svg>`,
       codeberg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="#48a0f8" aria-hidden="true"><path d="M11.955.49A12 12 0 0 0 0 12.49a12 12 0 0 0 1.832 6.373L11.838 5.928a.187.187 0 0 1 .324 0l10.006 12.935A12 12 0 0 0 24 12.49a12 12 0 0 0-12.045-12Z"/></svg>`,
       git: `<svg width="16" height="16" viewBox="0 0 24 24" fill="#f05032" aria-hidden="true"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.66 2.66a1.838 1.838 0 1 1-1.102 1.039l-2.48-2.48v6.53a1.84 1.84 0 1 1-1.512-.036V8.83a1.84 1.84 0 0 1-.998-2.415L7.638 3.69.452 10.876a1.55 1.55 0 0 0 0 2.19l10.48 10.48a1.55 1.55 0 0 0 2.188 0l10.426-10.426a1.55 1.55 0 0 0 0-2.19Z"/></svg>`,
-      moshi: `<svg width="16" height="16" viewBox="50 50 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="50" y="50" width="512" height="512" rx="100" fill="#182021"/><circle cx="192.831" cy="276.739" r="58.834" fill="#6BFA80"/><ellipse cx="193.44" cy="276.739" rx="12.6528" ry="47.3233" fill="#2F393A"/><circle cx="419.166" cy="276.739" r="58.834" fill="#6BFA80"/><ellipse cx="419.775" cy="276.739" rx="12.6528" ry="47.3233" fill="#2F393A"/><path d="M305.999 378.495C312.088 378.495 318.954 377.895 320.987 382.866C322.804 387.309 315.705 393.861 312.418 396.579C311.445 397.382 310.94 398.632 311.3 399.841C312.512 403.92 316.315 412.991 326.463 414.74C337.2 416.591 344.271 407.612 346.523 404.221C347.803 402.294 351.28 402.012 353.03 403.46C354.859 404.974 354.925 408.318 353.793 410.234C351.452 414.194 343.215 424.208 330.987 424.208C316.054 424.208 308.526 417.206 305.999 411.474C303.471 417.206 295.943 424.208 281.01 424.208C268.782 424.208 260.545 414.194 258.204 410.234C257.072 408.318 257.137 404.974 258.966 403.46C260.716 402.011 264.194 402.294 265.474 404.221C267.726 407.612 274.797 416.591 285.534 414.74C295.682 412.991 299.484 403.92 300.697 399.841C301.056 398.632 300.552 397.382 299.579 396.579C296.292 393.861 289.193 387.309 291.01 382.866C293.043 377.895 299.909 378.495 305.999 378.495Z" fill="#6BFA80"/></svg>`,
+      moshi: `<svg aria-hidden="true" viewBox="0 0 612 612" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_di_435_226)"><g clip-path="url(#clip0_435_226)"><rect x="50" y="50" width="512" height="512" fill="url(#paint0_radial_435_226)"/><g opacity="0.6" filter="url(#filter1_f_435_226)"><circle cx="192.831" cy="276.739" r="58.834" fill="#1BFF3D"/></g><circle cx="192.831" cy="276.739" r="58.834" fill="#75FB4C"/><ellipse cx="193.44" cy="276.739" rx="12.6528" ry="47.3233" fill="#2F393A"/><g opacity="0.6" filter="url(#filter2_f_435_226)"><circle cx="419.166" cy="276.739" r="58.834" fill="#1BFF3D"/></g><circle cx="419.166" cy="276.739" r="58.834" fill="#75FB4C"/><ellipse cx="419.775" cy="276.739" rx="12.6528" ry="47.3233" fill="#2F393A"/><g opacity="0.6" filter="url(#filter3_f_435_226)"><path d="M305.999 378.495C312.088 378.495 318.954 377.895 320.987 382.866C322.804 387.309 315.705 393.861 312.418 396.579C311.445 397.382 310.94 398.632 311.3 399.841C312.512 403.92 316.315 412.991 326.463 414.74C337.2 416.591 344.271 407.612 346.523 404.221C347.803 402.294 351.28 402.012 353.03 403.46C354.859 404.974 354.925 408.318 353.793 410.234C351.452 414.194 343.882 425.124 331.654 425.124C316.722 425.124 308.526 417.206 305.999 411.474C303.471 417.206 295.276 425.124 280.343 425.124C268.115 425.124 260.545 414.194 258.204 410.234C257.072 408.318 257.137 404.974 258.966 403.46C260.716 402.011 264.194 402.294 265.474 404.221C267.726 407.612 274.797 416.591 285.534 414.74C295.682 412.991 299.484 403.92 300.697 399.841C301.056 398.632 300.552 397.382 299.579 396.579C296.292 393.861 289.193 387.309 291.01 382.866C293.043 377.895 299.909 378.495 305.999 378.495Z" fill="#1BFF3D"/></g><path d="M305.999 378.495C312.088 378.495 318.954 377.895 320.987 382.866C322.804 387.309 315.705 393.861 312.418 396.579C311.445 397.382 310.94 398.632 311.3 399.841C312.512 403.92 316.315 412.991 326.463 414.74C337.2 416.591 344.271 407.612 346.523 404.221C347.803 402.294 351.28 402.012 353.03 403.46C354.859 404.974 354.925 408.318 353.793 410.234C351.452 414.194 343.215 424.208 330.987 424.208C316.054 424.208 308.526 417.206 305.999 411.474C303.471 417.206 295.943 424.208 281.01 424.208C268.782 424.208 260.545 414.194 258.204 410.234C257.072 408.318 257.137 404.974 258.966 403.46C260.716 402.011 264.194 402.294 265.474 404.221C267.726 407.612 274.797 416.591 285.534 414.74C295.682 412.991 299.484 403.92 300.697 399.841C301.056 398.632 300.552 397.382 299.579 396.579C296.292 393.861 289.193 387.309 291.01 382.866C293.043 377.895 299.909 378.495 305.999 378.495Z" fill="#75FB4C"/></g></g><defs><filter id="filter0_di_435_226" x="0" y="0" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset/><feGaussianBlur stdDeviation="25"/><feColorMatrix type="matrix" values="0 0 0 0 0.454902 0 0 0 0 0.929412 0 0 0 0 0.313726 0 0 0 0.2 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_435_226"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_435_226" result="shape"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dx="2" dy="4"/><feGaussianBlur stdDeviation="2"/><feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/><feBlend mode="normal" in2="shape" result="effect2_innerShadow_435_226"/></filter><filter id="filter1_f_435_226" x="73.9968" y="157.905" width="237.668" height="237.668" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="30" result="effect1_foregroundBlur_435_226"/></filter><filter id="filter2_f_435_226" x="300.332" y="157.905" width="237.668" height="237.668" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="30" result="effect1_foregroundBlur_435_226"/></filter><filter id="filter3_f_435_226" x="197.453" y="318.473" width="217.091" height="166.652" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur stdDeviation="30" result="effect1_foregroundBlur_435_226"/></filter><radialGradient id="paint0_radial_435_226" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(306 50) rotate(90) scale(512)"><stop stop-color="#344533"/><stop offset="1" stop-color="#010401"/></radialGradient><clipPath id="clip0_435_226"><rect x="50" y="50" width="512" height="512" rx="100" fill="white"/></clipPath></defs></svg>`,
       pi: `<svg width="16" height="16" viewBox="0 0 560 560" fill="none" aria-hidden="true"><path fill="#f1be58" d="M560 560H420V280H560V560Z"/><path fill="#f08f88" d="M420 0V280H280V140H0V0H420Z"/><path fill="#4d9abf" d="M140 560H0V140H140V280H280V420H140V560Z"/></svg>`,
       fluence: `<svg width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2d68ff"/><path d="M20.74 8H18.96V11.9C15.05 12.32 12 15.64 12 19.67C12 23.69 15.05 27.01 18.96 27.43V31.33H20.74V27.42C24.61 26.96 27.61 23.66 27.61 19.67C27.61 15.67 24.61 12.37 20.74 11.91V8ZM13.77 19.67C13.77 16.62 16.03 14.1 18.96 13.69V25.64C16.03 25.23 13.77 22.71 13.77 19.67ZM25.84 19.67C25.84 22.68 23.63 25.18 20.74 25.63V13.71C23.63 14.15 25.84 16.65 25.84 19.67Z" fill="white"/></svg>`,
       gemini: `<svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186ff"/></svg>`,
@@ -1625,16 +1735,22 @@
     const TOPUP_OPTIONS = [10, 25, 50];
     const BUDGET_OPTIONS = [2, 5, 15];
     const SHELL_OPTIONS = [
-      { id: 'bash', label: 'bash (default)', short: 'bash' },
-      { id: 'zsh', label: 'zsh', short: 'zsh' },
-      { id: 'fish', label: 'fish', short: 'fish' }
+      { id: 'bash', label: 'bash', short: 'bash', note: 'Default' },
+      { id: 'zsh', label: 'zsh', short: 'zsh', note: 'Z shell' },
+      { id: 'fish', label: 'fish', short: 'fish', note: 'Friendly interactive' }
     ];
     const MUX_OPTIONS = [
-      { id: 'none', label: 'None (plain SSH)', short: 'plain SSH' },
-      { id: 'tmux', label: 'tmux', short: 'tmux' },
-      { id: 'zellij', label: 'zellij', short: 'zellij' },
-      { id: 'herdr', label: 'herdr', short: 'herdr' }
+      { id: 'none', label: 'None', short: 'Plain SSH', note: 'Plain SSH' },
+      { id: 'zellij', label: 'zellij', short: 'zellij', note: 'Modern workspace' },
+      { id: 'tmux', label: 'tmux', short: 'tmux', note: 'Classic multiplexer' },
+      { id: 'herdr', label: 'herdr', short: 'herdr', note: 'Multi-agent sessions' }
     ];
+    const SHELL_HINT = 'The shell that opens when you log in over SSH.';
+    const SESSION_HINT = 'Keeps shell and agent sessions running if your connection drops.';
+    const MOSH_HINT = 'Roaming terminal for flaky networks (Mosh, Blink, Moshi). Plain SSH is always on; Mosh adds UDP 60000–61000 over Tailscale or the public IP.';
+    const FLUENCE_MCP_HINT = "Pre-wires Fluence MCP (Read and manage, plus cloud agents) into Claude, Codex, OpenCode and agy. The console issues a scoped API key for the box, sealed to the box's own key; rotate or revoke it from the box page at any time.";
+    const FLUENCE_MCP_REFUSED = 'Your role cannot create API keys, which a Fluence MCP key needs. Ask an admin for API key creation, or make the box without it.';
+    const OPENCODE_TUNNEL_HINT = 'Opens the OpenCode server to the internet for this pairing. Leave it off if your phone is on your tailnet.';
 
     const BASE_MCP_CATALOG = [
       { slug: 'fluence', name: 'Fluence MCP', brand: 'fluence', mode: 'builtin', starter: true, version: '1.8.0', toolNames: ['list_vms', 'create_vm', 'get_vm', 'list_storages', 'gpu_listGpuOffers', 'agents_list', 'agents_create'] },
@@ -1667,7 +1783,7 @@
     // =========================================================================
     // 3. Application State & sessionStorage Reload Persistence
     // =========================================================================
-    const STORAGE_KEY = 'fluence_agents_demo_v5';
+    const STORAGE_KEY = 'fluence_agents_demo_v6';
 
     function makePopulatedSnapshot() {
       const repos = JSON.parse(JSON.stringify(BASE_SKILL_REPOS));
@@ -1679,8 +1795,8 @@
         noApiKeyCreatePerm: false,
         balance: 20.07,
         forges: [
-          { kind: 'github', host: 'github.com', updated: '14d ago' },
-          { kind: 'gitlab', host: 'gitlab.company.com', updated: '6d ago' }
+          { kind: 'github', auth: 'app', host: 'github.com', updated: 'Signed in' },
+          { kind: 'gitlab', auth: 'token', host: 'gitlab.company.com', updated: '6d ago' }
         ],
         dotfilesRepo: 'aleksei/dotfiles',
         agentsMd: '# AGENTS.md\n\n- Keep diffs surgical and verify touched modules.\n- Prefer explicit error handling at service boundaries.',
@@ -1925,6 +2041,10 @@
         setupOpen: null, // 'mcp' | 'skills' | 'git' | 'dotfiles' | 'secrets' | 'agents' | null
         forgeTab: 'github',
         forgeHostInput: '',
+        ghScopeMode: 'all', // 'all' | 'selected'
+        ghRepoFilter: '',
+        ghAuthPending: false,
+        ghPatOpen: false,
         dropAlerts: [],
         queuedSecretBeforeConnect: false,
         applyingKeys: [],
@@ -1953,7 +2073,11 @@
       aiDrawerOpen: null,
       gitCardOpen: false,
       gitCardKind: 'github',
-      gitCardHost: ''
+      gitCardHost: '',
+      gitCardGhScopeMode: 'all',
+      gitCardGhRepoFilter: '',
+      gitCardGhPending: false,
+      gitCardGhPatOpen: false
     };
 
     let bootTimers = [];
@@ -2590,9 +2714,10 @@
         STATE.launch = makeDefaultLaunchDraft();
         STATE.ob = {
           stage: 'welcome', bootStep: 0, bootSeconds: 0, failure: null, connReconnecting: false,
-          setupOpen: null, forgeTab: 'github', forgeHostInput: '', dropAlerts: [],
-          queuedSecretBeforeConnect: false, applyingKeys: [], signinOpen: null,
-          deviceExpired: {}, signinFailed: {}, signedProviders: []
+          setupOpen: null, forgeTab: 'github', forgeHostInput: '',
+          ghScopeMode: 'all', ghRepoFilter: '', ghAuthPending: false, ghPatOpen: false,
+          dropAlerts: [], queuedSecretBeforeConnect: false, applyingKeys: [], signinOpen: null,
+          deviceExpired: {}, devicePending: {}, signinFailed: {}, signedProviders: []
         };
         STATE.view = 'onboarding';
       } else {
@@ -3081,7 +3206,7 @@
     function toggleLaunchMcp(slug) {
       if (slug === 'fluence') {
         if (STATE.noApiKeyCreatePerm) {
-          toast('Requires api_key:create permission on your role');
+          toast('Needs API key creation');
           return;
         }
         if (STATE.launch.mcps.includes('fluence')) {
@@ -3295,14 +3420,13 @@
       if (m.slug === 'fluence') {
         const blocked = Boolean(STATE.noApiKeyCreatePerm);
         const on = !blocked && d.mcps.includes('fluence');
+        const tipText = blocked ? FLUENCE_MCP_REFUSED : FLUENCE_MCP_HINT;
         return `
           <span style="display:inline-flex;align-items:center;gap:5px">
-            <button class="btn btn-pill btn-action tool-pill" type="button" data-ln-mcp="fluence" ${blocked ? 'aria-disabled="true" title="Requires api_key:create permission on your role"' : ''} aria-pressed="${on}" onclick="toggleLaunchMcp('fluence')">
+            <button class="btn btn-pill btn-action tool-pill" type="button" data-ln-mcp="fluence" ${blocked ? 'disabled aria-disabled="true"' : ''} aria-pressed="${on}" onclick="toggleLaunchMcp('fluence')">
               ${brandIco('fluence')}<span>Fluence MCP</span>
             </button>
-            ${tipBtn('Fluence MCP', blocked
-              ? 'Disabled: Requires `api_key:create` permission on your role to issue a box-scoped Fluence MCP credential.'
-              : 'Pre-configured with a box-scoped credential so agents can delegate to Cloud agents and manage VMs, GPUs, and storage.')}
+            <button class="tip-btn" type="button" data-ln-fluence-tip aria-label="About Fluence MCP" data-tip="${esc(tipText)}">${DS.tip}</button>
           </span>
         `;
       }
@@ -3384,8 +3508,8 @@
                     <button class="btn btn-pill btn-outline tool-pill more-pill" id="btnLnMoreMcps" type="button" aria-expanded="${d.moreMcps}" aria-pressed="false" onclick="STATE.launch.moreMcps=!STATE.launch.moreMcps;saveState();renderView(false)">
                       <span id="lblLnMoreMcps">More (${moreMcps.length})</span>
                     </button>
+                    <span class="t-helper muted" id="lnFluencePermNote" role="status" style="align-self:center" ${STATE.noApiKeyCreatePerm ? '' : 'hidden'}>Needs API key creation</span>
                   </div>
-                  <p class="t-helper note-warning" id="lnFluencePermNote" role="status" style="margin-top:8px" ${STATE.noApiKeyCreatePerm ? '' : 'hidden'}>Requires <code>api_key:create</code> permission on your role</p>
                   <div class="collapse ${d.moreMcps ? 'open' : ''}" id="lnMoreMcpsCol">
                     <div class="collapse-inner">
                       <div class="chips" style="padding-top:10px" role="group" aria-label="Additional integrations">
@@ -3508,20 +3632,22 @@
                         <div>
                           <div class="title-with-tip" style="margin-bottom:8px">
                             <label class="field-label" for="selLnShell" style="margin-bottom:0">Login shell</label>
-                            ${tipBtn('Login shell', 'Default login shell for `ubuntu` in SSH and browser console.')}
+                            ${tipBtn('Login shell', SHELL_HINT)}
                           </div>
                           <select id="selLnShell" name="selLnShell" class="input input-inset input-compact select" onchange="STATE.launch.shell=this.value;saveState();renderView(false)">
                             ${SHELL_OPTIONS.map(sh => `<option value="${sh.id}" ${(d.shell || 'bash') === sh.id ? 'selected' : ''}>${esc(sh.label)}</option>`).join('')}
                           </select>
+                          <p class="t-helper muted" id="lnShellNote" style="margin-top:6px">${esc((SHELL_OPTIONS.find(s => s.id === (d.shell || 'bash')) || SHELL_OPTIONS[0]).note)}</p>
                         </div>
                         <div>
                           <div class="title-with-tip" style="margin-bottom:8px">
                             <label class="field-label" for="selLnMux" style="margin-bottom:0">Terminal sessions</label>
-                            ${tipBtn('Terminal sessions', 'Persistent multiplexer started on login so long agent sessions survive disconnects and laptop sleep.')}
+                            ${tipBtn('Terminal sessions', SESSION_HINT)}
                           </div>
                           <select id="selLnMux" name="selLnMux" class="input input-inset input-compact select" onchange="STATE.launch.mux=this.value;saveState();renderView(false)">
                             ${MUX_OPTIONS.map(mx => `<option value="${mx.id}" ${(d.mux || 'none') === mx.id ? 'selected' : ''}>${esc(mx.label)}</option>`).join('')}
                           </select>
+                          <p class="t-helper muted" id="lnMuxNote" style="margin-top:6px">${esc((MUX_OPTIONS.find(m => m.id === (d.mux || 'none')) || MUX_OPTIONS[0]).note)}</p>
                         </div>
                       </div>
 
@@ -3529,8 +3655,8 @@
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
                         <span class="title-with-tip">
                           <span class="t-body-md">Mosh</span>
-                          ${BRAND.moshi}
-                          ${tipBtn('Mosh', 'Enables UDP roaming (`mosh-server` ports 60000–61000) for lag-free mobile & Wi-Fi/LTE switching and 1-scan Moshi pairing.')}
+                          <span class="mosh-mark">${BRAND.moshi}</span>
+                          ${tipBtn('Mosh', MOSH_HINT)}
                         </span>
                         <button class="switch ${d.mosh ? 'on' : ''}" id="swLnMosh" type="button" role="switch" aria-checked="${Boolean(d.mosh)}" aria-label="Enable Mosh" onclick="STATE.launch.mosh=!STATE.launch.mosh;saveState();renderView(false)"><span class="switch-knob"></span></button>
                       </div>
@@ -3635,12 +3761,16 @@
         const sl = el.dataset.lnMcp;
         if (sl === 'fluence') {
           const blocked = Boolean(STATE.noApiKeyCreatePerm);
+          el.disabled = blocked;
           if (blocked) el.setAttribute('aria-disabled', 'true');
           else el.removeAttribute('aria-disabled');
           el.setAttribute('aria-pressed', String(!blocked && d.mcps.includes('fluence')));
         } else {
           el.setAttribute('aria-pressed', String(d.mcps.includes(sl)));
         }
+      });
+      document.querySelectorAll('[data-ln-fluence-tip]').forEach(el => {
+        el.setAttribute('data-tip', STATE.noApiKeyCreatePerm ? FLUENCE_MCP_REFUSED : FLUENCE_MCP_HINT);
       });
       const permNote = document.getElementById('lnFluencePermNote');
       if (permNote) permNote.hidden = !STATE.noApiKeyCreatePerm;
@@ -3691,7 +3821,11 @@
       if (advBtn) advBtn.setAttribute('aria-expanded', String(Boolean(d.advancedOpen)));
       if (advSub) {
         const keyCnt = STATE.sshKeys.length;
-        advSub.textContent = `${reg.city} · ${shMeta.short} · ${muxMeta.short} · Mosh ${d.mosh ? 'on' : 'off'} · ${keyCnt} ${keyCnt === 1 ? 'SSH key' : 'SSH keys'}`;
+        const advParts = [shMeta.short];
+        if (muxMeta.id !== 'none') advParts.push(muxMeta.short);
+        advParts.push(`Mosh ${d.mosh ? 'on' : 'off'}`);
+        if (keyCnt > 0) advParts.push(`${keyCnt} ${keyCnt === 1 ? 'SSH key' : 'SSH keys'}`);
+        advSub.textContent = advParts.join(' · ');
       }
       setCollapse(document.getElementById('lnAdvancedCollapse'), Boolean(d.advancedOpen));
 
@@ -3710,8 +3844,12 @@
 
       const selSh = document.getElementById('selLnShell');
       if (selSh && selSh.value !== (d.shell || 'bash')) selSh.value = d.shell || 'bash';
+      const shNote = document.getElementById('lnShellNote');
+      if (shNote) shNote.textContent = shMeta.note;
       const selMx = document.getElementById('selLnMux');
       if (selMx && selMx.value !== (d.mux || 'none')) selMx.value = d.mux || 'none';
+      const mxNote = document.getElementById('lnMuxNote');
+      if (mxNote) mxNote.textContent = muxMeta.note;
       const swMosh = document.getElementById('swLnMosh');
       if (swMosh) {
         swMosh.classList.toggle('on', Boolean(d.mosh));
@@ -3730,8 +3868,9 @@
       const activeMcps = d.mcps.filter(s => s !== 'fluence' || !STATE.noApiKeyCreatePerm);
       const mcpList = activeMcps.map(s => getMcpMeta(s)?.name || s);
       const sumMcps = mcpList.length === 0 ? 'None' : mcpList.length <= 2 ? mcpList.join(', ') : `${mcpList[0]} +${mcpList.length - 1}`;
-      const termParts = [shMeta.short, muxMeta.short];
-      if (d.mosh) termParts.push('Mosh');
+      const termParts = [shMeta.short];
+      if (muxMeta.id !== 'none') termParts.push(muxMeta.short);
+      termParts.push(`Mosh ${d.mosh ? 'on' : 'off'}`);
 
       const setTxt = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
       setTxt('sumToolsVal', sumTools);
@@ -3770,14 +3909,16 @@
       }
     }
 
-    // Shared Section 1: Sign in (Tailscale, Git repositories, ChatGPT, Claude — strict priority order!)
+    // Shared Section 1: Sign in (Tailscale, Git, ChatGPT, Claude, Google — strict priority order; Git covers GitHub + gh!)
     function renderSignInPrioritySectionHtml(includeTailscale = true) {
       const tools = STATE.launch.tools;
       const showTailscale = includeTailscale && STATE.launch.network === 'tailscale';
       const showChatgpt = tools.includes('codex');
       const showClaude = tools.includes('claude');
+      const showGoogle = tools.includes('agy') || tools.includes('geminicli');
       const o = STATE.ob.setupOpen;
       const so = STATE.ob.signinOpen;
+      const ghSigned = STATE.forges.some(f => f.kind === 'github');
 
       return `
         <div class="card rows" id="prioritySigninCard">
@@ -3787,29 +3928,29 @@
               <div class="row-main">
                 <div class="row-title-line">
                   <span class="t-body-md">Tailscale</span>
-                  ${tipBtn('Tailscale', 'Joins this box to your private WireGuard mesh so Claude Desktop, Cursor, SSH, and mobile apps connect with zero open internet ports. Browser console works even before Tailscale signs in.')}
+                  ${tipBtn('Tailscale', 'Tailscale is a private network app, free for personal use. Install it on your laptop and sign in to reach the box by name. The browser entrance works without it.')}
                   <span class="tag tag-info">Recommended</span>
                 </div>
-                <div class="row-desc">Private network link for Claude Desktop, Cursor, SSH &amp; mobile apps.</div>
+                <div class="row-desc">Joins the box to your private network.</div>
               </div>
               <div class="row-right" id="siRightTailscale"></div>
             </div>
           ` : ''}
 
-          <!-- Git repositories (high priority: every coding session needs repo access!) -->
+          <!-- Git (handles GitHub Sign-in for git + gh, plus GitLab & Forgejo tokens) -->
           <div class="row row-rich">
             ${glyphBubble36(DS.git)}
             <div class="row-main">
               <div class="row-title-line">
-                <span class="t-body-md">Git repositories</span>
-                ${tipBtn('Git repositories', 'Save a token for GitHub, GitLab (cloud or self-hosted), or Forgejo / Codeberg. Stored in `0600` git credentials on the box so agents can clone private repos and open PRs.')}
+                <span class="t-body-md">Git</span>
+                ${tipBtn('Git', 'Sign in with GitHub (for git and gh on the box), or save an access token for GitLab or Forgejo. Stored for your account and never shown again.')}
               </div>
-              <div class="row-desc">Save a GitHub, GitLab, or Forgejo token to clone private repos &amp; push PRs.</div>
+              <div class="row-desc">Clone and push to your repositories.</div>
             </div>
             <div class="row-right">
               <span id="bsBadgeGit"></span>
               <span class="t-body-sm muted" id="bsCountGit"></span>
-              <button class="btn btn-sm btn-outline" id="btnToggleSetupGit" type="button" aria-expanded="${o === 'git'}" onclick="toggleSetupRow('git')">${o === 'git' ? 'Close' : 'Add token'}</button>
+              <button class="btn btn-sm btn-outline" id="btnToggleSetupGit" type="button" aria-expanded="${o === 'git'}" onclick="toggleSetupRow('git')">${o === 'git' ? 'Close' : (ghSigned ? 'Manage' : 'Sign in')}</button>
             </div>
           </div>
           <div class="collapse ${o === 'git' ? 'open' : ''}" id="bsCol_git">
@@ -3822,14 +3963,15 @@
                     <button type="button" role="radio" data-bs-forge="${fk.id}" aria-checked="${STATE.ob.forgeTab === fk.id}" onclick="switchSetupForgeTab('${fk.id}')">${esc(fk.name)}</button>
                   `).join('')}
                 </div>
+                <div id="bsGithubSignInHost"></div>
                 <div id="bsForgeHostWrap" hidden>
                   <label class="sr-only" for="bsForgeHostInp">Forge base URL</label>
                   <input id="bsForgeHostInp" name="bsForgeHostInp" class="input input-inset input-compact mono" placeholder="https://codeberg.org" oninput="STATE.ob.forgeHostInput=this.value" />
                 </div>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <div id="bsForgeTokWrap" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                   <label class="sr-only" for="bsForgeTokInp">Forge access token</label>
                   <input id="bsForgeTokInp" name="bsForgeTokInp" type="password" class="input input-inset input-compact mono" style="flex:1;min-width:190px" placeholder="Access token" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSetupForge();}" />
-                  <button class="btn btn-sm btn-action" type="button" onclick="submitSetupForge()">Save token</button>
+                  <button class="btn btn-sm btn-action" id="btnBsSaveForgeTok" type="button" onclick="submitSetupForge()">Add token</button>
                 </div>
                 <span class="t-helper is-danger" id="bsAlertGit" role="alert"></span>
               </div>
@@ -3842,9 +3984,9 @@
               <div class="row-main">
                 <div class="row-title-line">
                   <span class="t-body-md">ChatGPT</span>
-                  ${tipBtn('ChatGPT', 'Authenticates Codex CLI and Codex Remote Control via OpenAI RFC 8628 device code. Refreshed automatically for headless sessions.')}
+                  ${tipBtn('ChatGPT', 'Copy the code and open OpenAI\'s device page; the sign-in lands on the box. Claude Desktop and Cursor use the sign-in on your laptop instead.')}
                 </div>
-                <div class="row-desc">Device-code login for Codex CLI, remote control &amp; Cloud agents.</div>
+                <div class="row-desc">For Codex on the box.</div>
               </div>
               <div class="row-right" id="siRightChatgpt"></div>
             </div>
@@ -3863,7 +4005,7 @@
                   <span class="t-body-md">Claude</span>
                   ${tipBtn('Claude', 'Claude Desktop & Cursor automatically use your laptop\'s local subscription with zero box login. Only paste a `claude setup-token` here if you want unattended CLI or Cloud agents.')}
                 </div>
-                <div class="row-desc">Optional headless token — skip if opening via Claude Desktop or Cursor.</div>
+                <div class="row-desc">For Claude Code in the browser and on your phone.</div>
               </div>
               <div class="row-right" id="siRightClaude"></div>
             </div>
@@ -3877,6 +4019,25 @@
                   </div>
                   <p class="t-helper muted">From <code>claude setup-token</code> on your laptop.</p>
                 </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${showGoogle ? `
+            <div class="row row-rich">
+              ${bubble36('gemini')}
+              <div class="row-main">
+                <div class="row-title-line">
+                  <span class="t-body-md">Google</span>
+                  ${tipBtn('Google', 'Copy the code and open Google\'s device page; the sign-in lands on the box.')}
+                </div>
+                <div class="row-desc">For Antigravity on the box.</div>
+              </div>
+              <div class="row-right" id="siRightGoogle"></div>
+            </div>
+            <div class="collapse ${so === 'google' ? 'open' : ''}" id="siCol_google">
+              <div class="collapse-inner">
+                <div class="row-drawer" id="siBodyGoogle"></div>
               </div>
             </div>
           ` : ''}
@@ -3923,15 +4084,15 @@
           ` : ''}
 
           <div class="card rows" id="bringSetupRowsCard">
-            <!-- 1. Secrets & .env -->
+            <!-- 1. Secrets -->
             <div class="row row-rich">
               ${glyphBubble36(DS.lock)}
               <div class="row-main">
                 <div class="row-title-line">
-                  <span class="t-body-md">Secrets &amp; .env</span>
-                  ${tipBtn('Secrets & .env', 'Encrypted to `~/.config/agentbox/secrets.env` (`0600`) and loaded into agent environments. Recognizes `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, and integration keys.')}
+                  <span class="t-body-md">Secrets</span>
+                  ${tipBtn('Secrets', 'Values are never shown. They go sealed to this box and are saved to your account for the next ones.')}
                 </div>
-                <div class="row-desc">API keys and environment variables injected into your agents.</div>
+                <div class="row-desc">API keys and tokens from your .env.</div>
               </div>
               <div class="row-right">
                 <span id="bsBadgeSecrets"></span>
@@ -3959,9 +4120,9 @@
               <div class="row-main">
                 <div class="row-title-line">
                   <span class="t-body-md">Skills</span>
-                  ${tipBtn('Skills', 'Clones skill repositories into `~/.claude/skills` and `~/.agents/skills`, or installs uploaded `SKILL.md` files. Updates when idle or pins to a commit.')}
+                  ${tipBtn('Skills', 'Skill repositories as owner/repo or a git URL. They are pulled onto the box and updated when it is idle.')}
                 </div>
-                <div class="row-desc">Reusable skill packs from GitHub/GitLab (<code>anthropics/skills</code>, <code>impeccable</code>) or <code>SKILL.md</code>.</div>
+                <div class="row-desc">Skill packs your agents can use.</div>
               </div>
               <div class="row-right">
                 <span id="bsBadgeSkills"></span>
@@ -3990,9 +4151,9 @@
               <div class="row-main">
                 <div class="row-title-line">
                   <span class="t-body-md">MCP servers</span>
-                  ${tipBtn('MCP servers', 'Merges custom `mcpServers` into Claude Code, Codex, and OpenCode configs alongside your selected 1-click integrations without overwriting existing keys.')}
+                  ${tipBtn('MCP servers', 'Servers from .mcp.json or claude_desktop_config.json, a URL or a launch command. Fluence MCP is already there while it is on.')}
                 </div>
-                <div class="row-desc">Custom <code>.mcp.json</code> configs, remote HTTP/SSE endpoints, or <code>npx</code> servers.</div>
+                <div class="row-desc">Tools your agents can call.</div>
               </div>
               <div class="row-right">
                 <span id="bsBadgeMcp"></span>
@@ -4020,9 +4181,9 @@
               <div class="row-main">
                 <div class="row-title-line">
                   <span class="t-body-md">AGENTS.md</span>
-                  ${tipBtn('AGENTS.md', 'Writes global engineering rules to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` so every agent session follows your conventions.')}
+                  ${tipBtn('AGENTS.md', 'Placed in the home directory. Every agent on the box reads it first.')}
                 </div>
-                <div class="row-desc">Global coding rules and instructions shared across all agents.</div>
+                <div class="row-desc">Standing instructions for every agent.</div>
               </div>
               <div class="row-right">
                 <span id="bsBadgeAgents"></span>
@@ -4048,9 +4209,9 @@
               <div class="row-main">
                 <div class="row-title-line">
                   <span class="t-body-md">Dotfiles</span>
-                  ${tipBtn('Dotfiles', 'Clones your dotfiles repository and applies symlinks strictly after base Nix setup completes, without overwriting `0600` secrets or MCP configs.')}
+                  ${tipBtn('Dotfiles', 'A git repository with your shell and editor files. It applies last, after setup finishes.')}
                 </div>
-                <div class="row-desc">Personal shell, tmux &amp; editor config repository (applied after setup).</div>
+                <div class="row-desc">Your shell and editor settings.</div>
               </div>
               <div class="row-right">
                 <span id="bsBadgeDotfiles"></span>
@@ -4076,6 +4237,41 @@
       `;
     }
 
+    function startSetupGithubAuth() {
+      STATE.ob.ghAuthPending = true;
+      saveState();
+      renderView(false);
+    }
+
+    function cancelSetupGithubAuth() {
+      STATE.ob.ghAuthPending = false;
+      saveState();
+      renderView(false);
+    }
+
+    function completeSetupGithubAuth() {
+      STATE.ob.ghAuthPending = false;
+      STATE.ob.ghPatOpen = false;
+      const idx = STATE.forges.findIndex(f => f.kind === 'github');
+      const entry = { kind: 'github', auth: 'app', host: 'github.com', updated: 'Signed in just now' };
+      if (idx >= 0) STATE.forges[idx] = entry;
+      else STATE.forges.unshift(entry);
+      STATE.ob.setupOpen = null;
+      markSetupItemTriggered('git', true);
+      saveState();
+      renderAll();
+      toast('Signed in with GitHub');
+    }
+
+    function disconnectGithubForge() {
+      STATE.forges = STATE.forges.filter(f => f.kind !== 'github');
+      STATE.ob.ghAuthPending = false;
+      STATE.gitCardGhPending = false;
+      saveState();
+      renderAll();
+      toast('Disconnected GitHub');
+    }
+
     function syncSignInPriorityCard() {
       const card = document.getElementById('prioritySigninCard');
       if (!card) return;
@@ -4098,22 +4294,28 @@
         }
       }
 
-      // 2. Git repositories (#5239)
+      // 2. Git (#7175 GitHub Sign-in + #5239 GitLab/Forgejo tokens)
+      const ghEntry = STATE.forges.find(f => f.kind === 'github');
+      const ghSignedIn = Boolean(ghEntry && ghEntry.auth !== 'token');
       setCollapse(document.getElementById('bsCol_git'), o === 'git');
       const btnGit = document.getElementById('btnToggleSetupGit');
       if (btnGit) {
         btnGit.setAttribute('aria-expanded', String(o === 'git'));
-        btnGit.textContent = o === 'git' ? 'Close' : 'Add token';
+        btnGit.textContent = o === 'git' ? 'Close' : (ghEntry ? 'Manage' : 'Sign in');
       }
       const fIdx = Math.max(0, FORGE_KINDS.findIndex(f => f.id === STATE.ob.forgeTab));
       const fMeta = FORGE_KINDS[fIdx] || FORGE_KINDS[0];
       const gitCntEl = document.getElementById('bsCountGit');
       if (gitCntEl) {
-        if (STATE.forges.length) {
+        if (ghSignedIn) {
+          const others = STATE.forges.filter(f => f.kind !== 'github').map(f => FORGE_KINDS.find(k => k.id === f.kind)?.name || f.kind);
+          gitCntEl.className = 't-body-sm row-state is-success';
+          gitCntEl.innerHTML = `${DS.check}<span>${others.length ? `Signed in · +${others.join(', ')}` : 'Signed in'}</span>`;
+        } else if (STATE.forges.length) {
           gitCntEl.className = 't-body-sm is-success';
           gitCntEl.textContent = STATE.forges.map(f => {
             const nm = FORGE_KINDS.find(k => k.id === f.kind)?.name || f.kind;
-            return f.kind === 'github' ? `${nm} · Token saved` : `${nm} · ${f.host}`;
+            return `${nm} · Token saved`;
           }).join(', ');
         } else {
           gitCntEl.className = 't-body-sm muted';
@@ -4126,7 +4328,8 @@
       if (fTags) {
         fTags.innerHTML = STATE.forges.map(fg => {
           const km = FORGE_KINDS.find(k => k.id === fg.kind) || FORGE_KINDS[0];
-          return `<span class="tag tag-neutral">${brandIco(km.icon)}<span>${esc(km.name)} · ${esc(fg.host)}</span><button class="tag-x" type="button" aria-label="Remove ${esc(km.name)}" onclick="STATE.forges=STATE.forges.filter(x=>x.kind!=='${fg.kind}');saveState();renderView(false)">${DS.closeSm}</button></span>`;
+          const labelTxt = (fg.kind === 'github' && fg.auth !== 'token') ? 'GitHub · Signed in' : `${km.name} · ${fg.host}`;
+          return `<span class="tag tag-neutral">${brandIco(km.icon)}<span>${esc(labelTxt)}</span><button class="tag-x" type="button" aria-label="Remove ${esc(km.name)}" onclick="STATE.forges=STATE.forges.filter(x=>x.kind!=='${fg.kind}');saveState();renderView(false)">${DS.closeSm}</button></span>`;
         }).join('');
       }
       const fSeg = document.getElementById('bsForgeSeg');
@@ -4134,12 +4337,53 @@
         fSeg.style.setProperty('--idx', String(fIdx));
         fSeg.querySelectorAll('[data-bs-forge]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.bsForge === fMeta.id)));
       }
+      const ghHost = document.getElementById('bsGithubSignInHost');
       const hostWrap = document.getElementById('bsForgeHostWrap');
       const hostInp = document.getElementById('bsForgeHostInp');
+      const tokWrap = document.getElementById('bsForgeTokWrap');
+      const saveTokBtn = document.getElementById('btnBsSaveForgeTok');
+      if (ghHost) {
+        if (fMeta.id === 'github') {
+          if (ghSignedIn) {
+            ghHost.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <span class="t-body-sm row-state is-success">${DS.check}<span>Signed in with GitHub</span></span>
+                <button class="btn btn-sm btn-outline" type="button" onclick="disconnectGithubForge()">Disconnect</button>
+              </div>
+            `;
+          } else if (STATE.ob.ghAuthPending) {
+            ghHost.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <span class="t-helper muted">Waiting for GitHub…</span>
+                <div class="row-right">
+                  <button class="btn btn-sm btn-ghost" type="button" onclick="cancelSetupGithubAuth()">Cancel</button>
+                  <button class="btn btn-sm btn-action" type="button" onclick="completeSetupGithubAuth()">Complete sign-in</button>
+                </div>
+              </div>
+            `;
+          } else {
+            ghHost.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-action" type="button" onclick="startSetupGithubAuth()">${brandIco('github')}<span>Sign in with GitHub</span></button>
+                <button class="link" type="button" onclick="STATE.ob.ghPatOpen=!STATE.ob.ghPatOpen;saveState();renderView(false)">${STATE.ob.ghPatOpen ? 'Hide personal access token' : 'Use personal access token'}</button>
+              </div>
+            `;
+          }
+        } else {
+          ghHost.innerHTML = '';
+        }
+      }
       if (hostWrap && hostInp) {
         hostWrap.hidden = fMeta.urlRule === 'fixed';
         hostInp.placeholder = fMeta.placeholder;
         if (document.activeElement !== hostInp) hostInp.value = STATE.ob.forgeHostInput || '';
+      }
+      if (tokWrap) {
+        const showTok = fMeta.id !== 'github' || (!ghSignedIn && !STATE.ob.ghAuthPending && Boolean(STATE.ob.ghPatOpen));
+        tokWrap.style.display = showTok ? 'flex' : 'none';
+      }
+      if (saveTokBtn) {
+        saveTokBtn.textContent = 'Add token';
       }
 
       // 3. ChatGPT
@@ -4173,7 +4417,7 @@
           </div>
           ${isPending ? `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-              <span class="t-helper is-info" style="display:inline-flex;align-items:center;gap:8px"><span class="ring" style="width:12px;height:12px;border:2px solid rgb(79 134 255 / 0.3);border-top-color:var(--status-info);border-radius:50%;animation:spin .75s linear infinite"></span><span>Waiting for confirmation at <a class="link" href="https://auth.openai.com/codex/device" target="_blank" rel="noopener noreferrer">auth.openai.com/codex/device ↗</a>…</span></span>
+              <span class="t-helper muted">Waiting for confirmation…</span>
               <button class="btn btn-sm btn-action" type="button" onclick="completeBootProviderSignin('chatgpt')">Complete sign-in</button>
             </div>
           ` : `
@@ -4199,6 +4443,49 @@
         }
       }
       setCollapse(document.getElementById('siCol_claude'), clOpen);
+
+      // 5. Google (for Antigravity / Gemini CLI)
+      const ggSigned = STATE.ob.signedProviders.includes('google') || STATE.profiles.some(p => p.id === 'prof-google' || p.id === 'prof-key-gemini');
+      const ggOpen = !ggSigned && so === 'google';
+      const ggRight = document.getElementById('siRightGoogle');
+      if (ggRight) {
+        if (ggSigned) {
+          ggRight.innerHTML = `<span class="t-body-sm row-state is-success">${DS.check}<span>Signed in</span></span>`;
+        } else if (STATE.ob.signinFailed.google) {
+          ggRight.innerHTML = `<span class="t-helper is-danger">Sign-in failed</span><button class="btn btn-sm btn-outline" type="button" onclick="retryFailedBootSignin('google')">Retry</button>`;
+        } else {
+          ggRight.innerHTML = `<button class="btn btn-sm btn-outline" type="button" aria-expanded="${ggOpen}" onclick="toggleBootSigninRow('google')">${ggOpen ? 'Close' : 'Sign in'}</button>`;
+        }
+      }
+      setCollapse(document.getElementById('siCol_google'), ggOpen);
+      const ggBody = document.getElementById('siBodyGoogle');
+      if (ggBody && ggOpen) {
+        const sess = ensureDeviceCodeSession('boot-google');
+        const isExpired = Boolean(STATE.ob.deviceExpired.google) || sess.leftSec <= 0;
+        const isPending = Boolean(STATE.ob.devicePending && STATE.ob.devicePending.google);
+        ggBody.innerHTML = isExpired ? `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span class="t-helper is-warning">Device code expired.</span>
+            <button class="btn btn-sm btn-action" type="button" onclick="issueNewBootDeviceCode('google')">New code</button>
+          </div>
+        ` : `
+          <div class="code-well">
+            <code>${esc(sess.code)}</code>
+            <button class="btn btn-sm btn-ghost" type="button" aria-label="Copy device code" onclick="copyText('${esc(sess.code)}','Device code copied')">${DS.copy}</button>
+          </div>
+          ${isPending ? `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <span class="t-helper muted">Waiting for Google confirmation…</span>
+              <button class="btn btn-sm btn-action" type="button" onclick="completeBootProviderSignin('google')">Complete sign-in</button>
+            </div>
+          ` : `
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-action" type="button" onclick="startBootDeviceSignin('google','${esc(sess.code)}')">Copy code &amp; open</button>
+              <span class="t-helper muted tabular" style="margin-left:auto">Expires in <span data-device-timer="boot-google">${sess.mmss}</span></span>
+            </div>
+          `}
+        `;
+      }
     }
 
     function toggleBootSigninRow(id) {
@@ -4211,6 +4498,7 @@
     function switchSetupForgeTab(kind) {
       STATE.ob.forgeTab = kind;
       STATE.ob.forgeHostInput = '';
+      STATE.ob.ghAuthPending = false;
       const alertEl = document.getElementById('bsAlertGit');
       if (alertEl) alertEl.textContent = '';
       saveState();
@@ -4398,14 +4686,15 @@
         ? 'github.com'
         : (rawHost || meta.defaultHost).replace(/\/+$/, '');
 
-      // Strictly 1 token per forge kind (#5239), raw token discarded immediately
+      // Strictly 1 entry per forge kind (#5239), raw token discarded immediately
       const idx = STATE.forges.findIndex(f => f.kind === kind);
-      const entry = { kind, host, updated: 'Token saved just now' };
+      const entry = { kind, auth: 'token', host, updated: 'Token saved just now' };
       if (idx >= 0) STATE.forges[idx] = entry;
       else STATE.forges.push(entry);
 
       if (tokInp) tokInp.value = '';
       STATE.ob.forgeHostInput = '';
+      STATE.ob.ghPatOpen = false;
       STATE.ob.setupOpen = null;
       if (alertEl) alertEl.textContent = '';
       markSetupItemTriggered('git', true);
@@ -4539,8 +4828,8 @@
                 <button class="btn btn-pill btn-outline tool-pill more-pill" id="btnLnMoreMcps" type="button" aria-expanded="${d.moreMcps}" onclick="STATE.launch.moreMcps=!STATE.launch.moreMcps;saveState();renderView(false)">
                   <span id="lblLnMoreMcps">More (${moreMcps.length})</span>
                 </button>
+                <span class="t-helper muted" id="lnFluencePermNote" role="status" style="align-self:center" ${STATE.noApiKeyCreatePerm ? '' : 'hidden'}>Needs API key creation</span>
               </div>
-              <p class="t-helper note-warning" id="lnFluencePermNote" role="status" style="margin-top:8px" ${STATE.noApiKeyCreatePerm ? '' : 'hidden'}>Requires <code>api_key:create</code> permission on your role</p>
               <div class="collapse ${d.moreMcps ? 'open' : ''}" id="lnMoreMcpsCol"><div class="collapse-inner"><div class="chips" style="padding-top:10px">${moreMcps.map(m => `<button class="btn btn-pill btn-action tool-pill" type="button" data-ln-mcp="${m.slug}" aria-pressed="${d.mcps.includes(m.slug)}" onclick="toggleLaunchMcp('${m.slug}')">${brandIco(m.brand)}<span>${esc(m.name)}</span></button>`).join('')}</div></div></div>
             </div>
             <div class="footer">
@@ -4679,7 +4968,7 @@
           <div>
             <h2 class="t-heading-xs" style="margin-bottom:12px">Choose how to work</h2>
             <div class="grid-2">
-              <!-- Card 1 · Browser console (Primary / Zero-install) -->
+              <!-- Card 1 · Browser -->
               <div class="ready-card">
                 <div>
                   <div class="ready-card-top">
@@ -4687,63 +4976,64 @@
                     <span class="tag tag-info">Recommended</span>
                   </div>
                   <div class="row-title-line" style="margin-top:14px">
-                    <span class="t-heading-xs">Open ${esc(primaryAgent.name)} in browser</span>
-                    ${tipBtn('Browser console', 'Opens an encrypted interactive terminal directly in Fluence Console — works immediately with nothing installed on your computer.')}
+                    <span class="t-heading-xs">Browser</span>
+                    ${tipBtn('Browser', 'No prerequisite: the terminal opens in this tab.')}
                   </div>
-                  <p class="row-desc">Run Claude Code, Codex, OpenCode, or shell right in this tab — nothing to install.</p>
+                  <p class="row-desc">A terminal in this tab. Nothing to install.</p>
                 </div>
                 <div class="ready-card-actions">
-                  <button class="btn btn-pill btn-primary" type="button" onclick="openBox('${box.id}','console')">Open in browser</button>
+                  <button class="btn btn-pill btn-primary" type="button" onclick="openBox('${box.id}','console')">${brandIco(primaryAgent.icon)}<span>Open ${esc(primaryAgent.name)}</span></button>
                 </div>
               </div>
 
-              <!-- Card 2 · Desktop app (Claude Desktop & Cursor) -->
+              <!-- Card 2 · Desktop & IDE -->
               <div class="ready-card">
                 <div>
                   <div class="ready-card-top">
                     <span class="stack">${bubble36('claude')}${bubble36('cursor')}</span>
                   </div>
                   <div class="row-title-line" style="margin-top:14px">
-                    <span class="t-heading-xs">Claude Desktop &amp; Cursor</span>
-                    ${tipBtn('Claude Desktop & Cursor', 'Launches a remote SSH session inside Claude Desktop (`claude://code/new`) or Cursor using the subscription already logged in on your laptop — zero server sign-in required.')}
+                    <span class="t-heading-xs">Desktop &amp; IDE</span>
+                    ${tipBtn('Desktop & IDE', `Needs the app on your laptop${box.network === 'tailscale' ? ', and Tailscale on it signed in to your tailnet' : ''}. Cursor works over SSH.`)}
                   </div>
-                  <p class="row-desc">Use your laptop app and local subscription over SSH — no box login needed.</p>
+                  <p class="row-desc">Apps on your laptop.</p>
                 </div>
                 <div class="ready-card-actions">
-                  <button class="btn btn-pill btn-action" type="button" onclick="openConnectModal('${box.id}','desktop','claude')">${brandIco('claude')}<span>Claude Desktop</span></button>
+                  ${boxTools.includes('claude') ? `<button class="btn btn-pill btn-action is-claude" type="button" onclick="openConnectModal('${box.id}','desktop','claude')">${brandIco('claude')}<span>Claude Desktop</span></button>` : ''}
+                  ${boxTools.includes('codex') ? `<button class="btn btn-pill btn-outline" type="button" onclick="openConnectModal('${box.id}','desktop','codex')">${brandIco('codex')}<span>Codex Desktop</span></button>` : ''}
                   <button class="btn btn-pill btn-outline" type="button" onclick="openConnectModal('${box.id}','desktop','cursor')">${brandIco('cursor')}<span>Cursor</span></button>
                 </div>
               </div>
 
-              <!-- Card 3 · Mobile & web apps (Phone QR — dynamic installed tools + Moshi!) -->
+              <!-- Card 3 · Phone (QR) -->
               <div class="ready-card">
                 <div>
                   <div class="ready-card-top">
                     <span class="stack">${mobileIcons.map(ic => bubble36(ic)).join('')}</span>
                   </div>
                   <div class="row-title-line" style="margin-top:14px">
-                    <span class="t-heading-xs">Pair phone or tablet</span>
-                    ${tipBtn('Pair phone or tablet', 'Scan a one-time QR code to monitor turns, review diffs, and steer agents remotely from Moshi, OpenCode iOS, ChatGPT app, getbb.app, or Orca.')}
+                    <span class="t-heading-xs">Phone (QR)</span>
+                    ${tipBtn('Phone (QR)', `Needs the app on your phone${box.network === 'tailscale' ? ', and Tailscale on it signed in to your tailnet' : ''}.`)}
                   </div>
-                  <p class="row-desc">Scan a QR code to control sessions and approve changes from iOS or Android.</p>
+                  <p class="row-desc">Scan a QR code with a phone app.</p>
                 </div>
                 <div class="ready-card-actions">
-                  <button class="btn btn-pill btn-action" type="button" onclick="openConnectModal('${box.id}','phone')">Show pairing QR</button>
+                  <button class="btn btn-pill btn-action" type="button" onclick="openConnectModal('${box.id}','phone')">Show QR</button>
                 </div>
               </div>
 
-              <!-- Card 4 · SSH terminal (Inline copyable command + Add SSH key) -->
+              <!-- Card 4 · SSH -->
               <div class="ready-card">
                 <div>
                   <div class="ready-card-top">
                     ${glyphBubble36(DS.term24)}
-                    <button class="btn btn-sm btn-outline" type="button" onclick="openConnectModal('${box.id}','ssh')">Add SSH key</button>
+                    <button class="btn btn-sm btn-outline" type="button" onclick="openConnectModal('${box.id}','ssh')">Config and keys</button>
                   </div>
                   <div class="row-title-line" style="margin-top:14px">
-                    <span class="t-heading-xs">SSH terminal</span>
-                    ${tipBtn('SSH terminal', 'Connect from iTerm, Ghostty, Warp, or VS Code Remote. Add your public SSH key (`~/.ssh/id_ed25519.pub`) anytime.')}
+                    <span class="t-heading-xs">SSH</span>
+                    ${tipBtn('SSH', 'Needs an SSH key on your laptop. Add its public half under Config and keys.')}
                   </div>
-                  <p class="row-desc">Connect directly from any local terminal or IDE.</p>
+                  <p class="row-desc">From any terminal.</p>
                 </div>
                 <div class="code-well code-well-cmd" style="min-height:40px">
                   <code>${esc(sshCmd)}</code>
@@ -4753,11 +5043,10 @@
             </div>
           </div>
 
-          <!-- Below Section: Account defaults -->
+          <!-- Below Section: Your account -->
           <div class="section" style="margin-top:28px">
             <div class="section-head" style="margin-bottom:12px">
-              <h2 class="t-heading-xs">Account defaults</h2>
-              <span class="t-helper muted">Shared across your boxes and Cloud agents</span>
+              <h2 class="t-heading-xs">Your account</h2>
             </div>
             <div class="card rows">
               <div class="row click row-rich" tabindex="0" role="link" onclick="go('profiles')" onkeydown="if(event.key==='Enter'||event.key===' '){if(event.target===this){event.preventDefault();go('profiles');}}">
@@ -4765,9 +5054,9 @@
                 <div class="row-main">
                   <div class="row-title-line">
                     <span class="t-body-md">AI profiles</span>
-                    ${tipBtn('AI profiles', 'Saved ChatGPT logins, Claude setup-tokens, and provider API keys shared across unattended CLI sessions and Cloud agents.')}
+                    ${tipBtn('AI profiles', 'Subscriptions and API keys, kept for your account. Agents on every box use them.')}
                   </div>
-                  <div class="row-desc">Subscriptions &amp; API keys for unattended CLI and Cloud agents</div>
+                  <div class="row-desc">Sign-ins and keys your agents use.</div>
                 </div>
                 <div class="row-right">
                   <span class="t-body-sm ${defProf ? 'muted' : ''}">${defProf ? `${esc(defProf.name)} · Default` : 'Add AI profile'}</span>
@@ -4780,9 +5069,9 @@
                 <div class="row-main">
                   <div class="row-title-line">
                     <span class="t-body-md">Secrets</span>
-                    ${tipBtn('Secrets', 'Account-wide environment variables and GitHub, GitLab, or Forgejo tokens sealed to your boxes (`0600`). Raw values are never displayed after saving.')}
+                    ${tipBtn('Secrets', 'Values are never shown. Boxes receive them sealed, straight from your browser.')}
                   </div>
-                  <div class="row-desc">Encrypted env vars and Git forge tokens</div>
+                  <div class="row-desc">Keys and tokens, shared by every box.</div>
                 </div>
                 <div class="row-right">
                   <span class="t-body-sm ${secCnt || forgeCnt ? 'muted tabular' : ''}">${esc(secSummary)}</span>
@@ -4795,9 +5084,9 @@
                 <div class="row-main">
                   <div class="row-title-line">
                     <span class="t-body-md">Integrations</span>
-                    ${tipBtn('Integrations', '1-click OAuth and custom MCP servers pre-wired into Claude Code, Codex, and OpenCode across your boxes.')}
+                    ${tipBtn('Integrations', 'MCP servers added to your account. Agents on every box can call them.')}
                   </div>
-                  <div class="row-desc">Enabled 1-click &amp; custom MCP tool servers</div>
+                  <div class="row-desc">Tools your agents can call.</div>
                 </div>
                 <div class="row-right">
                   <span class="t-body-sm muted tabular">${mcpCnt} enabled</span>
@@ -4810,9 +5099,9 @@
                 <div class="row-main">
                   <div class="row-title-line">
                     <span class="t-body-md">Skills</span>
-                    ${tipBtn('Skills', 'Skill repositories, uploaded `SKILL.md` workflows, global `AGENTS.md` instructions, and personal dotfiles.')}
+                    ${tipBtn('Skills', 'Skill repositories pulled onto every box and updated when it is idle.')}
                   </div>
-                  <div class="row-desc">Skill repositories and global AGENTS.md rules</div>
+                  <div class="row-desc">Skill packs for your agents.</div>
                 </div>
                 <div class="row-right">
                   <span class="t-body-sm ${skCnt ? 'muted tabular' : ''}">${skCnt ? `${skCnt} enabled` : 'Add skills'}</span>
@@ -4825,9 +5114,9 @@
                 <div class="row-main">
                   <div class="row-title-line">
                     <span class="t-body-md">Cloud agents</span>
-                    ${tipBtn('Cloud agents', 'Dispatch autonomous background tasks against a Git branch with a strict dollar budget cap; opens a pull request when checks pass.')}
+                    ${tipBtn('Cloud agents', 'Agents on the box start them through Fluence MCP. They appear in Agents → Cloud agents.')}
                   </div>
-                  <div class="row-desc">Run autonomous background tasks on branches &amp; PRs</div>
+                  <div class="row-desc">Agents that work on their own.</div>
                 </div>
                 <div class="row-right">
                   <span class="t-body-sm muted tabular">${caCnt ? caCnt : 'None yet'}</span>
@@ -5030,14 +5319,17 @@
       if (providerId === 'chatgpt' && !STATE.profiles.some(p => p.id === 'prof-chatgpt')) {
         STATE.profiles.push({ id: 'prof-chatgpt', name: 'ChatGPT', brand: 'codex', auth: 'device-code', label: 'Device code · auth.openai.com', isDefault: !hasDef, expiring: false });
       }
+      if (providerId === 'google' && !STATE.profiles.some(p => p.id === 'prof-google')) {
+        STATE.profiles.push({ id: 'prof-google', name: 'Google', brand: 'gemini', auth: 'device-code', label: 'Device code · accounts.google.com', isDefault: !hasDef, expiring: false });
+      }
       if (providerId === 'github' && !STATE.forges.some(f => f.kind === 'github')) {
-        STATE.forges.push({ kind: 'github', host: 'github.com', updated: 'Just now' });
+        STATE.forges.push({ kind: 'github', auth: 'app', host: 'github.com', updated: 'Signed in just now' });
       }
       if (!STATE.ob.signedProviders.includes(providerId)) STATE.ob.signedProviders.push(providerId);
       STATE.ob.signinOpen = null;
       saveState();
       renderAll();
-      toast(`Signed in to ${providerId === 'chatgpt' ? 'ChatGPT' : 'GitHub'}`);
+      toast(`Signed in to ${providerId === 'chatgpt' ? 'ChatGPT' : providerId === 'google' ? 'Google' : 'GitHub'}`);
     }
 
     function submitBootClaudeToken() {
@@ -5125,7 +5417,7 @@
                       </button>
                     ` : ''}
                     ${actionBtn}
-                    <button class="icon-circle" type="button" aria-label="Actions for ${esc(b.name)}" onclick="openBoxMenuPopover(event,'${b.id}')">${DS.more}</button>
+                    <button class="icon-circle" type="button" aria-label="Actions for ${esc(b.name)}" onclick="openBoxMenuPopover(event,'${b.id}','list')">${DS.more}</button>
                   </div>
                 </div>
               `;
@@ -5170,11 +5462,11 @@
             `).join('')}
           </div>
 
-          <!-- Tab 1: Overview (Zero Cloud agents card — crystal-clear connection ways, honest tool status, and explicit Access & setup) -->
-          <div id="bdTab_overview" class="stack-col">
+          <!-- Tab 1: Overview (Calm, spacious Pult overview: Tools -> SSH strip -> uniform Setup) -->
+          <div id="bdTab_overview" class="stack-col" style="gap:22px">
             <div id="bdTailscaleBannerHost" hidden></div>
-            <div id="bdConnectWaysHost"></div>
             <div class="card rows" id="bdToolsCard"></div>
+            <div id="bdSshStripHost"></div>
             <div class="card rows" id="bdAppliedSetupCard"></div>
           </div>
 
@@ -5227,20 +5519,20 @@
           rail.innerHTML = `
             <button class="btn btn-sm btn-ghost" type="button" style="border-radius:9999px;padding:0 12px;color:var(--foreground)" onclick="wakeBox('${b.id}')">Wake</button>
             <span class="rail-sep"></span>
-            <button class="rail-btn" type="button" aria-label="More box actions" onclick="openBoxMenuPopover(event,'${b.id}')">${DS.more}</button>
+            <button class="rail-btn" type="button" aria-label="More box actions" onclick="openBoxMenuPopover(event,'${b.id}','detail')">${DS.more}</button>
           `;
         } else if (b.status === 'stopped') {
           rail.innerHTML = `
             <button class="btn btn-sm btn-ghost" type="button" style="border-radius:9999px;padding:0 12px;color:var(--foreground)" onclick="startStoppedBox('${b.id}')">Start</button>
             <span class="rail-sep"></span>
-            <button class="rail-btn" type="button" aria-label="More box actions" onclick="openBoxMenuPopover(event,'${b.id}')">${DS.more}</button>
+            <button class="rail-btn" type="button" aria-label="More box actions" onclick="openBoxMenuPopover(event,'${b.id}','detail')">${DS.more}</button>
           `;
         } else {
           rail.innerHTML = `
             <button class="rail-btn" type="button" title="Stop box" aria-label="Stop box" onclick="confirmStopBox('${b.id}')">${DS.stop}</button>
             <button class="rail-btn" type="button" title="Reboot box" aria-label="Reboot box" onclick="confirmRebootBox('${b.id}',false)">${DS.reboot}</button>
             <span class="rail-sep"></span>
-            <button class="rail-btn" type="button" aria-label="More box actions" onclick="openBoxMenuPopover(event,'${b.id}')">${DS.more}</button>
+            <button class="rail-btn" type="button" aria-label="More box actions" onclick="openBoxMenuPopover(event,'${b.id}','detail')">${DS.more}</button>
           `;
         }
       }
@@ -5337,18 +5629,10 @@
     function syncBoxOverviewTab(b) {
       const updates = boxAvailableUpdates(b);
       const tsConnected = STATE.tailscaleState === 'connected';
-      const tsReachable = b.network === 'public' || tsConnected;
       const sshHost = b.network === 'public' ? b.publicIp : (b.tailscaleHost || b.tailscaleIp);
       const sshCmd = `ssh ubuntu@${sshHost}`;
-      const mobileIcons = getBoxMobileIcons(b.tools);
-      const mobileAppNames = [];
-      if (b.tools.includes('opencode')) mobileAppNames.push('OpenCode');
-      if (b.tools.includes('codex')) mobileAppNames.push('ChatGPT');
-      if (b.tools.includes('bb')) mobileAppNames.push('bb');
-      if (b.tools.includes('orca')) mobileAppNames.push('Orca');
-      mobileAppNames.push('Moshi');
 
-      // 1. Top Tailscale Readiness Banner when Private network is selected & Tailscale is not signed in yet
+      // 1. Top Tailscale Readiness Banner ONLY when Private network is selected & Tailscale is not signed in yet
       const tsBanner = document.getElementById('bdTailscaleBannerHost');
       if (tsBanner) {
         if (b.network === 'tailscale' && !tsConnected) {
@@ -5367,8 +5651,8 @@
                 </div>
               </div>
               <div class="row-right">
-                <button class="btn btn-pill btn-outline" type="button" style="height:36px" onclick="switchBoxTab('console')">Open browser console</button>
-                <button class="btn btn-pill btn-action" type="button" style="height:36px" onclick="${pending ? 'approveTailscaleDevice()' : 'connectTailscaleOnBoot()'}">${pending ? 'Approve device' : 'Sign in'}</button>
+                <button class="btn btn-pill btn-outline" type="button" style="height:34px" onclick="switchBoxTab('console')">Open browser console</button>
+                <button class="btn btn-pill btn-action" type="button" style="height:34px" onclick="${pending ? 'approveTailscaleDevice()' : 'connectTailscaleOnBoot()'}">${pending ? 'Approve device' : 'Sign in'}</button>
               </div>
             </div>
           `;
@@ -5378,98 +5662,14 @@
         }
       }
 
-      // 2. 4-Way Connect to this box bar
-      const waysHost = document.getElementById('bdConnectWaysHost');
-      if (waysHost) {
-        waysHost.innerHTML = `
-          <div>
-            <div class="section-head" style="margin-bottom:10px">
-              <div class="title-with-tip">
-                <h2 class="t-heading-xs">Start working</h2>
-                ${tipBtn('Start working', 'Four ways into your box. Browser console works immediately in this tab; Desktop, Phone QR, and SSH connect directly to your VM.')}
-              </div>
-              <span class="t-helper muted">Or click Connect on any tool below</span>
-            </div>
-            <div class="connect-grid-4">
-              <div class="connect-way click" tabindex="0" role="button" onclick="switchBoxTab('console')" onkeydown="if(event.key==='Enter'||event.key===' '){if(event.target===this){event.preventDefault();switchBoxTab('console');}}">
-                <div class="connect-way-top">
-                  ${glyphBubble36(DS.term24)}
-                  <span class="tag ${b.status === 'ready' ? 'tag-success' : 'tag-neutral'}">${b.status === 'ready' ? 'Ready now' : esc(b.status)}</span>
-                </div>
-                <div>
-                  <div class="row-title-line">
-                    <span class="t-body-md">Browser console</span>
-                    ${tipBtn('Browser console', 'Zero-install interactive terminal directly inside Fluence Console. Works even before Tailscale or SSH keys are configured.')}
-                  </div>
-                  <div class="row-desc">Run agents or shell in this tab — zero install.</div>
-                </div>
-              </div>
-
-              <div class="connect-way click" tabindex="0" role="button" onclick="openConnectModal('${b.id}','desktop')" onkeydown="if(event.key==='Enter'||event.key===' '){if(event.target===this){event.preventDefault();openConnectModal('${b.id}','desktop');}}">
-                <div class="connect-way-top">
-                  <span class="stack">${bubble36('claude')}${bubble36('cursor')}</span>
-                  <span class="tag ${tsReachable ? 'tag-success' : 'tag-warning'}">${tsReachable ? 'Ready' : 'Needs Tailscale'}</span>
-                </div>
-                <div>
-                  <div class="row-title-line">
-                    <span class="t-body-md">Desktop &amp; IDE</span>
-                    ${tipBtn('Desktop & IDE', 'Launches a remote SSH workspace in Claude Desktop (`claude://code/new`), Cursor, or Codex Desktop using your laptop login.')}
-                  </div>
-                  <div class="row-desc">Claude Desktop &amp; Cursor using local login.</div>
-                </div>
-              </div>
-
-              <div class="connect-way click" tabindex="0" role="button" onclick="openConnectModal('${b.id}','phone')" onkeydown="if(event.key==='Enter'||event.key===' '){if(event.target===this){event.preventDefault();openConnectModal('${b.id}','phone');}}">
-                <div class="connect-way-top">
-                  <span class="stack">${mobileIcons.map(ic => bubble36(ic)).join('')}</span>
-                  <span class="tag tag-info">QR pair</span>
-                </div>
-                <div>
-                  <div class="row-title-line">
-                    <span class="t-body-md">Phone (QR)</span>
-                    ${tipBtn('Phone (QR)', 'Scan a QR code from your phone to monitor turns, review diffs, and steer agents remotely.')}
-                  </div>
-                  <div class="row-desc">${esc(mobileAppNames.join(', '))}.</div>
-                </div>
-              </div>
-
-              <div class="connect-way click" tabindex="0" role="button" onclick="openConnectModal('${b.id}','ssh')" onkeydown="if(event.key==='Enter'||event.key===' '){if(event.target===this){event.preventDefault();openConnectModal('${b.id}','ssh');}}">
-                <div class="connect-way-top">
-                  ${glyphBubble36(DS.term24)}
-                  <span class="tag ${tsReachable ? 'tag-neutral' : 'tag-warning'}">${b.mosh ? 'SSH + Mosh' : 'SSH'}</span>
-                </div>
-                <div>
-                  <div class="row-title-line">
-                    <span class="t-body-md">SSH terminal</span>
-                    ${tipBtn('SSH terminal', 'Connect from iTerm, Ghostty, Warp, or VS Code Remote. Manage public SSH keys and `~/.ssh/config` here.')}
-                  </div>
-                  ${tsReachable ? `
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;background:var(--surface-inset);padding:5px 8px;border-radius:8px" onclick="event.stopPropagation()">
-                      <code class="mono truncate" style="font-size:11px;color:var(--foreground)">${esc(sshCmd)}</code>
-                      <button class="icon-sq" style="width:22px;height:22px;flex:none" type="button" aria-label="Copy SSH command" onclick="copyText('${esc(sshCmd)}','Copied SSH command')">${DS.copy}</button>
-                    </div>
-                  ` : `
-                    <div class="row-desc is-warning">Sign in to Tailscale to get your .ts.net SSH address.</div>
-                  `}
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      // 3. Tools card — honest auth/service status + per-tool Connect button (NEVER misleading [Web] on Codex!)
-      const hasClaudeAuth = STATE.profiles.some(p => p.brand === 'claude') || STATE.secrets.some(s => s.name === 'ANTHROPIC_API_KEY');
+      // 2. Calm, 1-line Tools card (matching agentbox-box-ready-desktop.png — zero green badge soup, zero 2nd-line prose)
       const hasCodexAuth = STATE.profiles.some(p => p.brand === 'codex') || STATE.secrets.some(s => s.name === 'OPENAI_API_KEY');
 
       const toolsCard = document.getElementById('bdToolsCard');
       if (toolsCard) {
         toolsCard.innerHTML = `
           <div class="row" style="min-height:50px">
-            <div class="row-main title-with-tip">
-              <span class="t-heading-xs">Tools</span>
-              ${tipBtn('Installed tools', 'Installed in an atomic Nix profile on this box. Update or roll back generations in 1 click without touching your workspace files.')}
-            </div>
+            <span class="t-heading-xs row-main">Tools</span>
             <div class="row-right">
               ${updates.length > 0 ? `
                 <button class="update-pill tabular" type="button" onclick="handleUpdateToolsClick('${b.id}')">
@@ -5484,254 +5684,221 @@
             const meta = getTool(tid) || { id: tid, name: tid, icon: 'fluence', version: '1.0.0', latest: '1.0.0', entry: 'cli', cli: tid };
             const curVer = (b.toolVersions && b.toolVersions[tid]) || meta.version;
             const hasBump = curVer !== meta.latest;
-
-            let statusTag = '';
-            let descLine = '';
-            let actionsHtml = '';
-
-            if (tid === 'claude') {
-              statusTag = hasClaudeAuth
-                ? `<span class="tag tag-success"><span class="dot"></span><span>Token saved</span></span>`
-                : `<span class="tag tag-success"><span class="dot"></span><span>Ready</span></span>`;
-              descLine = hasClaudeAuth
-                ? 'Headless token saved · ready in Browser Console, Claude Desktop, and CLI.'
-                : 'Uses local laptop login in Claude Desktop, or sign in inside Browser Console.';
-              actionsHtml = `<button class="btn btn-sm btn-action" type="button" onclick="openConnectModal('${b.id}','browser','claude')">Connect</button>`;
-            } else if (tid === 'codex') {
-              statusTag = hasCodexAuth
-                ? `<span class="tag tag-success"><span class="dot"></span><span>Signed in</span></span>`
-                : `<span class="tag tag-warning"><span class="dot"></span><span>Not signed in</span></span>`;
-              descLine = hasCodexAuth
-                ? 'ChatGPT session active · ready in Browser Console, Codex Desktop, and mobile QR.'
-                : 'Sign in with a ChatGPT device code or OPENAI_API_KEY to run Codex.';
-              actionsHtml = `
-                ${!hasCodexAuth ? `<button class="btn btn-sm btn-outline" type="button" onclick="openWebOrPairTool('${b.id}','codex')">Sign in</button>` : ''}
-                <button class="btn btn-sm btn-action" type="button" onclick="openConnectModal('${b.id}','browser','codex')">Connect</button>
-              `;
-            } else if (tid === 'opencode' || tid === 'bb' || tid === 'orca') {
-              if (b.status !== 'ready') {
-                statusTag = `<span class="tag tag-neutral">${esc(b.status)}</span>`;
-              } else if (!tsReachable) {
-                statusTag = `<span class="tag tag-warning"><span class="dot"></span><span>Waiting for Tailscale</span></span>`;
-              } else {
-                statusTag = `<span class="tag tag-success"><span class="dot"></span><span>Service running</span></span>`;
-              }
-              descLine = tid === 'opencode'
-                ? (tsReachable ? 'Ready in Browser Console, OpenCode Web UI, and OpenCode Phone QR.' : 'Ready in Browser Console · sign in to Tailscale (or use 24h tunnel) for Web & Phone QR.')
-                : tid === 'bb'
-                  ? (tsReachable ? 'Web UI and getbb.app mobile QR pairing active.' : 'Sign in to Tailscale to reach bb Web UI and getbb.app QR pairing.')
-                  : (tsReachable ? 'Agent supervisor and Orca mobile QR pairing active.' : 'Sign in to Tailscale to reach Orca Web and mobile pairing.');
-              actionsHtml = `<button class="btn btn-sm btn-action" type="button" onclick="openConnectModal('${b.id}','${tid === 'orca' ? 'phone' : 'browser'}','${tid}')">Connect</button>`;
-            } else if (tid === 'agy' || tid === 'cursor') {
-              statusTag = `<span class="tag tag-success"><span class="dot"></span><span>Installed</span></span>`;
-              descLine = 'Attach over SSH from your desktop IDE or run via Browser Console.';
-              actionsHtml = `<button class="btn btn-sm btn-action" type="button" onclick="openConnectModal('${b.id}','desktop','${tid}')">Connect</button>`;
-            } else {
-              statusTag = `<span class="tag tag-success"><span class="dot"></span><span>Installed</span></span>`;
-              descLine = `Installed in PATH (${meta.cli}) · run in Browser Console or over SSH.`;
-              actionsHtml = `<button class="btn btn-sm btn-action" type="button" onclick="openConnectModal('${b.id}','browser','${tid}')">Connect</button>`;
-            }
+            const needsSignin = tid === 'codex' && !hasCodexAuth;
+            const defaultTab = tid === 'orca' ? 'phone' : (tid === 'agy' || tid === 'cursor') ? 'desktop' : 'browser';
 
             return `
-              <div class="row row-rich">
+              <div class="row" style="min-height:60px;padding:12px 0">
                 ${bubble36(meta.icon)}
-                <div class="row-main">
-                  <div class="row-title-line">
-                    <span class="t-body-md">${esc(meta.name)}</span>
-                    <span class="t-body-sm mono muted">v${esc(curVer)}</span>
-                    ${hasBump ? `<button class="ver-bump-pill mono" type="button" onclick="applyBoxToolUpdates('${b.id}',['${meta.id}'])">↑ ${esc(meta.latest)}</button>` : ''}
-                    ${statusTag}
-                  </div>
-                  <div class="row-desc">${esc(descLine)}</div>
+                <div class="row-main row-title-line" style="gap:8px">
+                  <span class="t-body-md">${esc(meta.name)}</span>
+                  <span class="t-body-sm mono muted">v${esc(curVer)}</span>
+                  ${hasBump ? `<button class="ver-bump-pill mono" type="button" onclick="applyBoxToolUpdates('${b.id}',['${meta.id}'])">↑ ${esc(meta.latest)}</button>` : ''}
+                  ${needsSignin ? `<span class="tag tag-warning">Not signed in</span>` : ''}
                 </div>
-                <div class="row-right">${actionsHtml}</div>
+                <div class="row-right">
+                  ${needsSignin ? `<button class="btn btn-pill btn-outline" type="button" style="height:32px;padding:0 13px" onclick="openWebOrPairTool('${b.id}','codex')">Sign in</button>` : ''}
+                  <button class="btn btn-pill btn-action setup-btn" type="button" onclick="openConnectModal('${b.id}','${defaultTab}','${tid}')">Connect</button>
+                </div>
               </div>
             `;
           }).join('')}
         `;
       }
 
-      // 4. Explicit Access & setup card (replaces cryptic 6px dots and vague "4 active" counts; zero Cloud agents card!)
+      // 3. Calm SSH strip below Tools (matching agentbox-box-ready-desktop.png)
+      const sshStrip = document.getElementById('bdSshStripHost');
+      if (sshStrip) {
+        sshStrip.innerHTML = `
+          <div class="ssh-strip">
+            <span class="t-body-sm muted" style="padding-left:4px">SSH</span>
+            <div class="ssh-cmd-pill">
+              <code class="mono">${esc(sshCmd)}</code>
+              <button class="icon-sq" style="width:26px;height:26px" type="button" aria-label="Copy SSH command" onclick="copyText('${esc(sshCmd)}','Copied SSH command')">${DS.copy}</button>
+            </div>
+            <button class="btn btn-sm btn-ghost" type="button" style="color:var(--foreground);gap:6px;height:32px;padding:0 10px;border-radius:9999px" onclick="openConnectModal('${b.id}','desktop','cursor')">${brandIco('cursor')}<span>Cursor</span></button>
+            <button class="btn btn-sm btn-ghost" type="button" style="color:var(--foreground);gap:6px;height:32px;padding:0 10px;border-radius:9999px" onclick="openConnectModal('${b.id}','phone','moshi')"><span class="mosh-mark">${BRAND.moshi}</span><span>Moshi</span></button>
+          </div>
+        `;
+      }
+
+      // 4. Calm, uniform Setup card (1-line 3-part rows, zero badge soup, 100% uniform secondary pill buttons)
       const setupCard = document.getElementById('bdAppliedSetupCard');
       if (setupCard) {
         const fluenceMcpOn = b.mcpKeyActive !== false && !STATE.noApiKeyCreatePerm;
         const activeMcpSlugs = (b.mcps || []).filter(sl => sl !== 'fluence' || fluenceMcpOn);
         const namedMcps = activeMcpSlugs.map(sl => getMcpMeta(sl)?.name || sl);
-        const enabledRepos = STATE.skillRepos.filter(r => r.enabled).map(r => r.name);
-        const allSkillSources = [...enabledRepos, ...STATE.uploadedSkills.map(u => u.name)];
+        const nonDefaultMcps = activeMcpSlugs.filter(sl => sl !== 'fluence');
+        const enabledRepoItems = STATE.skillRepos.filter(r => r.enabled);
         const skCnt = totalActiveSkillsCount();
         const boxSecrets = STATE.secrets.filter(s => s.scopeMode === 'all' || (s.boxIds || []).includes(b.id));
         const shName = (SHELL_OPTIONS.find(x => x.id === (b.shell || 'bash')) || SHELL_OPTIONS[0]).short;
-        const muxName = (MUX_OPTIONS.find(x => x.id === (b.mux || 'none')) || MUX_OPTIONS[0]).short;
+        const muxObj = MUX_OPTIONS.find(x => x.id === (b.mux || 'none')) || MUX_OPTIONS[0];
         const agLineCount = STATE.agentsMd.trim() ? STATE.agentsMd.trim().split(/\r?\n/).length : 0;
 
-        let netTag = '';
-        let netDesc = '';
-        let netBtn = '';
+        const chkHtml = `<span class="setup-check" aria-hidden="true">${DS.check}</span>`;
+
+        // Row 1: Tailscale / Public IPv4 (with ?)
+        let netTitle = b.network === 'public' ? 'Public IPv4' : 'Tailscale';
+        let netTip = b.network === 'public'
+          ? tipBtn('Public IPv4', 'Reached directly at its public IPv4 address over SSH.')
+          : tipBtn('Tailscale', 'Tailscale is a private network app, free for personal use. Install it on your laptop and sign in to reach the box by name. The browser entrance works without it.');
+        let netStatusHtml = '';
+        let netBtnLbl = 'Manage';
+        let netBtnAct = '';
         if (b.network === 'public') {
-          netTag = `<span class="tag tag-success"><span class="dot"></span><span>Public IPv4</span></span>`;
-          netDesc = `<span class="mono">${esc(b.publicIp)}</span> · directly reachable on port 22`;
-          netBtn = `<button class="btn btn-sm btn-ghost" type="button" onclick="openConnectModal('${b.id}','ssh')">SSH details</button>`;
+          netStatusHtml = `${chkHtml}<span class="t-body-sm muted mono setup-status-text">${esc(b.publicIp)}</span>`;
+          netBtnLbl = 'Manage';
+          netBtnAct = `openConnectModal('${b.id}','ssh')`;
         } else if (tsConnected) {
-          netTag = `<span class="tag tag-success"><span class="dot"></span><span>Signed in</span></span>`;
-          netDesc = `Tailscale mesh · <span class="mono">${esc(b.tailscaleHost)}</span>`;
-          netBtn = `<button class="btn btn-sm btn-ghost" type="button" onclick="openTailscaleStatusPopover(event,'${b.id}')">Manage</button>`;
+          netStatusHtml = `${chkHtml}<span class="t-body-sm muted setup-status-text">Signed in · <span class="mono">${esc(b.tailscaleHost)}</span></span>`;
+          netBtnLbl = 'Manage';
+          netBtnAct = `openTailscaleStatusPopover(event,'${b.id}')`;
         } else if (STATE.tailscaleState === 'pending_admin') {
-          netTag = `<span class="tag tag-warning"><span class="dot"></span><span>Awaiting approval</span></span>`;
-          netDesc = 'Device waiting for admin approval in your Tailscale console.';
-          netBtn = `<button class="btn btn-sm btn-outline" type="button" onclick="approveTailscaleDevice()">Approve</button>`;
+          netStatusHtml = `<span class="t-body-sm is-warning setup-status-text">Waiting for approval</span>`;
+          netBtnLbl = 'Approve';
+          netBtnAct = `approveTailscaleDevice()`;
         } else {
-          netTag = `<span class="tag tag-warning"><span class="dot"></span><span>Not signed in</span></span>`;
-          netDesc = 'Private Tailscale link not active yet · Browser Console still works.';
-          netBtn = `<button class="btn btn-sm btn-outline" type="button" onclick="connectTailscaleOnBoot()">Sign in</button>`;
+          netStatusHtml = `<span class="t-body-sm is-warning setup-status-text">Not signed in</span>`;
+          netBtnLbl = 'Sign in';
+          netBtnAct = `connectTailscaleOnBoot()`;
         }
 
-        const forgeNames = STATE.forges.map(f => {
-          const fk = FORGE_KINDS.find(k => k.id === f.kind);
-          return `${fk ? fk.name : f.kind} (${f.host})`;
-        });
+        // Row 2: Git (no ?)
+        const ghEntry = STATE.forges.find(f => f.kind === 'github');
+        const ghSignedIn = Boolean(ghEntry && ghEntry.auth !== 'token');
+        let gitStatusHtml = '';
+        if (ghSignedIn && STATE.forges.length > 1) {
+          const names = STATE.forges.map(f => FORGE_KINDS.find(k => k.id === f.kind)?.name || f.kind);
+          gitStatusHtml = `${chkHtml}<span class="t-body-sm muted setup-status-text">${esc(names.join(', '))}</span>`;
+        } else if (ghSignedIn) {
+          gitStatusHtml = `${chkHtml}<span class="t-body-sm muted setup-status-text">GitHub signed in</span>`;
+        } else if (STATE.forges.length > 0) {
+          const names = STATE.forges.map(f => `${FORGE_KINDS.find(k => k.id === f.kind)?.name || f.kind} token`);
+          gitStatusHtml = `${chkHtml}<span class="t-body-sm muted setup-status-text">${esc(names.join(', '))}</span>`;
+        } else {
+          gitStatusHtml = `<span class="t-body-sm muted setup-status-text">Not signed in</span>`;
+        }
+        const gitBtnLbl = ghEntry ? 'Manage' : 'Sign in';
+        const gitBtnAct = `STATE.gitCardOpen=true;STATE.gitCardKind='github';go('secrets')`;
+
+        // Row 3: Fluence MCP (with ?)
+        const mcpStatusHtml = fluenceMcpOn
+          ? `${chkHtml}<span class="t-body-sm muted setup-status-text">Enabled</span>`
+          : STATE.noApiKeyCreatePerm
+            ? `<span class="t-body-sm muted setup-status-text">Needs API key creation</span>`
+            : `<span class="t-body-sm muted setup-status-text">Off</span>`;
+        const mcpBtnHtml = fluenceMcpOn
+          ? `<button class="btn btn-pill btn-action setup-btn" type="button" onclick="openFluenceMcpKeyPopover(event,'${b.id}')">Manage</button>`
+          : `<button class="btn btn-pill btn-action setup-btn" type="button" ${STATE.noApiKeyCreatePerm ? 'disabled' : ''} onclick="enableBoxFluenceMcp('${b.id}')">Enable</button>`;
+
+        // Row 4: Integrations (no ?)
+        const intStatusHtml = namedMcps.length
+          ? `<span class="t-body-sm muted setup-status-text">${esc(namedMcps.join(', '))}</span>`
+          : `<span class="t-body-sm muted setup-status-text">None</span>`;
+        const intBtnLbl = nonDefaultMcps.length > 0 ? 'Manage' : 'Add';
+
+        // Row 5: Skills (no ?)
+        const skillLabels = [
+          ...enabledRepoItems.map(r => `${r.name} (${r.skills.length})`),
+          ...STATE.uploadedSkills.map(u => u.name)
+        ];
+        const skillsStatusHtml = skillLabels.length
+          ? `<span class="t-body-sm muted setup-status-text">${esc(skillLabels.join(', '))}</span>`
+          : `<span class="t-body-sm muted setup-status-text">None</span>`;
+        const skillsBtnLbl = skCnt > 0 ? 'Manage' : 'Add';
+
+        // Row 6: Secrets (no ?)
+        const secretsLabel = boxSecrets.length === 0
+          ? 'None'
+          : boxSecrets.length <= 2
+            ? boxSecrets.map(s => s.name).join(', ')
+            : `${boxSecrets.length} keys`;
+        const secretsStatusHtml = `<span class="t-body-sm muted ${boxSecrets.length > 0 && boxSecrets.length <= 2 ? 'mono' : 'tabular'} setup-status-text">${esc(secretsLabel)}</span>`;
+        const secretsBtnLbl = boxSecrets.length > 0 ? 'Manage' : 'Add';
+
+        // Row 7: Shell & dotfiles (no ?)
+        const shellParts = [shName];
+        if (muxObj.id !== 'none') shellParts.push(muxObj.short);
+        shellParts.push(`Mosh ${b.mosh ? 'on' : 'off'}`);
+        if (agLineCount) shellParts.push('AGENTS.md');
+        if (STATE.dotfilesRepo) shellParts.push(STATE.dotfilesRepo);
+        const shellStatusHtml = `<span class="t-body-sm muted setup-status-text">${esc(shellParts.join(' · '))}</span>`;
 
         setupCard.innerHTML = `
           <div class="row" style="min-height:50px">
-            <div class="row-main title-with-tip">
-              <span class="t-heading-xs">Access &amp; setup</span>
-              ${tipBtn('Access & setup', 'Exact connection state and account defaults currently applied on this box.')}
-            </div>
+            <span class="t-heading-xs row-main">Setup</span>
             <div class="row-right">
               ${b.setupOutdated ? `
-                <span class="tag tag-warning">Outdated account setup</span>
-                <button class="btn btn-sm btn-action" type="button" onclick="applyLatestSetupToBox('${b.id}')">Apply</button>
-              ` : `<span class="t-body-sm muted tabular">Generation #${b.gen} · Synced</span>`}
+                <span class="t-body-sm is-warning">Outdated</span>
+                <button class="btn btn-pill btn-action setup-btn" type="button" onclick="applyLatestSetupToBox('${b.id}')">Apply</button>
+              ` : `<span class="t-body-sm muted tabular">Synced · Gen #${b.gen}</span>`}
             </div>
           </div>
 
-          <!-- Network -->
-          <div class="row row-rich">
+          <div class="setup-row">
             ${b.network === 'public' ? glyphBubble36(DS.globe24) : bubble36('tailscale')}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Network</span>
-                ${tipBtn('Network', 'Private Tailscale mesh keeps zero public ports open; Public IPv4 assigns a dedicated IP address.')}
-                ${netTag}
-              </div>
-              <div class="row-desc">${netDesc}</div>
+            <div class="row-main row-title-line">
+              <span class="t-body-md">${esc(netTitle)}</span>
+              ${netTip}
             </div>
-            <div class="row-right">${netBtn}</div>
+            <div class="setup-status">${netStatusHtml}</div>
+            <button class="btn btn-pill btn-action setup-btn" type="button" onclick="${netBtnAct}">${netBtnLbl}</button>
           </div>
 
-          <!-- Fluence MCP -->
-          <div class="row row-rich">
-            ${bubble36('fluence')}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Fluence MCP</span>
-                ${tipBtn('Fluence MCP', 'Box-scoped Fluence credential so agents on this box can delegate tasks to Cloud agents and manage VMs, GPUs, and storage.')}
-                ${fluenceMcpOn
-                  ? `<span class="tag tag-success"><span class="dot"></span><span>Enabled</span></span>`
-                  : STATE.noApiKeyCreatePerm
-                    ? `<span class="tag tag-warning"><span class="dot"></span><span>Role restricted</span></span>`
-                    : `<span class="tag tag-neutral"><span class="dot"></span><span>Disabled</span></span>`}
-              </div>
-              <div class="row-desc">${fluenceMcpOn
-                ? 'Cloud agents &amp; Fluence platform tools active via scoped credential.'
-                : STATE.noApiKeyCreatePerm
-                  ? 'Requires api_key:create permission on your role.'
-                  : 'Turned off on this box · enable anytime to wire Cloud agents &amp; platform tools.'}</div>
-            </div>
-            <div class="row-right">
-              ${fluenceMcpOn
-                ? `<button class="btn btn-sm btn-ghost" type="button" onclick="openFluenceMcpKeyPopover(event,'${b.id}')">Manage</button>`
-                : `<button class="btn btn-sm btn-outline" type="button" ${STATE.noApiKeyCreatePerm ? 'disabled' : ''} onclick="enableBoxFluenceMcp('${b.id}')">Enable</button>`}
-            </div>
-          </div>
-
-          <!-- Git repositories -->
-          <div class="row row-rich">
+          <div class="setup-row">
             ${glyphBubble36(DS.git)}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Git repositories</span>
-                ${tipBtn('Git repositories', 'GitHub, GitLab, and Forgejo tokens mounted as `0600` git credentials on this box.')}
-                ${forgeNames.length
-                  ? `<span class="tag tag-success"><span class="dot"></span><span>Token saved</span></span>`
-                  : `<span class="tag tag-neutral">No token saved</span>`}
-              </div>
-              <div class="row-desc">${forgeNames.length ? esc(forgeNames.join(' · ')) : 'Public repositories only · add a token to clone private repos &amp; push PRs.'}</div>
+            <div class="row-main row-title-line">
+              <span class="t-body-md">Git</span>
             </div>
-            <div class="row-right">
-              <button class="btn btn-sm ${forgeNames.length ? 'btn-ghost' : 'btn-outline'}" type="button" onclick="STATE.gitCardOpen=true;go('secrets')">Add token</button>
-            </div>
+            <div class="setup-status">${gitStatusHtml}</div>
+            <button class="btn btn-pill btn-action setup-btn" type="button" onclick="${gitBtnAct}">${gitBtnLbl}</button>
           </div>
 
-          <!-- Integrations (named items, never anonymous counts) -->
-          <div class="row row-rich">
+          <div class="setup-row">
+            ${bubble36('fluence')}
+            <div class="row-main row-title-line">
+              <span class="t-body-md">Fluence MCP</span>
+              ${tipBtn('Fluence MCP', STATE.noApiKeyCreatePerm ? FLUENCE_MCP_REFUSED : FLUENCE_MCP_HINT)}
+            </div>
+            <div class="setup-status">${mcpStatusHtml}</div>
+            ${mcpBtnHtml}
+          </div>
+
+          <div class="setup-row">
             ${glyphBubble36(DS.plug)}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Integrations</span>
-                ${tipBtn('Integrations', '1-click and custom MCP tool servers wired into Claude Code, Codex, and OpenCode on this box.')}
-                ${namedMcps.length
-                  ? `<span class="tag tag-success"><span class="dot"></span><span>${namedMcps.length} enabled</span></span>`
-                  : `<span class="tag tag-neutral">None enabled</span>`}
-              </div>
-              <div class="row-desc">${namedMcps.length ? esc(namedMcps.join(', ')) : 'No MCP tool servers enabled on this box yet.'}</div>
+            <div class="row-main row-title-line">
+              <span class="t-body-md">Integrations</span>
             </div>
-            <div class="row-right">
-              <button class="btn btn-sm ${namedMcps.length ? 'btn-ghost' : 'btn-outline'}" type="button" onclick="go('mcps')">${namedMcps.length ? 'Manage' : 'Enable'}</button>
-            </div>
+            <div class="setup-status">${intStatusHtml}</div>
+            <button class="btn btn-pill btn-action setup-btn" type="button" onclick="go('mcps')">${intBtnLbl}</button>
           </div>
 
-          <!-- Skills -->
-          <div class="row row-rich">
+          <div class="setup-row">
             ${glyphBubble36(DS.skills)}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Skills</span>
-                ${tipBtn('Skills', 'Skill repositories and uploaded `SKILL.md` packs synced into `~/.claude/skills` and `~/.agents/skills`.')}
-                ${skCnt
-                  ? `<span class="tag tag-success"><span class="dot"></span><span>${skCnt} enabled</span></span>`
-                  : `<span class="tag tag-neutral">None enabled</span>`}
-              </div>
-              <div class="row-desc">${allSkillSources.length ? esc(allSkillSources.join(', ')) : 'No skill repositories or SKILL.md files enabled yet.'}</div>
+            <div class="row-main row-title-line">
+              <span class="t-body-md">Skills</span>
             </div>
-            <div class="row-right">
-              <button class="btn btn-sm ${skCnt ? 'btn-ghost' : 'btn-outline'}" type="button" onclick="go('skills')">${skCnt ? 'Manage' : 'Add skills'}</button>
-            </div>
+            <div class="setup-status">${skillsStatusHtml}</div>
+            <button class="btn btn-pill btn-action setup-btn" type="button" onclick="go('skills')">${skillsBtnLbl}</button>
           </div>
 
-          <!-- Secrets -->
-          <div class="row row-rich">
+          <div class="setup-row">
             ${glyphBubble36(DS.lock)}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Secrets</span>
-                ${tipBtn('Secrets', 'Encrypted environment variables sealed into `~/.config/agentbox/secrets.env` (`0600`). Only key names are displayed — never raw values.')}
-                ${boxSecrets.length
-                  ? `<span class="tag tag-success"><span class="dot"></span><span>${boxSecrets.length} ${boxSecrets.length === 1 ? 'key' : 'keys'} saved</span></span>`
-                  : `<span class="tag tag-neutral">No secrets</span>`}
-              </div>
-              <div class="row-desc">${boxSecrets.length
-                ? `<span class="mono">${esc(boxSecrets.slice(0, 4).map(s => s.name).join(', '))}${boxSecrets.length > 4 ? ` +${boxSecrets.length - 4}` : ''}</span>`
-                : 'No environment variables scoped to this box yet.'}</div>
+            <div class="row-main row-title-line">
+              <span class="t-body-md">Secrets</span>
             </div>
-            <div class="row-right">
-              <button class="btn btn-sm ${boxSecrets.length ? 'btn-ghost' : 'btn-outline'}" type="button" onclick="go('secrets')">${boxSecrets.length ? 'Manage' : 'Paste .env'}</button>
-            </div>
+            <div class="setup-status">${secretsStatusHtml}</div>
+            <button class="btn btn-pill btn-action setup-btn" type="button" onclick="go('secrets')">${secretsBtnLbl}</button>
           </div>
 
-          <!-- Shell, terminal & dotfiles -->
-          <div class="row row-rich">
+          <div class="setup-row">
             ${glyphBubble36(DS.sliders)}
-            <div class="row-main">
-              <div class="row-title-line">
-                <span class="t-body-md">Shell, terminal &amp; dotfiles</span>
-                ${tipBtn('Shell, terminal & dotfiles', 'Default login shell, persistent terminal multiplexer, Mosh UDP roaming, global `AGENTS.md` instructions, and personal dotfiles repository.')}
-              </div>
-              <div class="row-desc"><span class="mono">${esc(shName)}</span> · <span class="mono">${esc(muxName)}</span> · Mosh ${b.mosh ? 'on' : 'off'} · ${agLineCount ? `AGENTS.md (${agLineCount} lines)` : 'No AGENTS.md'} · <span class="mono">${STATE.dotfilesRepo ? esc(STATE.dotfilesRepo) : 'No dotfiles'}</span></div>
+            <div class="row-main row-title-line">
+              <span class="t-body-md">Shell &amp; dotfiles</span>
             </div>
-            <div class="row-right">
-              <button class="btn btn-sm btn-ghost" type="button" onclick="openBoxShellModal('${b.id}')">Configure</button>
-            </div>
+            <div class="setup-status">${shellStatusHtml}</div>
+            <button class="btn btn-pill btn-action setup-btn" type="button" onclick="openBoxShellModal('${b.id}')">Edit</button>
           </div>
         `;
       }
@@ -6689,12 +6856,21 @@
         if (f.repo.trim() && !repoValid) {
           repoGuard.innerHTML = `<p class="t-helper is-danger" role="alert">Enter owner/repo or a valid Git URL.</p>`;
         } else if (missingPrivateToken) {
-          repoGuard.innerHTML = `
-            <div class="banner banner-warn">
-              <span class="t-helper is-warning">No ${esc(forgeMeta.name)} token saved for private repository access.</span>
-              <button class="btn btn-sm btn-outline" type="button" onclick="STATE.returnTo='runs-new';STATE.gitCardOpen=true;STATE.gitCardKind='${forgeKind}';go('secrets')">Add ${esc(forgeMeta.name)} token</button>
-            </div>
-          `;
+          if (forgeKind === 'github') {
+            repoGuard.innerHTML = `
+              <div class="banner banner-warn">
+                <span class="t-helper is-warning">Sign in to GitHub for private repository access.</span>
+                <button class="btn btn-sm btn-outline" type="button" onclick="STATE.returnTo='runs-new';STATE.gitCardOpen=true;STATE.gitCardKind='github';STATE.gitCardGhPatOpen=false;go('secrets')">Sign in to GitHub</button>
+              </div>
+            `;
+          } else {
+            repoGuard.innerHTML = `
+              <div class="banner banner-warn">
+                <span class="t-helper is-warning">No ${esc(forgeMeta.name)} token saved for private repository access.</span>
+                <button class="btn btn-sm btn-outline" type="button" onclick="STATE.returnTo='runs-new';STATE.gitCardOpen=true;STATE.gitCardKind='${forgeKind}';go('secrets')">Add ${esc(forgeMeta.name)} token</button>
+              </div>
+            `;
+          }
         } else {
           repoGuard.innerHTML = '';
         }
@@ -6744,7 +6920,7 @@
         if (!hasAi) reason.textContent = 'Add an AI profile first.';
         else if (!taskOk) reason.textContent = 'Describe the task to execute.';
         else if (!repoValid) reason.textContent = 'Enter a valid repository.';
-        else if (missingPrivateToken) reason.textContent = `Save a ${forgeMeta.name} token for private access.`;
+        else if (missingPrivateToken) reason.textContent = forgeKind === 'github' ? 'Sign in to GitHub for private access.' : `Add a ${forgeMeta.name} token for private access.`;
         else reason.textContent = '';
       }
       if (btn) {
@@ -7242,6 +7418,8 @@
     function renderSecretsViewHtml(animate = false) {
       const fIdx = Math.max(0, FORGE_KINDS.findIndex(k => k.id === STATE.gitCardKind));
       const fMeta = FORGE_KINDS[fIdx] || FORGE_KINDS[0];
+      const ghEntry = STATE.forges.find(f => f.kind === 'github');
+      const ghSignedIn = Boolean(ghEntry && ghEntry.auth !== 'token');
 
       return `
         <div class="stage-list ${animate ? 'stage-enter' : ''}" data-view="secrets">
@@ -7249,7 +7427,7 @@
             <div>
               <div class="title-with-tip">
                 <h1 class="t-heading-xl">Secrets</h1>
-                ${tipBtn('Secrets', 'Encrypted environment variables and Git forge tokens sealed to your boxes (`0600`). Raw secret values are never stored in browser logs or displayed after saving.')}
+                ${tipBtn('Secrets', 'Encrypted environment variables and Git repository access sealed to your boxes (`0600`). Raw secret values are never stored in browser logs or displayed after saving.')}
               </div>
               ${renderDeliveryLineHtml()}
             </div>
@@ -7261,17 +7439,18 @@
           </div>
 
           <div class="stack-col">
-            <!-- Top card: Git repositories (#5239: strictly GitHub, GitLab, Forgejo) -->
+            <!-- Top card: Git repositories (#7175 GitHub Sign-in + #5239 GitLab & Forgejo tokens) -->
             <div class="card rows" id="gitReposCard">
               <div class="row" style="min-height:50px">
                 <div class="row-main title-with-tip">
                   <span class="t-heading-xs">Git repositories</span>
-                  ${tipBtn('Git repositories', 'Save one Personal Access Token per forge (GitHub, GitLab cloud/self-hosted, or Forgejo/Codeberg) so boxes and Cloud agents can clone private repos and open PRs.')}
+                  ${tipBtn('Git repositories', 'Sign in with GitHub (for git and gh across boxes and Cloud agents), or save one access token per GitLab or Forgejo instance.')}
                 </div>
-                <button class="btn btn-sm btn-outline" type="button" aria-expanded="${STATE.gitCardOpen}" onclick="STATE.gitCardOpen=!STATE.gitCardOpen;saveState();renderView(false)">${STATE.gitCardOpen ? 'Close' : 'Add token'}</button>
+                <button class="btn btn-sm btn-outline" type="button" aria-expanded="${STATE.gitCardOpen}" onclick="STATE.gitCardOpen=!STATE.gitCardOpen;saveState();renderView(false)">${STATE.gitCardOpen ? 'Close' : (ghEntry ? 'Add forge' : 'Sign in')}</button>
               </div>
               ${STATE.forges.length ? STATE.forges.map(fg => {
                 const km = FORGE_KINDS.find(k => k.id === fg.kind) || FORGE_KINDS[0];
+                const isGhApp = fg.kind === 'github' && fg.auth !== 'token';
                 return `
                   <div class="row row-rich">
                     ${bubble36(km.icon)}
@@ -7279,13 +7458,17 @@
                       <div class="row-title-line">
                         <span class="t-body-md">${esc(km.name)}</span>
                         <span class="t-body-sm mono muted">${esc(fg.host)}</span>
-                        <span class="tag tag-success"><span class="dot"></span><span>Token saved</span></span>
+                        <span class="tag tag-success"><span class="dot"></span><span>${isGhApp ? 'Signed in' : 'Token saved'}</span></span>
                       </div>
-                      <div class="row-desc">Mounted in <code>0600</code> Git credentials across your boxes.</div>
+                      <div class="row-desc">${isGhApp ? 'GitHub App authorization active for git and gh across your boxes and cloud agents.' : 'Mounted in <code>0600</code> Git credentials across your boxes.'}</div>
                     </div>
                     <div class="row-right">
-                      <button class="btn btn-sm btn-ghost" type="button" onclick="STATE.gitCardOpen=true;STATE.gitCardKind='${fg.kind}';STATE.gitCardHost='${esc(fg.host)}';saveState();renderView(false)">Replace</button>
-                      <button class="btn btn-sm btn-ghost" type="button" onclick="confirmRemoveForgeToken('${fg.kind}')">Remove</button>
+                      ${isGhApp ? `
+                        <button class="btn btn-sm btn-ghost" type="button" onclick="confirmRemoveForgeToken('github')">Disconnect</button>
+                      ` : `
+                        <button class="btn btn-sm btn-ghost" type="button" onclick="STATE.gitCardOpen=true;STATE.gitCardKind='${fg.kind}';STATE.gitCardHost='${esc(fg.host)}';if('${fg.kind}'==='github'){STATE.gitCardGhPatOpen=true;}saveState();renderView(false)">Replace</button>
+                        <button class="btn btn-sm btn-ghost" type="button" onclick="confirmRemoveForgeToken('${fg.kind}')">Remove</button>
+                      `}
                     </div>
                   </div>
                 `;
@@ -7293,8 +7476,8 @@
                 <div class="row row-rich">
                   ${glyphBubble36(DS.git)}
                   <div class="row-main">
-                    <div class="t-body-md">No Git forge tokens saved yet</div>
-                    <div class="row-desc">Add a GitHub, GitLab, or Forgejo token to clone private repositories and push PRs.</div>
+                    <div class="t-body-md">No Git repositories connected yet</div>
+                    <div class="row-desc">Sign in with GitHub or add a GitLab or Forgejo token to clone private repositories and push PRs.</div>
                   </div>
                 </div>
               `}
@@ -7307,17 +7490,44 @@
                         <button type="button" role="radio" aria-checked="${fMeta.id === fk.id}" onclick="switchSecretsForgeTab('${fk.id}')">${esc(fk.name)}</button>
                       `).join('')}
                     </div>
-                    ${fMeta.urlRule !== 'fixed' ? `
+                    ${fMeta.id === 'github' ? (
+                      ghSignedIn ? `
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                          <span class="t-body-sm row-state is-success">${DS.check}<span>Signed in with GitHub</span></span>
+                          <button class="btn btn-sm btn-outline" type="button" onclick="confirmRemoveForgeToken('github')">Disconnect</button>
+                        </div>
+                      ` : STATE.gitCardGhPending ? `
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                          <span class="t-helper muted">Waiting for GitHub…</span>
+                          <div class="row-right">
+                            <button class="btn btn-sm btn-ghost" type="button" onclick="STATE.gitCardGhPending=false;saveState();renderView(false)">Cancel</button>
+                            <button class="btn btn-sm btn-action" type="button" onclick="completeSecretsGithubSignIn()">Complete sign-in</button>
+                          </div>
+                        </div>
+                      ` : `
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                          <button class="btn btn-sm btn-action" type="button" onclick="STATE.gitCardGhPending=true;saveState();renderView(false)">${brandIco('github')}<span>Sign in with GitHub</span></button>
+                          <button class="link" type="button" onclick="STATE.gitCardGhPatOpen=!STATE.gitCardGhPatOpen;saveState();renderView(false)">${STATE.gitCardGhPatOpen ? 'Hide personal access token' : 'Use personal access token'}</button>
+                        </div>
+                        ${STATE.gitCardGhPatOpen ? `
+                          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                            <label class="sr-only" for="secForgeTokInp">GitHub personal access token</label>
+                            <input id="secForgeTokInp" name="secForgeTokInp" type="password" class="input input-inset input-compact mono" style="flex:1;min-width:190px" placeholder="Personal access token" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSecretsPageForgeToken();}" />
+                            <button class="btn btn-sm btn-action" type="button" onclick="saveSecretsPageForgeToken()">Add token</button>
+                          </div>
+                        ` : ''}
+                      `
+                    ) : `
                       <div>
                         <label class="sr-only" for="secForgeHostInp">Forge base URL</label>
                         <input id="secForgeHostInp" name="secForgeHostInp" class="input input-inset input-compact mono" placeholder="${esc(fMeta.placeholder)}" value="${esc(STATE.gitCardHost)}" oninput="STATE.gitCardHost=this.value" />
                       </div>
-                    ` : ''}
-                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-                      <label class="sr-only" for="secForgeTokInp">Forge access token</label>
-                      <input id="secForgeTokInp" name="secForgeTokInp" type="password" class="input input-inset input-compact mono" style="flex:1;min-width:190px" placeholder="Access token" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSecretsPageForgeToken();}" />
-                      <button class="btn btn-sm btn-action" type="button" onclick="saveSecretsPageForgeToken()">Verify &amp; save</button>
-                    </div>
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <label class="sr-only" for="secForgeTokInp">Forge access token</label>
+                        <input id="secForgeTokInp" name="secForgeTokInp" type="password" class="input input-inset input-compact mono" style="flex:1;min-width:190px" placeholder="Access token" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSecretsPageForgeToken();}" />
+                        <button class="btn btn-sm btn-action" type="button" onclick="saveSecretsPageForgeToken()">Add token</button>
+                      </div>
+                    `}
                     <span class="t-helper is-danger" id="secForgeAlert" role="alert"></span>
                   </div>
                 </div>
@@ -7375,10 +7585,24 @@
     function switchSecretsForgeTab(kind) {
       STATE.gitCardKind = kind;
       STATE.gitCardHost = '';
+      STATE.gitCardGhPending = false;
       const alertEl = document.getElementById('secForgeAlert');
       if (alertEl) alertEl.textContent = '';
       saveState();
       renderView(false);
+    }
+
+    function completeSecretsGithubSignIn() {
+      STATE.gitCardGhPending = false;
+      STATE.gitCardGhPatOpen = false;
+      const idx = STATE.forges.findIndex(f => f.kind === 'github');
+      const entry = { kind: 'github', auth: 'app', host: 'github.com', updated: 'Signed in just now' };
+      if (idx >= 0) STATE.forges[idx] = entry;
+      else STATE.forges.unshift(entry);
+      STATE.gitCardOpen = false;
+      saveState();
+      renderAll();
+      toast('Signed in with GitHub');
     }
 
     function saveSecretsPageForgeToken() {
@@ -7405,30 +7629,33 @@
 
       const host = meta.urlRule === 'fixed' ? 'github.com' : (rawHost || meta.defaultHost);
       const idx = STATE.forges.findIndex(f => f.kind === kind);
-      const entry = { kind, host, updated: 'Verified just now' };
+      const entry = { kind, auth: 'token', host, updated: 'Token saved just now' };
       if (idx >= 0) STATE.forges[idx] = entry;
       else STATE.forges.push(entry);
 
       if (tokInp) tokInp.value = '';
       STATE.gitCardHost = '';
+      STATE.gitCardGhPatOpen = false;
       STATE.gitCardOpen = false;
       saveState();
       renderAll();
-      toast(`Verified ${meta.name} token for ${host}`);
+      toast(`Saved ${meta.name} token for ${host}`);
     }
 
     function confirmRemoveForgeToken(kind) {
       const meta = FORGE_KINDS.find(k => k.id === kind) || FORGE_KINDS[0];
+      const entry = STATE.forges.find(f => f.kind === kind);
+      const isGhApp = kind === 'github' && entry && entry.auth !== 'token';
       confirmAction({
-        title: `Remove ${meta.name} token?`,
+        title: isGhApp ? 'Disconnect GitHub?' : `Remove ${meta.name} token?`,
         message: `Boxes and cloud agents will no longer have private repository access to ${meta.name}.`,
-        confirmLabel: 'Remove token',
+        confirmLabel: isGhApp ? 'Disconnect' : 'Remove token',
         danger: true,
         onConfirm: () => {
           STATE.forges = STATE.forges.filter(f => f.kind !== kind);
           saveState();
           renderAll();
-          toast(`Removed ${meta.name} token`);
+          toast(isGhApp ? 'Disconnected GitHub' : `Removed ${meta.name} token`);
         }
       });
     }
@@ -8400,13 +8627,14 @@
 
       // Dynamic mobile QR candidates from tools installed on THIS box + Moshi (always available on every SSH box)
       const phoneCandidates = [
-        { id: 'opencode', label: 'OpenCode', appDesc: 'OpenCode iOS & mobile web', icon: 'opencode' },
-        { id: 'codex', label: 'Codex', appDesc: 'ChatGPT iOS / Android Remote Control', icon: 'codex' },
-        { id: 'bb', label: 'bb', appDesc: 'getbb.app mobile web interface', icon: 'bb' },
-        { id: 'orca', label: 'Orca', appDesc: 'Orca mobile session supervisor', icon: 'orca' }
-      ].filter(c => installedTools.includes(c.id));
-      phoneCandidates.push({ id: 'moshi', label: 'Moshi', appDesc: 'Moshi iOS SSH + Mosh terminal', icon: 'moshi' });
+        { id: 'moshi', label: 'Moshi', title: 'Pair Moshi', captionHtml: 'Scan with the Moshi app, or open the link below.', icon: 'moshi', always: true },
+        { id: 'opencode', label: 'OpenCode', title: 'Pair OpenCode iOS', captionHtml: 'OpenCode iOS → <strong>Scan Pairing Code</strong>', icon: 'opencode' },
+        { id: 'codex', label: 'ChatGPT', title: 'Pair Codex — ChatGPT iOS/Android', captionHtml: 'ChatGPT on your phone → <strong>Scan this code</strong>', icon: 'codex' },
+        { id: 'bb', label: 'bb', title: 'Pair bb mobile', captionHtml: 'Scan with the bb mobile app.', icon: 'bb' },
+        { id: 'orca', label: 'Orca', title: 'Pair Orca', captionHtml: 'Scan with the Orca app, or open the link below.', icon: 'orca' }
+      ].filter(c => c.always || installedTools.includes(c.id));
 
+      const defaultModalTitle = focusMeta ? `Connect · ${focusMeta.name} on ${b.name}` : `Connect to ${b.name}`;
       const TAB_KEYS = ['browser', 'desktop', 'phone', 'ssh'];
       let activeTab = TAB_KEYS.includes(initialTab) ? initialTab : 'browser';
       let activeQrTool = phoneCandidates.some(c => c.id === focusToolId) ? focusToolId : phoneCandidates[0].id;
@@ -8527,8 +8755,10 @@
             ` : ''}
           `;
         } else if (activeTab === 'desktop') {
-          const claudeUri = `claude://code/new?ssh=ubuntu@${sshHost}`;
-          const cursorUri = `cursor://vscode-remote/ssh-remote+ubuntu@${sshHost}/workspace`;
+          const sshTarget = `ubuntu@${sshHost}`;
+          const claudeUri = 'claude://code/new?' + new URLSearchParams({ ssh_host: sshTarget, ssh_port: '22', ssh_folder: '~' }).toString();
+          const cursorUri = `cursor://vscode-remote/ssh-remote+${sshTarget}/home/ubuntu`;
+          const codexUri = 'codex://settings/connections/remoteControl/add?' + new URLSearchParams({ pairingCode: '7HQK-PM2D', projectPath: '/home/ubuntu', activate: 'true' }).toString();
           paneHtml = `
             ${tsNoticeHtml}
             <div class="card rows" style="background:var(--surface-inset)">
@@ -8543,7 +8773,7 @@
                   <div class="row-desc mono truncate">${esc(claudeUri)}</div>
                 </div>
                 <div class="row-right">
-                  <button class="btn btn-sm btn-action" type="button" onclick="copyText('${esc(claudeUri)}','Launched Claude Desktop SSH link')">Open</button>
+                  <a class="btn btn-sm btn-action" href="${esc(claudeUri)}" onclick="event.preventDefault();copyText('${esc(claudeUri)}','Copied Claude Desktop link')">Open</a>
                 </div>
               </div>
 
@@ -8552,12 +8782,12 @@
                 <div class="row-main">
                   <div class="row-title-line">
                     <span class="t-body-md">Cursor</span>
-                    ${tipBtn('Cursor', 'Attaches Cursor IDE directly to `/workspace` over Remote-SSH using your local Cursor account.')}
+                    ${tipBtn('Cursor', 'Attaches Cursor IDE directly to `/home/ubuntu` over Remote-SSH using your local Cursor account.')}
                   </div>
                   <div class="row-desc mono truncate">${esc(cursorUri)}</div>
                 </div>
                 <div class="row-right">
-                  <button class="btn btn-sm btn-outline" type="button" onclick="copyText('${esc(cursorUri)}','Launched Cursor Remote-SSH link')">Open</button>
+                  <a class="btn btn-sm btn-outline" href="${esc(cursorUri)}" onclick="event.preventDefault();copyText('${esc(cursorUri)}','Copied Cursor Remote-SSH link')">Open</a>
                 </div>
               </div>
 
@@ -8569,11 +8799,11 @@
                       <span class="t-body-md">Codex Desktop</span>
                       <span class="tag ${hasCodexAuth ? 'tag-success' : 'tag-warning'}">${hasCodexAuth ? 'Signed in' : 'Sign in required'}</span>
                     </div>
-                    <div class="row-desc">Attach Codex Desktop Remote Control to <span class="mono">${esc(b.name)}</span>.</div>
+                    <div class="row-desc mono truncate">${esc(codexUri)}</div>
                   </div>
                   <div class="row-right">
                     ${hasCodexAuth
-                      ? `<button class="btn btn-sm btn-outline" type="button" onclick="copyText('codex remote attach ${esc(sshHost)}','Copied Codex attach command')">Copy attach</button>`
+                      ? `<a class="btn btn-sm btn-outline" href="${esc(codexUri)}" onclick="event.preventDefault();copyText('${esc(codexUri)}','Copied Codex Desktop link')">Open</a>`
                       : `<button class="btn btn-sm btn-outline" type="button" onclick="openWebOrPairTool('${b.id}','codex')">Sign in</button>`}
                   </div>
                 </div>
@@ -8595,9 +8825,11 @@
           `;
         } else if (activeTab === 'phone') {
           const curQr = phoneCandidates.find(c => c.id === activeQrTool) || phoneCandidates[0];
-          const needsTsWarn = !tsReachable && curQr.id !== 'codex' && !(curQr.id === 'opencode' && STATE.openCodeTunnel24h);
+          const isPriv = b.network === 'tailscale';
+          const tunnelOn = isPriv && STATE.openCodeTunnel24h;
+          const needsTsWarn = !tsReachable && curQr.id !== 'codex' && !(curQr.id === 'opencode' && tunnelOn);
           const pairUrl = curQr.id === 'opencode'
-            ? (STATE.openCodeTunnel24h ? `https://${b.name}-oc.relay.fluence.dev/pair` : `http://${sshHost}:4096/pair`)
+            ? (tunnelOn ? `https://${b.name}-oc.relay.fluence.dev/pair` : `http://${sshHost}:4096/pair`)
             : curQr.id === 'codex'
               ? `https://chatgpt.com/codex/remote/${b.id}`
               : curQr.id === 'bb'
@@ -8605,42 +8837,55 @@
                 : curQr.id === 'orca'
                   ? `orca://pair?host=${sshHost}`
                   : `moshi://ssh?host=${sshHost}&user=ubuntu${b.mosh ? '&mosh=1' : ''}`;
+          const orcaTunnelCmd = `ssh -N -L 6768:127.0.0.1:6768 ubuntu@${sshHost}`;
+          const showOrcaTunnelNote = curQr.id === 'orca' && !isPriv;
 
           paneHtml = `
             <div class="chips" style="justify-content:center">
               ${phoneCandidates.map(c => `
                 <button class="btn btn-pill btn-action tool-pill" type="button" aria-pressed="${c.id === curQr.id}" data-qr-pick="${c.id}">
-                  ${brandIco(c.icon)}<span>${esc(c.label)}</span>
+                  ${c.id === 'moshi' ? `<span class="mosh-mark">${BRAND.moshi}</span>` : brandIco(c.icon)}<span>${esc(c.label)}</span>
                 </button>
               `).join('')}
             </div>
 
             ${needsTsWarn ? tsNoticeHtml : ''}
 
-            ${curQr.id === 'opencode' ? `
+            ${curQr.id === 'opencode' && isPriv ? `
               <div class="card" style="background:var(--surface-inset);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px">
                 <div class="row-main">
                   <div class="row-title-line">
-                    <span class="t-body-sm">Public tunnel · 24h TTL</span>
-                    ${tipBtn('Public tunnel · 24h TTL', 'Opens an authenticated HTTPS relay that expires automatically after 24 hours so OpenCode on your phone connects even without Tailscale.')}
+                    <span class="t-body-sm">Use a public tunnel (no Tailscale on the phone)</span>
+                    ${tipBtn('Use a public tunnel (no Tailscale on the phone)', OPENCODE_TUNNEL_HINT)}
                   </div>
-                  <div class="row-desc">${STATE.openCodeTunnel24h ? 'Active · token-authenticated HTTPS relay (23h 59m left)' : 'Off · connects privately over Tailscale'}</div>
                 </div>
-                <button class="switch ${STATE.openCodeTunnel24h ? 'on' : ''}" type="button" role="switch" aria-checked="${STATE.openCodeTunnel24h}" id="swOpenCodeTunnel" aria-label="Public tunnel 24h TTL"><span class="switch-knob"></span></button>
+                <button class="switch ${STATE.openCodeTunnel24h ? 'on' : ''}" type="button" role="switch" aria-checked="${STATE.openCodeTunnel24h}" id="swOpenCodeTunnel" aria-label="Use a public tunnel (no Tailscale on the phone)"><span class="switch-knob"></span></button>
               </div>
             ` : ''}
 
-            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0">
-              <div style="padding:14px;border-radius:16px;background:#ffffff">
-                <svg width="144" height="144" viewBox="0 0 21 21" fill="#0e101a" shape-rendering="crispEdges" aria-label="Pairing QR code"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h2v2H9zM9 5h1v3H9zM11 4h2v2h-2zM8 9h4v2H8zM13 8h2v3h-2zM17 9h3v2h-3zM2 9h3v2H2zM10 13h3v2h-3zM14 12h2v3h-2zM18 13h3v2h-3zM9 17h2v4H9zM13 16h3v2h-3zM17 17h4v4h-4zM14 19h2v2h-2z"/></svg>
+            ${showOrcaTunnelNote ? `
+              <div class="phone-note">
+                <span class="t-body-sm">SSH tunnel</span>
+                <p class="t-helper muted">Orca pairs over the box's loopback address. Start this tunnel on your machine first and keep it running:</p>
+                <div class="code-well code-well-cmd">
+                  <code>${esc(orcaTunnelCmd)}</code>
+                  <button class="btn btn-sm btn-ghost" type="button" aria-label="Copy command" onclick="copyText('${esc(orcaTunnelCmd)}','Copied SSH tunnel command')">${DS.copy}</button>
+                </div>
               </div>
-              <div class="t-body-sm">${esc(curQr.appDesc)}</div>
-              <div class="t-helper muted tabular">Scan to attach to <span class="mono">${esc(b.name)}</span>${curQr.id === 'moshi' ? ` · Expires in <span id="moshiTimerVal">${formatMmSs(moshiLeft)}</span>` : ''}</div>
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                <button class="btn btn-sm btn-outline" type="button" onclick="copyText('${esc(pairUrl)}','Copied pairing link')">Copy pairing link</button>
-                ${curQr.id === 'moshi' ? `<button class="btn btn-sm btn-ghost" style="color:var(--status-danger)" type="button" id="btnRevokeMoshiInline">Revoke paired devices</button>` : ''}
+            ` : `
+              <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 0;text-align:center">
+                <div class="qr-box">
+                  <svg viewBox="0 0 21 21" fill="#0e101a" shape-rendering="crispEdges" aria-label="Pairing QR code"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 1h2v2H9zM9 5h1v3H9zM11 4h2v2h-2zM8 9h4v2H8zM13 8h2v3h-2zM17 9h3v2h-3zM2 9h3v2H2zM10 13h3v2h-3zM14 12h2v3h-2zM18 13h3v2h-3zM9 17h2v4H9zM13 16h3v2h-3zM17 17h4v4h-4zM14 19h2v2h-2z"/></svg>
+                </div>
+                <p class="t-body-sm muted">${curQr.captionHtml}</p>
+                ${(curQr.id === 'moshi' || curQr.id === 'orca') ? `<a class="link mono truncate" style="max-width:100%" href="${esc(pairUrl)}" onclick="event.preventDefault();copyText('${esc(pairUrl)}','Copied pairing link')">${esc(pairUrl)}</a>` : ''}
+                ${curQr.id === 'moshi' ? `<div class="t-helper muted tabular">Expires in <span id="moshiTimerVal">${formatMmSs(moshiLeft)}</span></div>` : ''}
+                <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">
+                  <button class="btn btn-sm btn-outline" type="button" onclick="copyText('${esc(pairUrl)}','Copied pairing link')">Copy pairing link</button>
+                  ${curQr.id === 'moshi' ? `<button class="btn btn-sm btn-ghost" style="color:var(--status-danger)" type="button" id="btnRevokeMoshiInline">Revoke paired devices</button>` : ''}
+                </div>
               </div>
-            </div>
+            `}
           `;
         } else {
           paneHtml = `
@@ -8695,6 +8940,16 @@
               </div>
             </div>
           `;
+        }
+
+        const modalTitleEl = document.getElementById('modalTitle');
+        if (modalTitleEl) {
+          if (activeTab === 'phone') {
+            const curQr = phoneCandidates.find(c => c.id === activeQrTool) || phoneCandidates[0];
+            modalTitleEl.textContent = curQr.title;
+          } else {
+            modalTitleEl.textContent = defaultModalTitle;
+          }
         }
 
         hostEl.innerHTML = `
@@ -8808,34 +9063,36 @@
       let mosh = Boolean(b.mosh);
 
       openModal(
-        `Shell, terminal & dotfiles · ${b.name}`,
+        `Shell & dotfiles · ${b.name}`,
         `
           <div class="grid-2">
             <div>
               <div class="title-with-tip" style="margin-bottom:8px">
                 <label class="field-label" for="modBoxShell" style="margin-bottom:0">Login shell</label>
-                ${tipBtn('Login shell', 'Default login shell for `ubuntu` in SSH and Browser Console.')}
+                ${tipBtn('Login shell', SHELL_HINT)}
               </div>
-              <select id="modBoxShell" name="modBoxShell" class="input input-inset input-compact select">
+              <select id="modBoxShell" name="modBoxShell" class="input input-inset input-compact select" onchange="document.getElementById('modBoxShellNote').textContent=(SHELL_OPTIONS.find(x=>x.id===this.value)||SHELL_OPTIONS[0]).note">
                 ${SHELL_OPTIONS.map(s => `<option value="${s.id}" ${s.id === sh ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
               </select>
+              <p class="t-helper muted" id="modBoxShellNote" style="margin-top:6px">${esc((SHELL_OPTIONS.find(s => s.id === sh) || SHELL_OPTIONS[0]).note)}</p>
             </div>
             <div>
               <div class="title-with-tip" style="margin-bottom:8px">
                 <label class="field-label" for="modBoxMux" style="margin-bottom:0">Terminal sessions</label>
-                ${tipBtn('Terminal sessions', 'Persistent multiplexer started on login so long agent turns survive disconnects.')}
+                ${tipBtn('Terminal sessions', SESSION_HINT)}
               </div>
-              <select id="modBoxMux" name="modBoxMux" class="input input-inset input-compact select">
+              <select id="modBoxMux" name="modBoxMux" class="input input-inset input-compact select" onchange="document.getElementById('modBoxMuxNote').textContent=(MUX_OPTIONS.find(x=>x.id===this.value)||MUX_OPTIONS[0]).note">
                 ${MUX_OPTIONS.map(m => `<option value="${m.id}" ${m.id === mx ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}
               </select>
+              <p class="t-helper muted" id="modBoxMuxNote" style="margin-top:6px">${esc((MUX_OPTIONS.find(m => m.id === mx) || MUX_OPTIONS[0]).note)}</p>
             </div>
           </div>
 
           <div class="card" style="background:var(--surface-inset);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
             <span class="title-with-tip">
               <span class="t-body-md">Mosh</span>
-              ${BRAND.moshi}
-              ${tipBtn('Mosh', 'UDP roaming (`mosh-server` ports 60000–61000) for lag-free mobile & Wi-Fi/LTE switching.')}
+              <span class="mosh-mark">${BRAND.moshi}</span>
+              ${tipBtn('Mosh', MOSH_HINT)}
             </span>
             <button class="switch ${mosh ? 'on' : ''}" id="modSwBoxMosh" type="button" role="switch" aria-checked="${mosh}" aria-label="Enable Mosh"><span class="switch-knob"></span></button>
           </div>
@@ -9084,26 +9341,33 @@
       }
     });
 
-    function openBoxMenuPopover(ev, boxId) {
+    function openBoxMenuPopover(ev, boxId, context = 'list') {
       ev.stopPropagation();
       const b = getBox(boxId);
       if (!b) return;
+      const isDetail = context === 'detail' || STATE.view === 'box';
       openPopover(ev.currentTarget, `
-        <button class="pop-item" type="button" onclick="closePopover();openBox('${b.id}','overview')"><span>Overview</span></button>
-        <button class="pop-item" type="button" onclick="closePopover();openBox('${b.id}','console')"><span>Console</span></button>
-        <button class="pop-item" type="button" onclick="duplicateBoxToLaunch('${b.id}')"><span>Duplicate</span></button>
-        <div class="pop-sep"></div>
-        ${b.status === 'sleeping' ? `
-          <button class="pop-item" type="button" onclick="closePopover();wakeBox('${b.id}')"><span>Wake</span></button>
-        ` : b.status === 'stopped' ? `
-          <button class="pop-item" type="button" onclick="closePopover();startStoppedBox('${b.id}')"><span>Start</span></button>
+        ${isDetail ? `
+          <button class="pop-item" type="button" onclick="closePopover();openBox('${b.id}','console')">${DS.mTerm}<span>Open console</span></button>
+          <button class="pop-item" type="button" onclick="closePopover();openEditBoxToolsModal('${b.id}')">${DS.mSliders}<span>Edit tools</span></button>
+          <button class="pop-item" type="button" onclick="duplicateBoxToLaunch('${b.id}')">${DS.mDuplicate}<span>Duplicate</span></button>
         ` : `
-          <button class="pop-item" type="button" onclick="closePopover();confirmRebootBox('${b.id}',false)"><span>Reboot</span></button>
-          <button class="pop-item" type="button" onclick="closePopover();confirmRebootBox('${b.id}',true)"><span>Hard reboot</span></button>
-          <button class="pop-item" type="button" onclick="closePopover();confirmStopBox('${b.id}')"><span>Stop</span></button>
+          <button class="pop-item" type="button" onclick="closePopover();openConnectModal('${b.id}','browser')">${DS.mConnect}<span>Connect</span></button>
+          <button class="pop-item" type="button" onclick="closePopover();openBox('${b.id}','console')">${DS.mTerm}<span>Open console</span></button>
+          <button class="pop-item" type="button" onclick="duplicateBoxToLaunch('${b.id}')">${DS.mDuplicate}<span>Duplicate</span></button>
         `}
         <div class="pop-sep"></div>
-        <button class="pop-item danger" type="button" onclick="confirmDeleteBox('${b.id}')"><span>Delete</span></button>
+        ${b.status === 'sleeping' ? `
+          <button class="pop-item" type="button" onclick="closePopover();wakeBox('${b.id}')">${DS.mPlay}<span>Wake</span></button>
+        ` : b.status === 'stopped' ? `
+          <button class="pop-item" type="button" onclick="closePopover();startStoppedBox('${b.id}')">${DS.mPlay}<span>Start</span></button>
+        ` : `
+          <button class="pop-item" type="button" onclick="closePopover();confirmRebootBox('${b.id}',false)">${DS.mReboot}<span>Reboot</span></button>
+          ${isDetail ? `<button class="pop-item" type="button" onclick="closePopover();confirmRebootBox('${b.id}',true)">${DS.mZap}<span>Hard reboot</span></button>` : ''}
+          <button class="pop-item" type="button" onclick="closePopover();confirmStopBox('${b.id}')">${DS.mStop}<span>Stop</span></button>
+        `}
+        <div class="pop-sep"></div>
+        <button class="pop-item danger" type="button" onclick="confirmDeleteBox('${b.id}')">${DS.mTrash}<span>Delete</span></button>
       `);
     }
 
@@ -9114,11 +9378,11 @@
       if (!b || !meta) return;
       const sshHost = b.network === 'public' ? b.publicIp : (b.tailscaleHost || b.tailscaleIp);
       openPopover(ev.currentTarget, `
-        <button class="pop-item" type="button" onclick="closePopover();openBox('${b.id}','console');executeTerminalCommand('${b.id}','${meta.cli}')"><span>Open in browser console</span></button>
-        <button class="pop-item" type="button" onclick="closePopover();openDesktopModal('${b.id}','${toolId === 'cursor' ? 'cursor' : 'claude'}')"><span>Open on Desktop</span></button>
-        <button class="pop-item" type="button" onclick="closePopover();openPhoneQrModal('${b.id}','${toolId}')"><span>Pair mobile QR</span></button>
-        ${toolId === 'codex' ? `<button class="pop-item" type="button" onclick="closePopover();openWebOrPairTool('${b.id}','codex')"><span>Sign in with device code</span></button>` : ''}
-        <button class="pop-item" type="button" onclick="closePopover();copyText('ssh -t ubuntu@${sshHost} ${meta.cli}','Copied CLI command')"><span>Copy CLI command</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();openBox('${b.id}','console');executeTerminalCommand('${b.id}','${meta.cli}')">${DS.mTerm}<span>Open in browser console</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();openDesktopModal('${b.id}','${toolId === 'cursor' ? 'cursor' : 'claude'}')">${DS.mDesktop}<span>Open on Desktop</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();openPhoneQrModal('${b.id}','${toolId}')">${DS.mQr}<span>Pair mobile QR</span></button>
+        ${toolId === 'codex' ? `<button class="pop-item" type="button" onclick="closePopover();openWebOrPairTool('${b.id}','codex')">${DS.mKey}<span>Sign in with device code</span></button>` : ''}
+        <button class="pop-item" type="button" onclick="closePopover();copyText('ssh -t ubuntu@${sshHost} ${meta.cli}','Copied CLI command')">${DS.mDuplicate}<span>Copy CLI command</span></button>
       `);
     }
 
@@ -9128,8 +9392,8 @@
       if (!b) return;
       openPopover(ev.currentTarget, `
         <div class="pop-head">Tailscale network</div>
-        <button class="pop-item" type="button" onclick="closePopover();copyText('${esc(b.tailscaleHost)}','Copied Tailscale hostname')"><span>${esc(b.tailscaleHost)}</span>${DS.copy}</button>
-        <button class="pop-item" type="button" onclick="closePopover();copyText('${esc(b.tailscaleIp)}','Copied Tailscale IP')"><span>${esc(b.tailscaleIp)}</span>${DS.copy}</button>
+        <button class="pop-item" type="button" onclick="closePopover();copyText('${esc(b.tailscaleHost)}','Copied Tailscale hostname')">${DS.mDuplicate}<span>${esc(b.tailscaleHost)}</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();copyText('${esc(b.tailscaleIp)}','Copied Tailscale IP')">${DS.mDuplicate}<span>${esc(b.tailscaleIp)}</span></button>
       `);
     }
 
@@ -9140,8 +9404,8 @@
       const active = b.mcpKeyActive !== false;
       openPopover(ev.currentTarget, `
         <div class="pop-head">Fluence MCP · ${active ? 'Active' : 'Disabled'}</div>
-        <button class="pop-item" type="button" onclick="closePopover();b_reissueMcpKey('${b.id}')"><span>${active ? 'Reissue key' : 'Enable & issue key'}</span></button>
-        ${active ? `<button class="pop-item danger" type="button" onclick="closePopover();b_confirmDisableMcpKey('${b.id}')"><span>Disable &amp; revoke</span></button>` : ''}
+        <button class="pop-item" type="button" onclick="closePopover();b_reissueMcpKey('${b.id}')">${DS.mReboot}<span>${active ? 'Reissue key' : 'Enable & issue key'}</span></button>
+        ${active ? `<button class="pop-item danger" type="button" onclick="closePopover();b_confirmDisableMcpKey('${b.id}')">${DS.mTrash}<span>Disable &amp; revoke</span></button>` : ''}
       `);
     }
 
@@ -9177,8 +9441,8 @@
       ev.stopPropagation();
       openPopover(ev.currentTarget, `
         <div class="pop-head">Balance · ${usd(STATE.balance)}</div>
-        <button class="pop-item" type="button" onclick="STATE.balance+=25;closePopover();saveState();renderAll();toast('Added $25.00')"><span>Top up +$25.00</span></button>
-        <button class="pop-item" type="button" onclick="closePopover();go('billing')"><span>Open Billing →</span></button>
+        <button class="pop-item" type="button" onclick="STATE.balance+=25;closePopover();saveState();renderAll();toast('Added $25.00')">${DS.mPlus}<span>Top up +$25.00</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();go('billing')">${DS.mWallet}<span>Open Billing →</span></button>
       `);
     }
 
@@ -9186,9 +9450,9 @@
       ev.stopPropagation();
       openPopover(ev.currentTarget, `
         <div class="pop-head">Fluence Console</div>
-        <button class="pop-item" type="button" onclick="closePopover();go('ssh-keys')"><span>SSH keys</span></button>
-        <button class="pop-item" type="button" onclick="closePopover();go('secrets')"><span>Secrets</span></button>
-        <button class="pop-item" type="button" onclick="closePopover();go('billing')"><span>Billing</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();go('ssh-keys')">${DS.mKey}<span>SSH keys</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();go('secrets')">${DS.mLock}<span>Secrets</span></button>
+        <button class="pop-item" type="button" onclick="closePopover();go('billing')">${DS.mWallet}<span>Billing</span></button>
       `);
     }
 
@@ -9197,26 +9461,26 @@
       ev.stopPropagation();
       openPopover(ev.currentTarget, `
         <div class="pop-head">Onboarding &amp; boot states (A3 / A3×)</div>
-        <button class="pop-item" type="button" onclick="simulateState('a3_launch_failed')"><span>A3× Launch failed (capacity)</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('a3_setup_stopped')"><span>A3× Setup stopped (with log)</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('a3_conn_lost')"><span>A3× Connection lost</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('a3_signin_edges')"><span>A3 Expired code &amp; Tailscale approval</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('a3_launch_failed')">${DS.mAlert}<span>A3× Launch failed (capacity)</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('a3_setup_stopped')">${DS.mStop}<span>A3× Setup stopped (with log)</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('a3_conn_lost')">${DS.mReboot}<span>A3× Connection lost</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('a3_signin_edges')">${DS.mKey}<span>A3 Expired code &amp; Tailscale approval</span></button>
         <div class="pop-sep"></div>
         <div class="pop-head">Box states (B2)</div>
-        <button class="pop-item" type="button" onclick="simulateState('b2_ts_disconnected')"><span>B2 Tailscale not signed in</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('b2_sleeping')"><span>B2 Sleeping box</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('b2_stopped')"><span>B2 Stopped box</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('b2_updating')"><span>B2 Updating box</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('b2_failed')"><span>B2 Failed box</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('b2_outdated')"><span>B2 Outdated account setup</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('b2_day1_billing')"><span>B2 First-day empty billing</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_ts_disconnected')">${DS.mConnect}<span>B2 Tailscale not signed in</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_sleeping')">${DS.mMoon}<span>B2 Sleeping box</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_stopped')">${DS.mStop}<span>B2 Stopped box</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_updating')">${DS.mReboot}<span>B2 Updating box</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_failed')">${DS.mAlert}<span>B2 Failed box</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_outdated')">${DS.mSliders}<span>B2 Outdated account setup</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('b2_day1_billing')">${DS.mWallet}<span>B2 First-day empty billing</span></button>
         <div class="pop-sep"></div>
         <div class="pop-head">Cloud agents &amp; account (C / D)</div>
-        <button class="pop-item" type="button" onclick="simulateState('no_apikey_perm')"><span>Role without api_key:create (Fluence MCP off)</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('c3_completed')"><span>C3 Cloud agent finished (PR)</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('c3_failed')"><span>C3 Cloud agent failed</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('d1_expiring')"><span>D1 Expiring AI profile</span></button>
-        <button class="pop-item" type="button" onclick="simulateState('d3_approve')"><span>D3 Updated tools awaiting Approve</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('no_apikey_perm')">${DS.mLock}<span>Role without api_key:create (Fluence MCP off)</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('c3_completed')">${DS.mCheck}<span>C3 Cloud agent finished (PR)</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('c3_failed')">${DS.mAlert}<span>C3 Cloud agent failed</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('d1_expiring')">${DS.mKey}<span>D1 Expiring AI profile</span></button>
+        <button class="pop-item" type="button" onclick="simulateState('d3_approve')">${DS.mCheck}<span>D3 Updated tools awaiting Approve</span></button>
       `);
     }
 
