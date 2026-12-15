@@ -52,6 +52,72 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .lab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #9CC0FF;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .lab-pill:hover, .lab-pill.active {
+      background: rgba(45, 104, 255, 0.26);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .w-ctrl-lg { width: min(274px, 100%); }
+    .w-ctrl-md { width: min(240px, 100%); }
+    .w-ctrl-sm { width: min(172px, 100%); }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pack-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .pack-card:hover { border-color: var(--border-default); background: var(--bg-hover); }
+
+    .name-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .name-card {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
+    }
+    .name-card:hover { background: var(--bg-hover); border-color: var(--border-default); }
+    .name-card.selected { border-color: var(--brand); background: rgba(45, 104, 255, 0.08); }
+
     * { box-sizing: border-box; }
     ::selection { background: rgba(45, 104, 255, 0.35); color: #FFFFFF; }
 
@@ -427,7 +493,7 @@
       border-color: var(--bg-hover);
     }
     .flag-stack:hover .stack-disc + .stack-disc {
-      margin-left: -4px;
+      margin-left: -7px;
     }
     .stack-disc:hover {
       transform: translateY(-2px);
@@ -464,12 +530,13 @@
       border-radius: var(--r-card);
       padding: 18px 22px;
       display: grid;
-      grid-template-columns: minmax(200px, 1.4fr) minmax(130px, 0.9fr) minmax(145px, 0.95fr) minmax(135px, 0.85fr) minmax(118px, 0.75fr) auto;
+      grid-template-columns: minmax(180px, 1.35fr) minmax(116px, 0.8fr) minmax(126px, 0.85fr) minmax(166px, 1.05fr) minmax(106px, 0.72fr) auto;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       cursor: pointer;
       transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
     }
+    .box-card > div { min-width: 0; }
     .box-card:hover { background: var(--bg-hover); border-color: var(--border-default); }
 
     /* Panels & Spacing */
@@ -514,18 +581,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px 16px;
       padding: 15px 22px;
       border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
       transition: background-color 120ms var(--ease);
     }
     .row:last-child { border-bottom: none; }
     .row.click { cursor: pointer; }
     .row.click:hover { background: var(--bg-hover); }
-    .row-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
+    .row-left { display: flex; align-items: center; gap: 13px; min-width: min(220px, 100%); flex: 1 1 240px; }
+    .row-left > div { min-width: 0; flex: 1; }
     .row-title { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .row-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-    .row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .row-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; overflow-wrap: anywhere; }
+    .row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; flex-wrap: wrap; max-width: 100%; }
 
     .ico-circle {
       width: 36px; height: 36px; border-radius: 50%;
@@ -648,10 +717,11 @@
     }
     .picker-list { max-height: 280px; overflow-y: auto; }
     .picker-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px 12px;
       padding: 10px 18px; border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer; transition: background-color 120ms var(--ease);
+      cursor: pointer; flex-wrap: wrap; transition: background-color 120ms var(--ease);
     }
+    .picker-row > div:first-child { min-width: 0; flex: 1 1 180px; }
     .picker-row:last-child { border-bottom: none; }
     .picker-row:hover { background: var(--bg-hover); }
     .picker-check {
@@ -666,9 +736,10 @@
     .prov-tile {
       padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--border-subtle);
       background: var(--bg-inset); cursor: pointer; text-align: left;
-      display: flex; align-items: center; gap: 11px;
+      display: flex; align-items: center; gap: 11px; min-width: 0;
       transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
     }
+    .prov-tile > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .prov-tile:hover { background: var(--bg-hover); border-color: var(--border-default); }
     .prov-tile.selected { border-color: var(--brand); background: var(--brand-soft); }
 
@@ -687,8 +758,9 @@
     }
     .review-sep { padding-top: 15px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
     .review-cap { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
-    .review-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
-    .review-row > span:first-child { color: var(--text-muted); }
+    .review-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; min-width: 0; }
+    .review-row > span:first-child { color: var(--text-muted); flex-shrink: 0; }
+    .review-row > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
 
     /* Metrics Strip */
     .metrics-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -748,7 +820,7 @@
     .modal-close { border: none; background: none; padding: 0; cursor: pointer; border-radius: 50%; display: grid; place-items: center; }
     .modal-close:hover { filter: brightness(1.25); }
     .modal-body { flex: 1; overflow-y: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; }
-    .modal-foot { padding: 14px 22px; border-top: 1px solid var(--border-subtle); background: var(--bg-inset); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-foot { padding: 14px 22px; border-top: 1px solid var(--border-subtle); background: var(--bg-inset); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     /* Popover Menu (Fluence 2-dot More menu) */
     .popover {
@@ -792,7 +864,10 @@
     .nav-scrim { position: fixed; inset: 0; background: var(--bg-scrim); display: none; z-index: 50; }
     .nav-scrim.open { display: block; }
 
-    @media (max-width: 1040px) { .box-card { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 1340px) {
+      .box-card { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; column-gap: 16px; }
+      .pack-grid, .name-grid { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 960px) {
       .shell { grid-template-columns: 1fr !important; }
       .mobile-btn { display: inline-grid; }
@@ -803,10 +878,12 @@
       .review { position: static; }
       .provider-grid, .copy-grid { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .topbar { padding: 0 16px; }
       .canvas { padding: 20px 16px 56px; }
-      .box-card, .grid-2, .grid-3, .metrics-strip, .provider-grid, .copy-grid, .phases { grid-template-columns: 1fr; }
+      .box-card, .grid-2, .grid-3, .metrics-strip, .provider-grid, .copy-grid, .phases, .pack-grid, .name-grid { grid-template-columns: 1fr; }
+      .box-card-actions { justify-content: flex-start !important; }
+      .lab-pill-label { display: none; }
     }
   </style>
 </head>
@@ -850,6 +927,10 @@
           <div id="topbarLeftContent" style="display:flex;align-items:center;gap:12px;min-width:0"></div>
         </div>
         <div class="topbar-right">
+          <button class="lab-pill" id="labTopBtn" type="button" onclick="go('research')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10.5 3v5.4L5.6 17a2 2 0 0 0 1.7 3h9.4a2 2 0 0 0 1.7-3l-4.9-8.6V3"/><path d="M8.5 14h7"/></svg>
+            <span class="lab-pill-label" id="labTopLabel">Research &amp; Naming</span>
+          </button>
           <button class="balance-pill" type="button" onclick="go('billing')">
             <span class="dot" style="color:var(--green)"></span>
             <span class="tabular">$142.50</span>
@@ -924,14 +1005,17 @@
       lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect width="16" height="10" x="4" y="11" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
       git: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="18" cy="18" r="2.8"/><circle cx="6" cy="6" r="2.8"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>`,
       clock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`,
-      alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>`
+      alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>`,
+      bolt: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>`,
+      shield: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+      globe: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
     };
 
-    // Circular Country Flags (like 28-266.png & 58-688.png)
+    // Circular Country Flags (zero duplicate SVG clipPath IDs!)
     const FLAGS = {
-      DE: `<svg width="16" height="16" viewBox="0 0 24 24"><clipPath id="fDe"><circle cx="12" cy="12" r="11"/></clipPath><g clip-path="url(#fDe)"><rect width="24" height="8" y="0" fill="#18181B"/><rect width="24" height="8" y="8" fill="#DC2626"/><rect width="24" height="8" y="16" fill="#FACC15"/></g></svg>`,
-      US: `<svg width="16" height="16" viewBox="0 0 24 24"><clipPath id="fUs"><circle cx="12" cy="12" r="11"/></clipPath><g clip-path="url(#fUs)"><rect width="24" height="24" fill="#DC2626"/><path d="M0 4h24M0 8h24M0 12h24M0 16h24M0 20h24" stroke="#FFFFFF" stroke-width="2"/><rect width="12" height="12" fill="#1D4ED8"/></g></svg>`,
-      PL: `<svg width="16" height="16" viewBox="0 0 24 24"><clipPath id="fPl"><circle cx="12" cy="12" r="11"/></clipPath><g clip-path="url(#fPl)"><rect width="24" height="12" y="0" fill="#FFFFFF"/><rect width="24" height="12" y="12" fill="#DC2626"/></g></svg>`
+      DE: `<svg width="16" height="16" viewBox="0 0 24 24" style="border-radius:50%;overflow:hidden;flex-shrink:0"><rect width="24" height="8" y="0" fill="#18181B"/><rect width="24" height="8" y="8" fill="#DC2626"/><rect width="24" height="8" y="16" fill="#FACC15"/></svg>`,
+      US: `<svg width="16" height="16" viewBox="0 0 24 24" style="border-radius:50%;overflow:hidden;flex-shrink:0"><rect width="24" height="24" fill="#DC2626"/><path d="M0 4h24M0 8h24M0 12h24M0 16h24M0 20h24" stroke="#FFFFFF" stroke-width="2"/><rect width="12" height="12" fill="#1D4ED8"/></svg>`,
+      PL: `<svg width="16" height="16" viewBox="0 0 24 24" style="border-radius:50%;overflow:hidden;flex-shrink:0"><rect width="24" height="12" y="0" fill="#FFFFFF"/><rect width="24" height="12" y="12" fill="#DC2626"/></svg>`
     };
 
     // Real Official Brand Marks (16px inside circular discs)
@@ -963,7 +1047,18 @@
       orca: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg>`,
       herdr: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="6" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M10.5 8.2 7.2 14.6M13.5 8.2l3.3 6.4"/></svg>`,
       bb: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#AAFE97" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="17" r="1"/></svg>`,
-      moshi: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>`
+      moshi: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>`,
+      context7: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6a6 6 0 1 0 0 12"/><path d="M13 7h7l-4.5 11"/></svg>`,
+      exa: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2M8.5 11h5M11 8.5v5"/></svg>`,
+      firecrawl: `<svg width="15" height="15" viewBox="0 0 24 24" fill="#FB923C"><path d="M12.8 2.3c.7 3.2-1.4 5.1-2.4 6.8-.9 1.6-.6 3.5 1.1 4.1-.2-1.4.7-2.6 2-3.2 2.4 1.8 3.8 4.4 3.5 7.3-.3 2.9-2.7 4.7-5.4 4.7-3.4 0-5.9-2.4-5.9-5.9 0-3.3 2.1-6.2 4.9-8.8.9-.8 1.8-2.8 2.2-5Z"/></svg>`,
+      supabase: `<svg width="15" height="15" viewBox="0 0 24 24" fill="#3ECF8E"><path d="M13.5 2.4c.5-.6 1.5-.2 1.5.6v8.2h5.2c.8 0 1.2.9.7 1.5l-8.4 9c-.5.6-1.5.2-1.5-.6v-8.2H5.8c-.8 0-1.2-.9-.7-1.5l8.4-9Z"/></svg>`,
+      neon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00E599" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16V8l8 8V8"/></svg>`,
+      vercel: `<svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 3 2 20h20L12 3Z"/></svg>`,
+      browserbase: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="7" cy="6.5" r="0.9" fill="#F43F5E"/><circle cx="10" cy="6.5" r="0.9" fill="#F43F5E"/></svg>`,
+      resend: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>`,
+      clerk: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>`,
+      fal: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E879F9" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>`,
+      telegram: `<svg width="15" height="15" viewBox="0 0 24 24" fill="#38BDF8"><path d="M21.4 4.4 2.9 11.5c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.3-1.5Z"/></svg>`
     };
     const brandIco = (k) => BRAND[k] || DS.box;
 
@@ -1011,10 +1106,108 @@
     ];
 
     // =========================================================================
+    // Naming Options & Vibe Packs
+    // =========================================================================
+    const NAMING_OPTIONS = [
+      {
+        id: 'base',
+        nav: 'Agent Base',
+        singular: 'Agent Base',
+        plural: 'Agent Bases',
+        short: 'base',
+        pair: 'Agent Base + Cloud Agents',
+        verdict: 'Recommended #1',
+        pitch: 'Persistent homebase that holds your repos, auth, MCP & skills — and dispatches ephemeral Cloud Agents on missions.',
+        pros: '1-syllable noun ("base"), zero "disposable sandbox" confusion, crystal-clear hierarchy over Cloud Agents.'
+      },
+      {
+        id: 'station',
+        nav: 'Agent Station',
+        singular: 'Agent Station',
+        plural: 'Agent Stations',
+        short: 'station',
+        pair: 'Agent Station + Cloud Agents',
+        verdict: 'Strong #2 (Engineering)',
+        pitch: 'Always-ready cloud AI workstation (SSH, mobile QR, pre-baked toolchain) that spawns background task workers.',
+        pros: 'Pairs naturally with Pult / Console; signals serious persistent compute rather than a toy container.'
+      },
+      {
+        id: 'studio',
+        nav: 'Agent Studio',
+        singular: 'Agent Studio',
+        plural: 'Agent Studios',
+        short: 'studio',
+        pair: 'Agent Studio + Cloud Agents',
+        verdict: 'Best for Vibe Coders',
+        pitch: 'Creative cloud workspace with 1-click integrations (Supabase, Stripe, Exa, Firecrawl), live preview URLs & background agents.',
+        pros: 'Warm, high-craft feel (Mac Studio / Firebase Studio); immediately resonates with Lovable/Cursor/Claude builders.'
+      },
+      {
+        id: 'home',
+        nav: 'Agent Home',
+        singular: 'Agent Home',
+        plural: 'Agent Homes',
+        short: 'home',
+        pair: 'Agent Home + Cloud Agents',
+        verdict: 'Clearest Metaphor',
+        pitch: 'Where your coding agents, subscriptions, dotfiles & memory live 24/7 (and sleep at $0/hr compute when idle).',
+        pros: 'Instant intuitive contrast: persistent Home vs ephemeral Cloud Runs.'
+      },
+      {
+        id: 'hq',
+        nav: 'Agent HQ',
+        singular: 'Agent HQ',
+        plural: 'Agent HQs',
+        short: 'hq',
+        pair: 'Agent HQ + Cloud Agents',
+        verdict: 'Orchestration-First',
+        pitch: 'Command center running Orca / Herdr / Claude Code that coordinates parallel Cloud Agents and subagents.',
+        pros: 'Explicitly highlights multi-agent command & control.'
+      },
+      {
+        id: 'agentbox',
+        nav: 'Agentbox',
+        singular: 'Agentbox',
+        plural: 'Agentboxes',
+        short: 'box',
+        pair: 'Agentbox + Cloud Agents',
+        verdict: 'Current Baseline',
+        pitch: 'Current working name in repo & Pult.',
+        pros: 'Familiar internally, but "-box" sounds like an ephemeral E2B/Docker sandbox rather than a persistent orchestrator.'
+      }
+    ];
+
+    const VIBE_PACKS = [
+      {
+        id: 'pack-research',
+        title: 'Vibe Docs & Web Eyes',
+        badge: '1-Click · 0 external keys',
+        desc: 'Context7 live docs + Exa neural search + Firecrawl web-to-markdown via Fluence Balance.',
+        slugs: ['context7', 'exa', 'firecrawl']
+      },
+      {
+        id: 'pack-saas',
+        title: 'Full-Stack SaaS Starter',
+        badge: 'OAuth + Auto .env',
+        desc: 'Supabase Postgres/Auth + Vercel previews + Stripe checkout + Resend emails.',
+        slugs: ['supabase', 'vercel', 'stripe', 'resend']
+      },
+      {
+        id: 'pack-media',
+        title: 'Edge, AI Media & Mobile Ping',
+        badge: '1-Click + Telegram bot',
+        desc: 'Cloudflare Workers/R2 + Fal.ai media generation + Telegram phone alerts when agents finish.',
+        slugs: ['cloudflare', 'fal', 'telegram']
+      }
+    ];
+
+    // =========================================================================
     // Application State
     // =========================================================================
     const STATE = {
       view: 'boxes',
+      termId: 'agentbox',
+      researchTab: 'naming',
       navOpen: { cloud: false, agents: true, settings: false },
       boxTab: 'overview',
       createMode: 'quick', // 'quick' | 'custom'
@@ -1022,6 +1215,11 @@
       secretSearch: '',
       secretFilter: 'all',
       mcpTab: 'installed',
+      mcpCatFilter: 'all',
+      autoRefreshOauth: true,
+      mcpSchemaGuard: true,
+      autoSyncSkills: true,
+      bundleGen: 14,
       skillSearch: '',
       cfgSkillSearch: '',
       cfgSkillOnlyOn: false,
@@ -1042,7 +1240,7 @@
         profileId: 'prof-claude-max',
         idleStop: '4h',
         sshKeyIds: ['ssh-macbook', 'ssh-iphone'],
-        mcpIds: ['mcp-fluence', 'mcp-github', 'mcp-linear'],
+        mcpIds: ['mcp-fluence', 'mcp-context7', 'mcp-github', 'mcp-linear'],
         skillIds: ['sk-impeccable', 'sk-rust-fintech', 'sk-sqlx', 'sk-pr-review']
       },
       sshKeys: [
@@ -1068,36 +1266,52 @@
         { id: 'sec-git-email', name: 'GIT_AUTHOR_EMAIL', kind: 'config', value: 'aleksei@fluence.network', scope: 'All boxes', updated: '30d ago' }
       ],
       mcps: [
-        { id: 'mcp-fluence', name: 'Fluence', slug: 'fluence', brand: 'fluence', builtin: true, enabled: true, transport: 'http', url: 'https://api.fluence.dev/mcp', secretId: null, secretKey: '', tools: 44 },
-        { id: 'mcp-github', name: 'GitHub', slug: 'github', brand: 'github', builtin: false, enabled: true, transport: 'http', url: 'https://api.githubcopilot.com/mcp/', secretId: 'sec-github', secretKey: 'Authorization', tools: 28 },
-        { id: 'mcp-linear', name: 'Linear', slug: 'linear', brand: 'linear', builtin: false, enabled: true, transport: 'http', url: 'https://mcp.linear.app/sse', secretId: 'sec-linear', secretKey: 'LINEAR_API_KEY', tools: 16 },
-        { id: 'mcp-postgres', name: 'Postgres Stage', slug: 'postgres', brand: 'postgres', builtin: false, enabled: true, transport: 'stdio', command: 'npx', args: ['-y', '@modelcontextprotocol/server-postgres'], secretId: 'sec-postgres', secretKey: 'POSTGRES_URL', tools: 4 },
-        { id: 'mcp-figma', name: 'Figma', slug: 'figma', brand: 'figma', builtin: false, enabled: true, transport: 'http', url: 'https://mcp.figma.com/mcp', secretId: 'sec-figma', secretKey: 'X-Figma-Token', tools: 18 },
-        { id: 'mcp-playwright', name: 'Playwright', slug: 'playwright', brand: 'playwright', builtin: false, enabled: true, transport: 'stdio', command: 'npx', args: ['-y', '@playwright/mcp@latest'], secretId: null, secretKey: '', tools: 21 }
+        { id: 'mcp-fluence', name: 'Fluence Cloud', slug: 'fluence', brand: 'fluence', builtin: true, enabled: true, transport: 'http', url: 'https://api.fluence.dev/mcp', secretId: null, secretKey: '', tools: 44, authBadge: 'Auto-authenticated', channel: 'auto', pkgVer: 'v3.14', latestVer: 'v3.14', schemaPending: 0 },
+        { id: 'mcp-context7', name: 'Context7 Docs', slug: 'context7', brand: 'context7', builtin: false, enabled: true, transport: 'http', url: 'https://mcp.context7.com/mcp', secretId: null, secretKey: '', tools: 2, authBadge: 'Zero-key · 1-click', channel: 'auto', pkgVer: 'live', latestVer: 'live', schemaPending: 0 },
+        { id: 'mcp-github', name: 'GitHub', slug: 'github', brand: 'github', builtin: false, enabled: true, transport: 'http', url: 'https://api.githubcopilot.com/mcp/', secretId: 'sec-github', secretKey: 'Authorization', tools: 28, authBadge: 'OAuth 2.1 · Auto-refresh 26d', channel: 'auto', pkgVer: 'live', latestVer: 'live', schemaPending: 0 },
+        { id: 'mcp-linear', name: 'Linear', slug: 'linear', brand: 'linear', builtin: false, enabled: true, transport: 'http', url: 'https://mcp.linear.app/sse', secretId: 'sec-linear', secretKey: 'LINEAR_API_KEY', tools: 16, authBadge: 'OAuth 2.1 · Auto-refresh 19d', channel: 'pinned', pkgVer: 'schema#a4c', latestVer: 'schema#b91', schemaPending: 2 },
+        { id: 'mcp-postgres', name: 'Postgres Stage', slug: 'postgres', brand: 'postgres', builtin: false, enabled: true, transport: 'stdio', command: 'npx', args: ['-y', '@modelcontextprotocol/server-postgres'], secretId: 'sec-postgres', secretKey: 'POSTGRES_URL', tools: 4, authBadge: 'Read-only guard', channel: 'pinned', pkgVer: '0.6.2', latestVer: '0.6.2', schemaPending: 0 },
+        { id: 'mcp-figma', name: 'Figma', slug: 'figma', brand: 'figma', builtin: false, enabled: true, transport: 'http', url: 'https://mcp.figma.com/mcp', secretId: 'sec-figma', secretKey: 'X-Figma-Token', tools: 18, authBadge: 'Vault Secret', channel: 'auto', pkgVer: 'live', latestVer: 'live', schemaPending: 0 },
+        { id: 'mcp-playwright', name: 'Playwright Browser', slug: 'playwright', brand: 'playwright', builtin: false, enabled: true, transport: 'stdio', command: 'npx', args: ['-y', '@playwright/mcp@0.0.28'], secretId: null, secretKey: '', tools: 21, authBadge: 'Pre-baked Chromium', channel: 'auto', pkgVer: '0.0.28', latestVer: '0.0.31', schemaPending: 0 }
       ],
       mcpCatalog: [
-        { slug: 'sentry', name: 'Sentry', brand: 'sentry', desc: 'Production stack traces & error triage', transport: 'http', url: 'https://mcp.sentry.dev/mcp', secretName: 'SENTRY_AUTH_TOKEN', tools: 12 },
-        { slug: 'slack', name: 'Slack', brand: 'slack', desc: 'Channel reads & human approvals', transport: 'http', url: 'https://mcp.slack.com/sse', secretName: 'SLACK_BOT_TOKEN', tools: 9 },
-        { slug: 'stripe', name: 'Stripe', brand: 'stripe', desc: 'Invoices, webhooks & payment inspection', transport: 'http', url: 'https://mcp.stripe.com', secretName: 'STRIPE_RESTRICTED_KEY', tools: 14 },
-        { slug: 'cloudflare', name: 'Cloudflare', brand: 'cloudflare', desc: 'DNS, Workers & D1 observability', transport: 'http', url: 'https://observability.mcp.cloudflare.com/sse', secretName: 'CLOUDFLARE_API_TOKEN', tools: 15 }
+        { slug: 'exa', name: 'Exa Search', brand: 'exa', cat: 'search', mode: 'credits', desc: 'Neural semantic web, GitHub & X search built for coding agents', transport: 'http', url: 'https://mcp.exa.ai/mcp', secretName: 'EXA_API_KEY', tools: 6 },
+        { slug: 'firecrawl', name: 'Firecrawl', brand: 'firecrawl', cat: 'search', mode: 'credits', desc: 'Scrape, crawl & convert any live docs or competitor site to clean Markdown', transport: 'http', url: 'https://mcp.firecrawl.dev/mcp', secretName: 'FIRECRAWL_API_KEY', tools: 8 },
+        { slug: 'supabase', name: 'Supabase', brand: 'supabase', cat: 'db', mode: 'oauth', desc: 'Inspect Postgres tables, run safe migrations, check logs & Auth rules', transport: 'http', url: 'https://mcp.supabase.com/mcp', secretName: 'SUPABASE_ACCESS_TOKEN', envExtra: ['SUPABASE_URL', 'SUPABASE_ANON_KEY'], tools: 22, supportsReadOnly: true },
+        { slug: 'vercel', name: 'Vercel', brand: 'vercel', cat: 'deploy', mode: 'oauth', desc: '1-click preview deployments, build failure logs & project env sync', transport: 'http', url: 'https://mcp.vercel.com', secretName: 'VERCEL_TOKEN', tools: 15 },
+        { slug: 'neon', name: 'Neon Postgres', brand: 'neon', cat: 'db', mode: 'oauth', desc: 'Instant serverless Postgres branches per PR & SQL schema tuning', transport: 'http', url: 'https://mcp.neon.tech/sse', secretName: 'NEON_API_KEY', envExtra: ['DATABASE_URL'], tools: 17, supportsReadOnly: true },
+        { slug: 'browserbase', name: 'Browserbase', brand: 'browserbase', cat: 'search', mode: 'credits', desc: 'Stealth cloud browsers & Stagehand sessions for live web testing', transport: 'http', url: 'https://mcp.browserbase.com', secretName: 'BROWSERBASE_API_KEY', tools: 11 },
+        { slug: 'stripe', name: 'Stripe', brand: 'stripe', cat: 'deploy', mode: 'oauth', desc: 'Subscriptions, Checkout links, invoices & webhook replay', transport: 'http', url: 'https://mcp.stripe.com', secretName: 'STRIPE_RESTRICTED_KEY', envExtra: ['STRIPE_WEBHOOK_SECRET'], tools: 14 },
+        { slug: 'resend', name: 'Resend', brand: 'resend', cat: 'deploy', mode: 'key', desc: 'Transactional emails, domain DKIM check & magic-link delivery logs', transport: 'http', url: 'https://mcp.resend.com', secretName: 'RESEND_API_KEY', tools: 7 },
+        { slug: 'clerk', name: 'Clerk Auth', brand: 'clerk', cat: 'db', mode: 'key', desc: 'Drop-in user auth, orgs, social login & middleware scaffolding', transport: 'http', url: 'https://mcp.clerk.com', secretName: 'CLERK_SECRET_KEY', envExtra: ['NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY'], tools: 10 },
+        { slug: 'fal', name: 'Fal.ai Media', brand: 'fal', cat: 'search', mode: 'credits', desc: 'Instant image, video & audio generation APIs for multimodal vibe apps', transport: 'http', url: 'https://mcp.fal.ai', secretName: 'FAL_KEY', tools: 9 },
+        { slug: 'cloudflare', name: 'Cloudflare', brand: 'cloudflare', cat: 'deploy', mode: 'oauth', desc: 'Workers, R2 storage, D1 SQL & custom domain DNS in 1 click', transport: 'http', url: 'https://observability.mcp.cloudflare.com/sse', secretName: 'CLOUDFLARE_API_TOKEN', tools: 15 },
+        { slug: 'telegram', name: 'Telegram Notify', brand: 'telegram', cat: 'ops', mode: 'oauth', desc: 'Ping your phone when background agents finish PRs or hit an approval gate', transport: 'http', url: 'https://api.fluence.dev/mcp/telegram', secretName: 'TELEGRAM_BOT_TOKEN', tools: 4 },
+        { slug: 'sentry', name: 'Sentry', brand: 'sentry', cat: 'ops', mode: 'oauth', desc: 'Production stack traces & automated crash root-cause triage', transport: 'http', url: 'https://mcp.sentry.dev/mcp', secretName: 'SENTRY_AUTH_TOKEN', tools: 12 },
+        { slug: 'slack', name: 'Slack', brand: 'slack', cat: 'ops', mode: 'oauth', desc: 'Team channel updates & 1-click deploy approvals', transport: 'http', url: 'https://mcp.slack.com/sse', secretName: 'SLACK_BOT_TOKEN', tools: 9 }
+      ],
+      pluginPacks: [
+        { id: 'pk-fluence', name: 'fluencelabs/skills', kind: 'Claude & OpenCode Marketplace', count: '9 skills · 3 hooks', channel: 'auto', rev: '8f3c1a9', latestRev: '8f3c1a9', updated: '2h ago' },
+        { id: 'pk-impeccable', name: 'pbakaus/impeccable', kind: 'Frontend Craft Plugin Pack', count: '21 commands · browser verify', channel: 'auto', rev: 'v4.13.16', latestRev: 'v4.14.0', updated: '1d ago' },
+        { id: 'pk-vibe', name: 'anthropics/claude-plugins-official', kind: 'Official Plugin Registry', count: 'LSP + PR review + security', channel: 'pinned', rev: 'sha:4d91e20', latestRev: 'sha:4d91e20', updated: '6d ago' }
       ],
       rules: `# Global Agent Rules (AGENTS.md)\n\n- Keep changes surgical; never reformat untouched files.\n- For Rust workspaces use \`just test-dev <filter>\` while iterating.\n- Verify rendered UI changes in a real browser before reporting done.`,
       dotfilesRepo: 'git@github.com:aleksei/dotfiles.git',
       skills: [
-        { id: 'sk-impeccable', name: 'impeccable', category: 'Frontend', source: 'pbakaus/impeccable', version: 'v4.13.16', enabled: true },
-        { id: 'sk-rust-fintech', name: 'rust-fintech-audit', category: 'Backend', source: 'fluencelabs/skills', version: 'main', enabled: true },
-        { id: 'sk-sqlx', name: 'sqlx-migrations', category: 'Backend', source: 'fluencelabs/skills', version: 'v1.2.0', enabled: true },
-        { id: 'sk-pr-review', name: 'cold-pr-review', category: 'Workflow', source: 'fluencelabs/skills', version: 'v2.0.1', enabled: true },
-        { id: 'sk-figma', name: 'figma-codegen', category: 'Frontend', source: 'Fluence Curated', version: '2.1.0', enabled: true },
-        { id: 'sk-k8s', name: 'k8s-incident-triage', category: 'Infra', source: 'fluencelabs/skills', version: 'v1.4.2', enabled: false },
-        { id: 'sk-helm', name: 'helm-diff-verify', category: 'Infra', source: 'fluencelabs/skills', version: 'v1.0.4', enabled: false },
-        { id: 'sk-stripe', name: 'stripe-webhook-audit', category: 'Backend', source: 'fluencelabs/skills', version: 'v1.1.0', enabled: true },
-        { id: 'sk-openapi', name: 'openapi-breaking-check', category: 'Backend', source: 'fluencelabs/skills', version: 'v0.9.3', enabled: true },
-        { id: 'sk-playwright', name: 'visual-regression-check', category: 'Frontend', source: 'Fluence Curated', version: '1.3.0', enabled: false },
-        { id: 'sk-pg', name: 'postgres-explain-plan', category: 'Backend', source: 'fluencelabs/skills', version: 'v1.5.0', enabled: true },
-        { id: 'sk-security', name: 'owasp-api-audit', category: 'Security', source: 'Fluence Curated', version: '3.0.0', enabled: false },
-        { id: 'sk-docs', name: 'api-changelog-writer', category: 'Workflow', source: 'fluencelabs/skills', version: 'v0.8.0', enabled: false },
-        { id: 'sk-nix', name: 'nix-flake-helper', category: 'Infra', source: 'fluencelabs/skills', version: 'v1.0.2', enabled: true }
+        { id: 'sk-impeccable', name: 'impeccable', category: 'Frontend', source: 'pbakaus/impeccable', version: 'v4.13.16', latest: 'v4.14.0', sha: 'c91a4b2', channel: 'auto', enabled: true },
+        { id: 'sk-rust-fintech', name: 'rust-fintech-audit', category: 'Backend', source: 'fluencelabs/skills', version: 'v2.4.0', latest: 'v2.4.0', sha: '8f3c1a9', channel: 'auto', enabled: true },
+        { id: 'sk-sqlx', name: 'sqlx-migrations', category: 'Backend', source: 'fluencelabs/skills', version: 'v1.2.0', latest: 'v1.2.0', sha: '8f3c1a9', channel: 'pinned', enabled: true },
+        { id: 'sk-pr-review', name: 'cold-pr-review', category: 'Workflow', source: 'fluencelabs/skills', version: 'v2.0.1', latest: 'v2.1.0', sha: '3e109f4', channel: 'auto', enabled: true },
+        { id: 'sk-figma', name: 'figma-codegen', category: 'Frontend', source: 'Fluence Curated', version: 'v2.1.0', latest: 'v2.1.0', sha: '7a44d01', channel: 'auto', enabled: true },
+        { id: 'sk-k8s', name: 'k8s-incident-triage', category: 'Infra', source: 'fluencelabs/skills', version: 'v1.4.2', latest: 'v1.4.2', sha: '1b8e32c', channel: 'pinned', enabled: false },
+        { id: 'sk-helm', name: 'helm-diff-verify', category: 'Infra', source: 'fluencelabs/skills', version: 'v1.0.4', latest: 'v1.0.4', sha: '1b8e32c', channel: 'pinned', enabled: false },
+        { id: 'sk-stripe', name: 'stripe-webhook-audit', category: 'Backend', source: 'fluencelabs/skills', version: 'v1.1.0', latest: 'v1.1.0', sha: '8f3c1a9', channel: 'pinned', enabled: true },
+        { id: 'sk-openapi', name: 'openapi-breaking-check', category: 'Backend', source: 'fluencelabs/skills', version: 'v0.9.3', latest: 'v0.9.3', sha: '8f3c1a9', channel: 'auto', enabled: true },
+        { id: 'sk-playwright', name: 'visual-regression-check', category: 'Frontend', source: 'Fluence Curated', version: 'v1.3.0', latest: 'v1.3.0', sha: '7a44d01', channel: 'auto', enabled: false },
+        { id: 'sk-pg', name: 'postgres-explain-plan', category: 'Backend', source: 'fluencelabs/skills', version: 'v1.5.0', latest: 'v1.5.0', sha: '8f3c1a9', channel: 'auto', enabled: true },
+        { id: 'sk-security', name: 'owasp-api-audit', category: 'Security', source: 'Fluence Curated', version: 'v3.0.0', latest: 'v3.0.0', sha: '55d02e8', channel: 'pinned', enabled: false },
+        { id: 'sk-docs', name: 'api-changelog-writer', category: 'Workflow', source: 'fluencelabs/skills', version: 'v0.8.0', latest: 'v0.8.0', sha: '8f3c1a9', channel: 'auto', enabled: false },
+        { id: 'sk-nix', name: 'nix-flake-helper', category: 'Infra', source: 'fluencelabs/skills', version: 'v1.0.2', latest: 'v1.0.2', sha: '8f3c1a9', channel: 'auto', enabled: true }
       ],
       boxes: [
         {
@@ -1106,11 +1320,13 @@
           status: 'running', idleStop: '4h',
           shell: 'zsh', mux: 'tmux', tailscaleIp: '100.88.14.21', publicIp: '185.209.23.44',
           sshCmd: 'ssh dev@100.88.14.21', moshCmd: 'mosh dev@100.88.14.21',
-          autoUpdate: true, canRollback: true, cpu: 34, ram: 52, monthSpend: '$14.80',
+          autoUpdate: true, canRollback: true, gen: 14, prevHarnesses: [{ id: 'claude', ver: '2.1.2' }, { id: 'codex', ver: '0.27.4' }, { id: 'opencode', ver: '0.14.0' }],
+          cpu: 34, ram: 52, monthSpend: '$14.80',
           overrideProfileId: null, disabledMcpIds: ['mcp-figma', 'mcp-playwright'],
           skillIds: ['sk-rust-fintech', 'sk-sqlx', 'sk-pr-review', 'sk-stripe', 'sk-openapi', 'sk-pg'],
           sshKeyIds: ['ssh-macbook', 'ssh-iphone'],
           boxEnv: [{ key: 'RUST_LOG', val: 'vodopad=debug' }],
+          previews: [{ port: 8080, url: 'https://backend-prod-dev-8080.preview.fluence.dev', auth: 'Workspace SSO' }],
           orchestrators: [{ id: 'bb', running: true }, { id: 'orca', running: true }],
           harnesses: [{ id: 'claude', ver: '2.1.4' }, { id: 'codex', ver: '0.28.0' }, { id: 'opencode', ver: '0.14.2' }],
           bootPhase: 4
@@ -1121,11 +1337,13 @@
           status: 'running', idleStop: '2h',
           shell: 'zsh', mux: 'zellij', tailscaleIp: '100.88.14.37', publicIp: '185.209.23.91',
           sshCmd: 'ssh dev@100.88.14.37', moshCmd: 'mosh dev@100.88.14.37',
-          autoUpdate: true, canRollback: false, cpu: 9, ram: 31, monthSpend: '$6.20',
+          autoUpdate: true, canRollback: false, gen: 14, prevHarnesses: null,
+          cpu: 9, ram: 31, monthSpend: '$6.20',
           overrideProfileId: 'prof-anthropic-api', disabledMcpIds: ['mcp-postgres'],
           skillIds: ['sk-impeccable', 'sk-figma', 'sk-playwright', 'sk-pr-review'],
           sshKeyIds: ['ssh-macbook'],
           boxEnv: [],
+          previews: [{ port: 5173, url: 'https://console-ui-5173.preview.fluence.dev', auth: 'Public share link' }],
           orchestrators: [{ id: 'bb', running: true }, { id: 'moshi', running: true }],
           harnesses: [{ id: 'claude', ver: '2.1.6' }, { id: 'agy', ver: '1.12.0' }, { id: 't3code', ver: '0.9.4' }],
           bootPhase: 4
@@ -1136,24 +1354,34 @@
           status: 'stopped', idleStop: '4h',
           shell: 'bash', mux: 'herdr', tailscaleIp: '100.88.14.52', publicIp: '198.51.100.14',
           sshCmd: 'ssh dev@100.88.14.52', moshCmd: 'mosh dev@100.88.14.52',
-          autoUpdate: false, canRollback: true, cpu: 0, ram: 0, monthSpend: '$4.10',
+          autoUpdate: false, canRollback: true, gen: 13, prevHarnesses: [{ id: 'claude', ver: '2.1.2' }, { id: 'opencode', ver: '0.14.0' }],
+          cpu: 0, ram: 0, monthSpend: '$4.10',
           overrideProfileId: 'prof-openrouter', disabledMcpIds: ['mcp-postgres', 'mcp-figma'],
           skillIds: ['sk-k8s', 'sk-helm', 'sk-nix'],
           sshKeyIds: ['ssh-macbook', 'ssh-linux'],
           boxEnv: [],
+          previews: [],
           orchestrators: [{ id: 'orca', running: false }, { id: 'herdr', running: false }],
           harnesses: [{ id: 'claude', ver: '2.1.4' }, { id: 'opencode', ver: '0.14.2' }],
           bootPhase: 4
         }
       ],
       cloudAgents: [
-        { name: 'support-triage', profileId: 'prof-openrouter', status: 'running' },
-        { name: 'ops-watcher', profileId: 'prof-deepseek', status: 'running' }
+        { id: 'ca-1', name: 'pr-1792-craft-review', parentBoxId: 'box-backend', task: 'Cold Craft fintech & concurrency review on PR #1792 head', branch: 'review/pr-1792', ttl: '24h budget · 18m elapsed', profileId: 'prof-claude-max', status: 'running' },
+        { id: 'ca-2', name: 'vibe-onboarding-polish', parentBoxId: 'box-ui', task: 'Verify mobile responsive layout across all drawers & open PR', branch: 'fix/responsive-rows', ttl: '24h budget · PR #412 ready', profileId: 'prof-anthropic-api', status: 'running' },
+        { id: 'ca-3', name: 'support-triage', parentBoxId: null, task: 'Standalone Slack & Intercom ticket triage loop', branch: 'main', ttl: '24h budget · 6h left', profileId: 'prof-openrouter', status: 'running' }
       ],
       vms: [
         { name: 'vm-f852db73', loc: 'PL-POZ-1', flag: 'PL', spec: '2 vCPU · 4 GB · 25 GB NVMe', rate: '$0.009/hr', status: 'Running' }
       ]
     };
+
+    const term = () => NAMING_OPTIONS.find(n => n.id === STATE.termId) || NAMING_OPTIONS[5];
+    function setNaming(id) {
+      STATE.termId = id;
+      renderAll();
+      toast(`UI terminology switched to "${term().singular}"`);
+    }
 
     // =========================================================================
     // Helpers
@@ -1240,6 +1468,7 @@
       const parts = [STATE.view];
       if (STATE.view === 'box-detail') parts.push(STATE.selectedBoxId, STATE.boxTab);
       if (STATE.view === 'create-box') parts.push(STATE.createMode);
+      if (STATE.view === 'research') parts.push(STATE.researchTab);
       const next = '#' + parts.join('/');
       if (location.hash !== next) history.replaceState(null, '', next);
     }
@@ -1247,24 +1476,27 @@
       const raw = location.hash.replace(/^#/, '');
       if (!raw) return;
       const [v, p1, p2] = raw.split('/');
-      const valid = ['boxes', 'box-detail', 'create-box', 'profiles', 'secrets', 'mcps', 'skills', 'cloud-agents', 'compute', 'storage', 'network', 'gpu-market', 'gpu-instances', 'billing', 'account', 'api-keys', 'ssh-keys'];
+      const valid = ['boxes', 'box-detail', 'create-box', 'profiles', 'secrets', 'mcps', 'skills', 'cloud-agents', 'research', 'compute', 'storage', 'network', 'gpu-market', 'gpu-instances', 'billing', 'account', 'api-keys', 'ssh-keys'];
       if (valid.includes(v)) {
         STATE.view = v;
         if (v === 'box-detail' && p1 && getBox(p1)) STATE.selectedBoxId = p1;
         if (v === 'box-detail' && ['overview', 'harnesses', 'orchestrators', 'config'].includes(p2)) STATE.boxTab = p2;
         if (v === 'create-box' && ['quick', 'custom'].includes(p1)) STATE.createMode = p1;
+        if (v === 'research' && ['naming', 'integrations', 'updates', 'grok'].includes(p1)) STATE.researchTab = p1;
       }
     }
     window.addEventListener('hashchange', () => { readHash(); renderAll(); });
 
     // =========================================================================
-    // Authentic Pult Sidebar & Topbar (28-266.png 1:1 — Zero Demo Chrome!)
+    // Authentic Pult Sidebar & Topbar (28-266.png 1:1 — Live Naming Switchable!)
     // =========================================================================
     function renderSidebar() {
       const v = STATE.view;
+      const t = term();
       const exp = STATE.profiles.some(p => p.status === 'expiring');
+      const mcpNeedsAttn = STATE.mcps.some(m => m.schemaPending > 0);
       const isCloud = ['compute', 'storage', 'network'].includes(v);
-      const isAgents = ['boxes', 'box-detail', 'create-box', 'cloud-agents', 'profiles', 'secrets', 'mcps', 'skills'].includes(v);
+      const isAgents = ['boxes', 'box-detail', 'create-box', 'cloud-agents', 'profiles', 'secrets', 'mcps', 'skills', 'research'].includes(v);
       const isSettings = ['account', 'api-keys', 'ssh-keys'].includes(v);
 
       document.getElementById('sidebarNav').innerHTML = `
@@ -1296,15 +1528,23 @@
         </button>
         ${STATE.navOpen.agents ? `
           <div class="nav-tree">
-            <button class="nav-sub ${['boxes', 'box-detail', 'create-box'].includes(v) ? 'active' : ''}" type="button" onclick="go('boxes')">Agentbox</button>
-            <button class="nav-sub ${v === 'cloud-agents' ? 'active' : ''}" type="button" onclick="go('cloud-agents')">Cloud Agents</button>
+            <button class="nav-sub ${['boxes', 'box-detail', 'create-box'].includes(v) ? 'active' : ''}" type="button" onclick="go('boxes')">
+              <span>${esc(t.nav)}</span>
+            </button>
+            <button class="nav-sub ${v === 'cloud-agents' ? 'active' : ''}" type="button" onclick="go('cloud-agents')">
+              <span>Cloud Agents</span>
+              <span class="tab-cnt">${STATE.cloudAgents.length}</span>
+            </button>
             <button class="nav-sub ${v === 'profiles' ? 'active' : ''}" type="button" onclick="go('profiles')">
               <span>AI Profiles</span>
               ${exp ? `<span class="dot" style="color:var(--amber)" title="OAuth token expiring"></span>` : ''}
             </button>
             <button class="nav-sub ${v === 'secrets' ? 'active' : ''}" type="button" onclick="go('secrets')">Secrets</button>
-            <button class="nav-sub ${v === 'mcps' ? 'active' : ''}" type="button" onclick="go('mcps')">MCP</button>
-            <button class="nav-sub ${v === 'skills' ? 'active' : ''}" type="button" onclick="go('skills')">Skills &amp; Rules</button>
+            <button class="nav-sub ${v === 'mcps' ? 'active' : ''}" type="button" onclick="go('mcps')">
+              <span>Integrations &amp; MCP</span>
+              ${mcpNeedsAttn ? `<span class="dot" style="color:var(--brand)" title="Schema update pending approval"></span>` : ''}
+            </button>
+            <button class="nav-sub ${v === 'skills' ? 'active' : ''}" type="button" onclick="go('skills')">Skills &amp; Plugins</button>
           </div>
         ` : ''}
 
@@ -1334,45 +1574,59 @@
 
     function renderTopbar() {
       const box = getBox(STATE.selectedBoxId);
+      const t = term();
       const el = document.getElementById('topbarLeftContent');
+      const labBtn = document.getElementById('labTopBtn');
+      const labLbl = document.getElementById('labTopLabel');
+      if (labBtn) labBtn.classList.toggle('active', STATE.view === 'research');
+      if (labLbl) labLbl.textContent = `Research & Naming (${t.singular})`;
+
       if (STATE.view === 'create-box') {
-        el.innerHTML = `<button class="back-circle" type="button" aria-label="Back to Agentbox" onclick="go('boxes')">${DS.back}</button><h1 class="topbar-title">Create new Agentbox</h1>`;
+        el.innerHTML = `<button class="back-circle" type="button" aria-label="Back to ${esc(t.nav)}" onclick="go('boxes')">${DS.back}</button><h1 class="topbar-title">Create new ${esc(t.singular)}</h1>`;
         return;
       }
       if (STATE.view === 'box-detail' && box) {
-        el.innerHTML = `<button class="back-circle" type="button" aria-label="Back to Agentbox" onclick="go('boxes')">${DS.back}</button><h1 class="topbar-title mono">${esc(box.name)}</h1>`;
+        el.innerHTML = `<button class="back-circle" type="button" aria-label="Back to ${esc(t.nav)}" onclick="go('boxes')">${DS.back}</button><h1 class="topbar-title mono">${esc(box.name)}</h1>`;
         return;
       }
       const titles = {
-        boxes: 'Agentbox', 'cloud-agents': 'Cloud Agents', profiles: 'AI Profiles',
-        secrets: 'Secrets', mcps: 'MCP', skills: 'Skills & Rules',
+        boxes: t.nav, 'cloud-agents': 'Cloud Agents', profiles: 'AI Profiles',
+        secrets: 'Secrets', mcps: 'Integrations & MCP', skills: 'Skills & Plugins',
+        research: 'Product Lab · Research, Naming & Grok',
         compute: 'Compute', storage: 'Storage', network: 'Network',
         'gpu-market': 'GPU Marketplace', 'gpu-instances': 'GPU instances',
         billing: 'Billing', account: 'Account', 'api-keys': 'API keys', 'ssh-keys': 'SSH keys'
       };
-      el.innerHTML = `<h1 class="topbar-title">${titles[STATE.view] || 'Console'}</h1>`;
+      el.innerHTML = `<h1 class="topbar-title">${esc(titles[STATE.view] || 'Console')}</h1>`;
     }
 
     function go(view) { closePopover(); closeMobileNav(); STATE.view = view; writeHash(); renderAll(); }
     function openBox(id, tab = 'overview') { STATE.selectedBoxId = id; STATE.boxTab = tab; go('box-detail'); }
 
     // =========================================================================
-    // Screen 1: Agentbox List (Separated Cards + Flag-Style Stacked Icons + $/hr)
+    // Screen 1: Persistent Agent Machine List (Zero Overlap + Live Naming!)
     // =========================================================================
     function renderBoxesList() {
+      const t = term();
       return `
         <div class="page-head">
-          <h1>Agentbox</h1>
-          <button class="btn btn-primary" type="button" onclick="STATE.createMode='quick';go('create-box')">${DS.plus} Create Agentbox</button>
+          <div>
+            <h1>${esc(t.nav)}</h1>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:3px">Persistent cloud machines with your harnesses, 1-click integrations &amp; orchestrators — ready to spawn Cloud Agents.</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn" type="button" onclick="openSpawnAgentModal(STATE.boxes[0]?.id || null)">${DS.bolt}<span>Spawn Cloud Agent</span></button>
+            <button class="btn btn-primary" type="button" onclick="STATE.createMode='quick';go('create-box')">${DS.plus}<span>Create ${esc(t.singular)}</span></button>
+          </div>
         </div>
 
         ${!STATE.boxes.length ? `
           <div class="panel">
             <div class="empty">
               <div class="empty-ico">${DS.box}</div>
-              <p style="font-size:16px;font-weight:600;margin:0">No Agentboxes yet</p>
-              <p style="font-size:13px;color:var(--text-muted);margin:0;max-width:40ch">Launch a cloud machine with Claude Code, Codex, bb mobile QR and Orca ready out of the box.</p>
-              <button class="btn btn-primary" type="button" onclick="STATE.createMode='quick';go('create-box')">${DS.plus} Create Agentbox</button>
+              <p style="font-size:16px;font-weight:600;margin:0">No ${esc(t.plural)} yet</p>
+              <p style="font-size:13px;color:var(--text-muted);margin:0;max-width:44ch">Launch a persistent cloud home with Claude Code, Codex, Context7, bb mobile QR and Orca ready out of the box.</p>
+              <button class="btn btn-primary" type="button" onclick="STATE.createMode='quick';go('create-box')">${DS.plus}<span>Create ${esc(t.singular)}</span></button>
             </div>
           </div>
         ` : `
@@ -1380,6 +1634,7 @@
             ${STATE.boxes.map(b => {
               const loc = getLoc(b.locationId);
               const updCount = b.harnesses.filter(h => h.ver !== getHarness(h.id)?.latest).length;
+              const spawnedCnt = STATE.cloudAgents.filter(ca => ca.parentBoxId === b.id).length;
               const hr = boxHourly(b);
               const stackItems = [
                 ...b.harnesses.map(h => ({ brand: h.id, title: `${getHarness(h.id)?.name} ${h.ver}` })),
@@ -1394,35 +1649,35 @@
               return `
                 <div class="box-card" onclick="openBox('${b.id}')">
                   <div>
-                    <div class="mono" style="font-size:15px;font-weight:600">${esc(b.name)}</div>
-                    <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted);margin-top:4px">
-                      ${FLAGS[loc.flag] || ''}<span>${esc(loc.city)} · <span class="mono">${esc(b.tailscaleIp)}</span></span>
+                    <div class="mono truncate" style="font-size:15px;font-weight:600" title="${esc(b.name)}">${esc(b.name)}</div>
+                    <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-muted);margin-top:4px;min-width:0">
+                      ${FLAGS[loc.flag] || ''}<span class="truncate">${esc(loc.city)} · <span class="mono">${esc(b.tailscaleIp)}</span></span>
                     </div>
                   </div>
 
                   <div>
                     ${statusHtml}
-                    <div style="font-size:12px;color:var(--text-muted);margin-top:4px">${b.idleStop === 'Never' ? 'Always on' : `Idle stop · ${esc(b.idleStop)}`}</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:4px">${b.idleStop === 'Never' ? 'Always on' : `Idle stop · ${esc(b.idleStop)}`}${spawnedCnt ? ` · <span style="color:#9CC0FF">${spawnedCnt} subagent${spawnedCnt > 1 ? 's' : ''}</span>` : ''}</div>
                   </div>
 
                   <div>
                     <div class="tabular" style="font-size:13.5px;font-weight:500">${b.vcpu} vCPU · ${b.ramGb} GB</div>
-                    <div class="tabular" style="font-size:12px;color:var(--text-muted);margin-top:4px">${b.diskGb} GB NVMe</div>
+                    <div class="tabular" style="font-size:12px;color:var(--text-muted);margin-top:4px">${b.diskGb} GB NVMe · Gen #${b.gen || STATE.bundleGen}</div>
                   </div>
 
                   <div>
                     <div class="flag-stack-wrap">
-                      ${renderIconStack(stackItems, 5)}
+                      ${renderIconStack(stackItems, 4)}
                       ${updCount ? `<button class="upd-disc" type="button" title="${updCount} harness update${updCount > 1 ? 's' : ''} available" aria-label="${updCount} updates available" onclick="event.stopPropagation();openBox('${b.id}','harnesses')">${DS.arrowUp}</button>` : ''}
                     </div>
                   </div>
 
                   <div>
                     <div class="mono" style="font-size:13.5px;font-weight:600;color:${b.status === 'stopped' ? 'var(--text-secondary)' : 'var(--green)'}">$${hr.toFixed(3)}/hr</div>
-                    <div class="tabular" style="font-size:12px;color:var(--text-muted);margin-top:4px">${b.status === 'stopped' ? 'Disk only' : `${esc(b.monthSpend)} MTD`}</div>
+                    <div class="tabular" style="font-size:12px;color:var(--text-muted);margin-top:4px">${b.status === 'stopped' ? '$0 compute · disk only' : `${esc(b.monthSpend)} MTD`}</div>
                   </div>
 
-                  <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end" onclick="event.stopPropagation()">
+                  <div class="box-card-actions" style="display:flex;align-items:center;gap:8px;justify-content:flex-end" onclick="event.stopPropagation()">
                     ${b.status === 'running'
                       ? `<button class="btn btn-sm" type="button" onclick="stopBox('${b.id}')">${DS.stop}<span>Stop</span></button>`
                       : b.status === 'waking'
@@ -1797,9 +2052,9 @@
                     <h2 class="sec-h">Skills</h2>
                     <span class="chip tabular">${d.skillIds.length} / ${STATE.skills.length} selected</span>
                   </div>
-                  <div class="search-box" style="width:230px">
+                  <div class="search-box w-ctrl-md">
                     ${DS.search}
-                    <input class="input input-sm" type="text" placeholder="Search ${STATE.skills.length} skills…" value="${esc(STATE.draftSkillSearch)}" oninput="STATE.draftSkillSearch=this.value;renderView()" />
+                    <input id="inpDraftSkillSearch" class="input input-sm" type="text" placeholder="Search ${STATE.skills.length} skills…" value="${esc(STATE.draftSkillSearch)}" oninput="STATE.draftSkillSearch=this.value;renderView()" />
                   </div>
                 </div>
                 <div class="picker-list" style="max-height:220px">
@@ -1865,15 +2120,18 @@
     }
 
     // =========================================================================
-    // Screen 3: Single Agentbox Detail
+    // Screen 3: Single Persistent Machine Detail
     // =========================================================================
     function renderBoxDetail() {
       const box = getBox(STATE.selectedBoxId) || STATE.boxes[0];
+      const t = term();
       const prof = box.overrideProfileId ? getProf(box.overrideProfileId) : getDefProf();
       const loc = getLoc(box.locationId);
       const diskPct = Math.round((box.diskUsedGb / box.diskGb) * 100);
       const hr = boxHourly(box);
-      const bootPhases = ['Provisioning VM', 'Mounting NVMe', 'Syncing AI Profile & MCP', 'Ready'];
+      const bootPhases = ['Provisioning VM', 'Mounting NVMe & Toolchain', 'Syncing AI Profile, MCP & Skills', 'Ready'];
+      const childAgents = STATE.cloudAgents.filter(a => a.parentBoxId === box.id);
+      const updCnt = box.harnesses.filter(h => h.ver !== getHarness(h.id)?.latest).length;
 
       const statusChip = box.status === 'running'
         ? `<span class="status status-green"><span class="dot"></span>Running</span>`
@@ -1888,18 +2146,20 @@
               <h1 class="mono">${esc(box.name)}</h1>
               ${statusChip}
               <span class="mono" style="font-size:13.5px;color:var(--green);font-weight:600">$${hr.toFixed(3)}/hr</span>
+              <span class="chip mono">Gen #${box.gen || STATE.bundleGen}</span>
             </div>
-            <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text-muted);margin-top:5px">
+            <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text-muted);margin-top:5px;flex-wrap:wrap">
               ${FLAGS[loc.flag] || ''}
               <span>${esc(getPlan(box.planId).name)} · ${box.vcpu} vCPU / ${box.ramGb} GB · ${box.diskGb} GB NVMe · ${esc(loc.city)}</span>
             </div>
           </div>
           <div class="head-actions">
+            <button class="btn btn-primary" type="button" onclick="openSpawnAgentModal('${box.id}')">${DS.bolt}<span>Spawn Cloud Agent</span></button>
             ${box.status === 'running'
               ? `<button class="btn" type="button" onclick="stopBox('${box.id}')">${DS.stop}<span>Stop</span></button>`
               : box.status === 'waking'
                 ? `<button class="btn" type="button" disabled><span class="spinner"></span><span>Start</span></button>`
-                : `<button class="btn btn-primary" type="button" onclick="wakeBox('${box.id}')">${DS.play}<span>Start</span></button>`}
+                : `<button class="btn" type="button" onclick="wakeBox('${box.id}')">${DS.play}<span>Start</span></button>`}
             <button class="btn" type="button" onclick="openResizeModal('${box.id}')">${DS.scaleSize}<span>Resize</span></button>
             <button class="btn btn-icon" style="width:38px" type="button" aria-label="More options" onclick="openBoxMenu(event,'${box.id}')">${DS.more}</button>
           </div>
@@ -1916,9 +2176,9 @@
 
         <div class="tabs">
           <button class="tab ${STATE.boxTab === 'overview' ? 'active' : ''}" onclick="setBoxTab('overview')">Overview</button>
-          <button class="tab ${STATE.boxTab === 'harnesses' ? 'active' : ''}" onclick="setBoxTab('harnesses')">Harnesses <span class="tab-cnt">${box.harnesses.length}</span></button>
+          <button class="tab ${STATE.boxTab === 'harnesses' ? 'active' : ''}" onclick="setBoxTab('harnesses')">Harnesses &amp; Updates <span class="tab-cnt">${box.harnesses.length}${updCnt ? ` · ${updCnt}↑` : ''}</span></button>
           <button class="tab ${STATE.boxTab === 'orchestrators' ? 'active' : ''}" onclick="setBoxTab('orchestrators')">Orchestrators &amp; Clients <span class="tab-cnt">${box.orchestrators.length}</span></button>
-          <button class="tab ${STATE.boxTab === 'config' ? 'active' : ''}" onclick="setBoxTab('config')">Config</button>
+          <button class="tab ${STATE.boxTab === 'config' ? 'active' : ''}" onclick="setBoxTab('config')">Integrations &amp; Skills</button>
         </div>
 
         ${STATE.boxTab === 'overview' ? `
@@ -1938,17 +2198,55 @@
               </div>
             </div>
 
+            <!-- Spawned Cloud Agents / Subagents from this persistent Base -->
+            <div class="panel">
+              <div class="panel-head">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  ${DS.bolt}
+                  <h2 class="sec-h">Spawned Cloud Agents</h2>
+                  <span class="chip tabular">${childAgents.length} active</span>
+                </div>
+                <button class="btn btn-sm" type="button" onclick="openSpawnAgentModal('${box.id}')">${DS.plus}<span>Spawn subagent</span></button>
+              </div>
+              ${childAgents.length ? childAgents.map(ca => `
+                <div class="row">
+                  <div class="row-left">
+                    <span class="ico-circle">${brandIco(getProf(ca.profileId)?.brand)}</span>
+                    <div>
+                      <div class="row-title"><span class="mono">${esc(ca.name)}</span><span class="chip mono">${esc(ca.branch)}</span></div>
+                      <div class="row-sub">${esc(ca.task)} · <span class="tabular">${esc(ca.ttl)}</span></div>
+                    </div>
+                  </div>
+                  <div class="row-right">
+                    <span class="status status-green"><span class="dot"></span>Running</span>
+                    <button class="btn btn-sm btn-ghost" type="button" onclick="go('cloud-agents')">Inspect</button>
+                  </div>
+                </div>
+              `).join('') : `
+                <div class="row">
+                  <div class="row-left">
+                    <span class="ico-circle">${DS.bolt}</span>
+                    <div>
+                      <div class="row-title">Dispatch ephemeral Cloud Agents from this ${esc(t.short)}</div>
+                      <div class="row-sub">Subagents inherit this ${esc(t.short)}'s AI Profile, MCP integrations, Skills &amp; Rules on isolated branches (24h TTL).</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-sm" type="button" onclick="openSpawnAgentModal('${box.id}')">${DS.bolt}<span>Spawn</span></button>
+                </div>
+              `}
+            </div>
+
             <div class="panel">
               <div class="panel-head">
                 <div style="display:flex;align-items:center;gap:10px">
                   ${brandIco('tailscale')}
-                  <h2 class="sec-h">Connection &amp; Network</h2>
+                  <h2 class="sec-h">Connection, Preview URLs &amp; Network</h2>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   ${box.orchestrators.some(o => o.id === 'bb') ? `<button class="btn btn-sm" type="button" onclick="openQrModal('${box.id}')">${DS.qr}<span>Pair bb QR</span></button>` : ''}
+                  <button class="btn btn-sm" type="button" onclick="openPreviewModal('${box.id}')">${DS.globe}<span>Expose port</span></button>
                   <button class="btn btn-sm" type="button" onclick="openBoxSshKeysModal('${box.id}')">${DS.key}<span>SSH keys (${(box.sshKeyIds || []).length})</span></button>
                   <button class="btn btn-sm" type="button" onclick="openSshConfigModal('${box.id}')">${DS.terminal}<span>SSH config</span></button>
-                  <button class="btn btn-sm btn-ghost" type="button" onclick="toast('Serial console opened')">Serial console</button>
                 </div>
               </div>
               <div class="copy-grid">
@@ -1967,19 +2265,44 @@
                   </div>
                 `).join('')}
               </div>
+              ${(box.previews || []).map((pr, idx) => `
+                <div class="row" style="border-top:1px solid var(--border-subtle)">
+                  <div class="row-left">
+                    <span class="ico-circle">${DS.globe}</span>
+                    <div>
+                      <div class="row-title"><span class="mono">localhost:${pr.port}</span><span class="chip chip-green">${esc(pr.auth)}</span></div>
+                      <div class="row-sub mono">${esc(pr.url)}</div>
+                    </div>
+                  </div>
+                  <div class="row-right">
+                    <button class="btn btn-sm" type="button" onclick="copyWithTick(this,'${esc(pr.url)}','Preview URL copied')">${DS.copy}<span>Copy URL</span></button>
+                    <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Close preview port" onclick="removePreview('${box.id}',${idx})">${DS.trash}</button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
 
             <div class="panel">
-              <div class="panel-head"><h2 class="sec-h">Compute &amp; Auto-Stop</h2></div>
+              <div class="panel-head"><h2 class="sec-h">Compute, Base Toolchain &amp; Auto-Stop</h2></div>
+              <div class="row">
+                <div class="row-left">
+                  <span class="ico-circle">${DS.terminal}</span>
+                  <div>
+                    <div class="row-title"><span>Pre-baked Dev Runtime</span><span class="chip chip-green">Ready on boot</span></div>
+                    <div class="row-sub">Node 22 · Python 3.13 + <span class="mono">uv</span> · Rust 1.98 · Docker · Playwright Chromium · <span class="mono">~/.config/home-manager</span> linked</div>
+                  </div>
+                </div>
+                <span class="chip mono">Base v2026.12</span>
+              </div>
               <div class="row">
                 <div class="row-left">
                   <span class="ico-circle">${DS.clock}</span>
                   <div>
-                    <div class="row-title">Auto-stop on idle</div>
-                    <div class="row-sub">${box.idleStop === 'Never' ? `Runs 24/7 ($${(box.priceHr * 730).toFixed(0)}/mo)` : `Stops compute after ${esc(box.idleStop)} idle · wakes automatically on SSH or bb (~$${(box.priceHr * 170 + box.diskGb * 0.08).toFixed(0)}/mo)`}</div>
+                    <div class="row-title">Auto-stop on idle ($0/hr compute while sleeping)</div>
+                    <div class="row-sub">${box.idleStop === 'Never' ? `Runs 24/7 ($${(box.priceHr * 730).toFixed(0)}/mo)` : `Stops compute after ${esc(box.idleStop)} idle (disk retained at $${(box.diskGb * 0.08).toFixed(2)}/mo) · wakes in ~15s on SSH or bb`}</div>
                   </div>
                 </div>
-                <select class="select select-sm" style="width:168px" onchange="setIdle('${box.id}', this.value)" aria-label="Auto-stop policy">
+                <select class="select select-sm w-ctrl-sm" onchange="setIdle('${box.id}', this.value)" aria-label="Auto-stop policy">
                   ${['1h', '2h', '4h', '12h', 'Never'].map(v => `<option value="${v}" ${box.idleStop === v ? 'selected' : ''}>${v === 'Never' ? 'Never (24/7)' : `After ${v} idle`}</option>`).join('')}
                 </select>
               </div>
@@ -1996,39 +2319,60 @@
             </div>
           </div>
         ` : STATE.boxTab === 'harnesses' ? `
-          <div class="panel">
-            <div class="panel-head">
-              <h2 class="sec-h">Installed Harnesses</h2>
-              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">
-                  <span>Auto-update when idle</span>
-                  <button class="switch ${box.autoUpdate ? 'on' : ''}" type="button" role="switch" aria-checked="${box.autoUpdate}" onclick="toggleAutoUpd('${box.id}')"><span class="switch-knob"></span></button>
-                </label>
-                ${box.canRollback ? `<button class="btn btn-sm" type="button" onclick="rollbackBox('${box.id}')">${DS.reboot}<span>Rollback</span></button>` : ''}
-                <button class="btn btn-sm btn-primary" type="button" onclick="openAddHarnessModal('${box.id}')">${DS.plus}<span>Add harness</span></button>
+          <div class="stack">
+            <div class="panel">
+              <div class="panel-head">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <h2 class="sec-h">Idle-Safe Auto-Update &amp; Atomic Generations</h2>
+                  <span class="chip chip-blue mono">tools-current → Gen #${box.gen || STATE.bundleGen}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <button class="btn btn-sm" type="button" onclick="openGenChangelogModal('${box.id}')">View Gen #${box.gen || STATE.bundleGen} diff</button>
+                  ${box.canRollback ? `<button class="btn btn-sm" type="button" onclick="rollbackBox('${box.id}')">${DS.reboot}<span>Rollback to Gen #${(box.gen || STATE.bundleGen) - 1}</span></button>` : ''}
+                </div>
               </div>
-            </div>
-            ${box.harnesses.map(item => {
-              const meta = getHarness(item.id);
-              const hasUpd = item.ver !== meta.latest;
-              return `
-                <div class="row">
-                  <div class="row-left">
-                    <span class="ico-circle">${brandIco(item.id)}</span>
-                    <div>
-                      <div class="row-title"><span>${esc(meta.name)}</span><span class="chip mono">${esc(item.ver)}</span></div>
-                      <div class="row-sub">${esc(meta.desc)}</div>
-                    </div>
-                  </div>
-                  <div class="row-right">
-                    ${hasUpd
-                      ? `<button class="btn btn-sm" type="button" onclick="updateHarness(this,'${box.id}','${item.id}')">${DS.arrowUp}<span>Update to ${esc(meta.latest)}</span></button>`
-                      : `<span class="status status-green"><span class="dot"></span>Latest</span>`}
-                    <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Remove ${esc(meta.name)}" onclick="confirmRemoveHarness('${box.id}','${item.id}')">${DS.trash}</button>
+              <div class="row">
+                <div class="row-left">
+                  <span class="ico-circle">${DS.shield}</span>
+                  <div>
+                    <div class="row-title">Auto-update harnesses, local MCPs &amp; tracking skills when idle</div>
+                    <div class="row-sub">Applies only when 0 PTYs &amp; 0 agent turns are active for 30m · atomic Nix slot swap with &lt;1s auto-rollback on health failure</div>
                   </div>
                 </div>
-              `;
-            }).join('')}
+                <button class="switch ${box.autoUpdate ? 'on' : ''}" type="button" role="switch" aria-checked="${box.autoUpdate}" onclick="toggleAutoUpd('${box.id}')"><span class="switch-knob"></span></button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="sec-h">Installed Harnesses</h2>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  ${updCnt ? `<button class="btn btn-sm" type="button" onclick="updateAllHarnesses(this,'${box.id}')">${DS.arrowUp}<span>Update all (${updCnt})</span></button>` : ''}
+                  <button class="btn btn-sm btn-primary" type="button" onclick="openAddHarnessModal('${box.id}')">${DS.plus}<span>Add harness</span></button>
+                </div>
+              </div>
+              ${box.harnesses.map(item => {
+                const meta = getHarness(item.id);
+                const hasUpd = item.ver !== meta.latest;
+                return `
+                  <div class="row">
+                    <div class="row-left">
+                      <span class="ico-circle">${brandIco(item.id)}</span>
+                      <div>
+                        <div class="row-title"><span>${esc(meta.name)}</span><span class="chip mono">${esc(item.ver)}</span>${hasUpd ? `<span class="chip chip-amber mono">→ ${esc(meta.latest)} queued on idle</span>` : ''}</div>
+                        <div class="row-sub">${esc(meta.desc)}</div>
+                      </div>
+                    </div>
+                    <div class="row-right">
+                      ${hasUpd
+                        ? `<button class="btn btn-sm" type="button" onclick="updateHarness(this,'${box.id}','${item.id}')">${DS.arrowUp}<span>Update now</span></button>`
+                        : `<span class="status status-green"><span class="dot"></span>Latest</span>`}
+                      <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Remove ${esc(meta.name)}" onclick="confirmRemoveHarness('${box.id}','${item.id}')">${DS.trash}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
         ` : STATE.boxTab === 'orchestrators' ? `
           <div class="stack">
@@ -2107,7 +2451,7 @@
                   <div class="row-sub mono">${esc(prof ? `${prof.name} · ${prof.model}` : 'Sign in on box')}</div>
                 </div>
               </div>
-              <select class="select select-sm" style="width:274px" onchange="setBoxProfile('${box.id}', this.value)" aria-label="AI Profile">
+              <select class="select select-sm w-ctrl-lg" onchange="setBoxProfile('${box.id}', this.value)" aria-label="AI Profile">
                 <option value="">Workspace default (${esc(getDefProf()?.name)})</option>
                 ${STATE.profiles.map(p => `<option value="${p.id}" ${box.overrideProfileId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
               </select>
@@ -2116,11 +2460,11 @@
 
           <div class="panel">
             <div class="panel-head">
-              <div style="display:flex;align-items:center;gap:10px"><h2 class="sec-h">MCP Servers</h2><span class="chip tabular">${activeMcpCount} / ${STATE.mcps.filter(m => m.enabled).length} enabled</span></div>
-              <button class="btn btn-sm" type="button" onclick="go('mcps')">Manage MCP</button>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="sec-h">Integrations &amp; MCP</h2><span class="chip tabular">${activeMcpCount} / ${STATE.mcps.filter(m => m.enabled).length} enabled</span></div>
+              <button class="btn btn-sm" type="button" onclick="go('mcps')">1-Click Catalog</button>
             </div>
             <div class="picker-toolbar">
-              <div class="search-box" style="flex:1;max-width:280px">${DS.search}<input class="input input-sm" type="text" placeholder="Filter MCP servers…" value="${esc(STATE.cfgMcpSearch)}" oninput="STATE.cfgMcpSearch=this.value;renderView()" /></div>
+              <div class="search-box" style="flex:1;max-width:280px">${DS.search}<input id="inpCfgMcpSearch" class="input input-sm" type="text" placeholder="Filter integrations…" value="${esc(STATE.cfgMcpSearch)}" oninput="STATE.cfgMcpSearch=this.value;renderView()" /></div>
               <button class="btn btn-ghost btn-xs" type="button" onclick="getBox('${box.id}').disabledMcpIds=[];renderView();toast('Reset to defaults')">Reset defaults</button>
             </div>
             <div class="picker-list">
@@ -2128,7 +2472,7 @@
                 const on = !box.disabledMcpIds.includes(m.id);
                 return `
                   <div class="picker-row ${on ? 'checked' : ''}" onclick="toggleBoxMcp('${box.id}','${m.id}')">
-                    <div style="display:flex;align-items:center;gap:11px"><span class="picker-check">${on ? DS.check : ''}</span><span class="ico-circle" style="width:28px;height:28px">${brandIco(m.brand)}</span><span style="font-weight:500">${esc(m.name)}</span><span class="chip mono">${esc(m.transport)}</span></div>
+                    <div style="display:flex;align-items:center;gap:11px;flex-wrap:wrap"><span class="picker-check">${on ? DS.check : ''}</span><span class="ico-circle" style="width:28px;height:28px">${brandIco(m.brand)}</span><span style="font-weight:500">${esc(m.name)}</span><span class="chip mono">${esc(m.transport)}</span></div>
                     <span class="tabular" style="font-size:12px;color:var(--text-muted)">${m.tools} tools</span>
                   </div>
                 `;
@@ -2138,12 +2482,12 @@
 
           <div class="panel">
             <div class="panel-head">
-              <div style="display:flex;align-items:center;gap:10px"><h2 class="sec-h">Skills</h2><span class="chip tabular">${box.skillIds.length} / ${STATE.skills.length} enabled</span></div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="sec-h">Skills &amp; Plugins</h2><span class="chip tabular">${box.skillIds.length} / ${STATE.skills.length} enabled</span></div>
               <button class="btn btn-sm" type="button" onclick="go('skills')">Skills library</button>
             </div>
             <div class="picker-toolbar">
               <div style="display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap">
-                <div class="search-box" style="width:250px">${DS.search}<input class="input input-sm" type="text" placeholder="Search ${STATE.skills.length} skills…" value="${esc(STATE.cfgSkillSearch)}" oninput="STATE.cfgSkillSearch=this.value;renderView()" /></div>
+                <div class="search-box w-ctrl-md">${DS.search}<input id="inpCfgSkillSearch" class="input input-sm" type="text" placeholder="Search ${STATE.skills.length} skills…" value="${esc(STATE.cfgSkillSearch)}" oninput="STATE.cfgSkillSearch=this.value;renderView()" /></div>
                 <button type="button" class="chip chip-btn ${STATE.cfgSkillOnlyOn ? 'on' : ''}" style="height:30px;padding:0 10px" onclick="STATE.cfgSkillOnlyOn=!STATE.cfgSkillOnlyOn;renderView()">Enabled only</button>
               </div>
               <button class="btn btn-ghost btn-xs" type="button" onclick="getBox('${box.id}').skillIds=STATE.skills.filter(s=>s.enabled).map(s=>s.id);renderView();toast('Reset defaults')">Reset defaults</button>
@@ -2153,8 +2497,8 @@
                 const on = box.skillIds.includes(s.id);
                 return `
                   <div class="picker-row ${on ? 'checked' : ''}" onclick="toggleBoxSkill('${box.id}','${s.id}')">
-                    <div style="display:flex;align-items:center;gap:11px"><span class="picker-check">${on ? DS.check : ''}</span><span class="mono" style="font-size:13px;font-weight:500">${esc(s.name)}</span><span class="chip">${esc(s.category)}</span></div>
-                    <span class="mono" style="font-size:12px;color:var(--text-muted)">${esc(s.source)}</span>
+                    <div style="display:flex;align-items:center;gap:11px;flex-wrap:wrap"><span class="picker-check">${on ? DS.check : ''}</span><span class="mono" style="font-size:13px;font-weight:500">${esc(s.name)}</span><span class="chip">${esc(s.category)}</span></div>
+                    <span class="mono" style="font-size:12px;color:var(--text-muted)">${esc(s.version)}</span>
                   </div>
                 `;
               }).join('')}
@@ -2167,11 +2511,11 @@
                 <span class="ico-circle">${DS.key}</span>
                 <div>
                   <div class="row-title">Environment Variables</div>
-                  <div class="row-sub">${STATE.secrets.length} inherited from Secrets${box.boxEnv.length ? ` · ${box.boxEnv.length} box-only` : ''}</div>
+                  <div class="row-sub">${STATE.secrets.length} inherited from Secrets${box.boxEnv.length ? ` · ${box.boxEnv.length} machine-only` : ''}</div>
                   ${box.boxEnv.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${box.boxEnv.map((e, i) => `<span class="chip chip-blue mono">${esc(e.key)}=${esc(e.val)} <button type="button" style="border:none;background:none;padding:0 0 0 4px;cursor:pointer;color:inherit" onclick="removeBoxEnv('${box.id}',${i})">×</button></span>`).join('')}</div>` : ''}
                 </div>
               </div>
-              <button class="btn btn-sm" type="button" onclick="openBoxEnvModal('${box.id}')">${DS.plus}<span>Box variable</span></button>
+              <button class="btn btn-sm" type="button" onclick="openBoxEnvModal('${box.id}')">${DS.plus}<span>Machine variable</span></button>
             </div>
           </div>
         </div>
@@ -2228,7 +2572,7 @@
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap">
           <div style="display:flex;gap:6px">${[['all', 'All'], ['secret', 'Secrets'], ['config', 'Config']].map(([k, l]) => `<button type="button" class="chip chip-btn ${STATE.secretFilter === k ? 'on' : ''}" style="height:30px;padding:0 12px" onclick="STATE.secretFilter='${k}';renderView()">${l}</button>`).join('')}</div>
-          <div class="search-box" style="width:240px">${DS.search}<input class="input input-sm" type="text" placeholder="Filter by key…" value="${esc(STATE.secretSearch)}" oninput="STATE.secretSearch=this.value;renderView()" /></div>
+          <div class="search-box w-ctrl-md">${DS.search}<input id="inpSecretSearch" class="input input-sm" type="text" placeholder="Filter by key…" value="${esc(STATE.secretSearch)}" oninput="STATE.secretSearch=this.value;renderView()" /></div>
         </div>
         <div class="table-wrap">
           <table class="tbl">
@@ -2255,24 +2599,88 @@
 
     function renderMcps() {
       const slugs = new Set(STATE.mcps.map(m => m.slug));
-      const catalog = STATE.mcpCatalog.filter(c => !slugs.has(c.slug));
+      const allCatalog = STATE.mcpCatalog.filter(c => !slugs.has(c.slug));
+      const catalog = allCatalog.filter(c => {
+        if (STATE.mcpCatFilter === 'all') return true;
+        if (STATE.mcpCatFilter === 'credits') return c.mode === 'credits';
+        return c.cat === STATE.mcpCatFilter;
+      });
+      const pendingSchema = STATE.mcps.filter(m => m.schemaPending > 0);
+
       return `
-        <div class="page-head"><h1>MCP</h1><button class="btn btn-primary" type="button" onclick="openMcpModal(null)">${DS.plus}<span>Custom MCP</span></button></div>
-        <div class="tabs">
-          <button class="tab ${STATE.mcpTab === 'installed' ? 'active' : ''}" onclick="STATE.mcpTab='installed';renderView()">Installed <span class="tab-cnt">${STATE.mcps.length}</span></button>
-          <button class="tab ${STATE.mcpTab === 'catalog' ? 'active' : ''}" onclick="STATE.mcpTab='catalog';renderView()">Catalog <span class="tab-cnt">${catalog.length}</span></button>
+        <div class="page-head">
+          <div>
+            <h1>Integrations &amp; MCP</h1>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:3px">1-click tools, OAuth auto-refresh &amp; schema-guarded MCP servers synced across all ${esc(term().plural)} and spawned Cloud Agents.</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn" type="button" onclick="syncIntegrationsNow(this)">${DS.reboot}<span>Sync Gen #${STATE.bundleGen}</span></button>
+            <button class="btn btn-primary" type="button" onclick="openMcpModal(null)">${DS.plus}<span>Custom MCP</span></button>
+          </div>
         </div>
+
+        ${pendingSchema.length && STATE.mcpSchemaGuard ? `
+          <div class="banner banner-amber">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+              ${DS.shield}
+              <span><strong>Schema Guard:</strong> ${esc(pendingSchema[0].name)} remote MCP added <strong>+${pendingSchema[0].schemaPending} new tools</strong> upstream. Held at <span class="mono">${esc(pendingSchema[0].pkgVer)}</span> until approved.</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" type="button" onclick="approveMcpSchema('${pendingSchema[0].id}')">${DS.check}<span>Approve +${pendingSchema[0].schemaPending} tools</span></button>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="panel" style="margin-bottom:20px">
+          <div class="row">
+            <div class="row-left">
+              <span class="ico-circle">${DS.shield}</span>
+              <div>
+                <div class="row-title"><span>Centralized OAuth 2.1 Auto-Refresh &amp; Schema Guard</span><span class="chip chip-green">Active</span></div>
+                <div class="row-sub">Relay refreshes OAuth tokens before expiry and blocks silent upstream MCP tool injections until approved.</div>
+              </div>
+            </div>
+            <div class="row-right">
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-secondary);cursor:pointer">
+                <span>OAuth refresh</span>
+                <button class="switch ${STATE.autoRefreshOauth ? 'on' : ''}" type="button" onclick="STATE.autoRefreshOauth=!STATE.autoRefreshOauth;renderView()"><span class="switch-knob"></span></button>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-secondary);cursor:pointer">
+                <span>Schema guard</span>
+                <button class="switch ${STATE.mcpSchemaGuard ? 'on' : ''}" type="button" onclick="STATE.mcpSchemaGuard=!STATE.mcpSchemaGuard;renderView()"><span class="switch-knob"></span></button>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab ${STATE.mcpTab === 'installed' ? 'active' : ''}" onclick="STATE.mcpTab='installed';renderView()">Connected <span class="tab-cnt">${STATE.mcps.length}</span></button>
+          <button class="tab ${STATE.mcpTab === 'catalog' ? 'active' : ''}" onclick="STATE.mcpTab='catalog';renderView()">1-Click Vibe Catalog <span class="tab-cnt">${allCatalog.length}</span></button>
+        </div>
+
         ${STATE.mcpTab === 'installed' ? `
           <div class="panel">
             ${STATE.mcps.map(m => {
               const sec = m.secretId ? getSec(m.secretId) : null;
+              const hasPkgUpd = m.pkgVer && m.latestVer && m.pkgVer !== m.latestVer && !m.schemaPending;
               return `
                 <div class="row click" onclick="openMcpModal('${m.id}')">
                   <div class="row-left">
                     <span class="ico-circle">${brandIco(m.brand)}</span>
-                    <div><div class="row-title"><span>${esc(m.name)}</span><span class="chip mono">${esc(m.transport)}</span></div><div class="row-sub"><span class="tabular">${m.tools} tools</span> · ${sec ? `<span class="mono">${esc(sec.name)}</span>` : m.builtin ? 'Auto-authenticated' : 'No key required'}</div></div>
+                    <div>
+                      <div class="row-title">
+                        <span>${esc(m.name)}</span>
+                        <span class="chip mono">${esc(m.transport)}</span>
+                        ${m.pkgVer && m.pkgVer !== 'live' ? `<span class="chip mono">${esc(m.pkgVer)}</span>` : ''}
+                        <button type="button" class="chip chip-btn ${m.channel === 'pinned' ? 'chip-amber' : 'chip-blue'}" onclick="event.stopPropagation();toggleMcpChannel('${m.id}')" title="Switch between Auto-update on idle and Pinned version">${m.channel === 'pinned' ? 'Pinned' : 'Auto on idle'}</button>
+                        ${m.schemaPending ? `<span class="chip chip-amber">+${m.schemaPending} tools held</span>` : ''}
+                      </div>
+                      <div class="row-sub"><span class="tabular">${m.tools} tools</span> · ${esc(m.authBadge || (sec ? sec.name : m.builtin ? 'Auto-authenticated' : 'Zero-key'))}${sec ? ` (<span class="mono">${esc(sec.name)}</span>)` : ''}</div>
+                    </div>
                   </div>
                   <div class="row-right" onclick="event.stopPropagation()">
+                    ${m.schemaPending ? `<button class="btn btn-sm" type="button" onclick="approveMcpSchema('${m.id}')">Approve</button>` : ''}
+                    ${hasPkgUpd ? `<button class="btn btn-sm" type="button" onclick="bumpMcpPkg('${m.id}')">${DS.arrowUp}<span>Update ${esc(m.latestVer)}</span></button>` : ''}
                     <span class="status ${m.enabled ? 'status-green' : 'status-muted'}"><span class="dot"></span>${m.enabled ? 'Connected' : 'Disabled'}</span>
                     <button class="switch ${m.enabled ? 'on' : ''}" type="button" onclick="toggleMcp('${m.id}')"><span class="switch-knob"></span></button>
                   </div>
@@ -2281,13 +2689,61 @@
             }).join('')}
           </div>
         ` : `
+          <div class="pack-grid">
+            ${VIBE_PACKS.map(pk => {
+              const rem = pk.slugs.filter(sl => !slugs.has(sl));
+              return `
+                <div class="pack-card">
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+                      ${renderIconStack(pk.slugs.map(sl => ({ brand: sl, title: sl })), 4)}
+                      <span class="chip chip-blue">${esc(pk.badge)}</span>
+                    </div>
+                    <div style="font-weight:600;font-size:14.5px;margin-bottom:4px">${esc(pk.title)}</div>
+                    <div style="font-size:12.5px;color:var(--text-muted);line-height:1.45">${esc(pk.desc)}</div>
+                  </div>
+                  <button class="btn btn-sm ${rem.length ? 'btn-primary' : ''}" type="button" ${!rem.length ? 'disabled' : ''} onclick="enableVibePack('${pk.id}')">
+                    ${rem.length ? `${DS.bolt}<span>Enable ${rem.length} in 1 click</span>` : `${DS.check}<span>Pack enabled</span>`}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+            ${[
+              ['all', 'All integrations'],
+              ['credits', '1-Click via Fluence Balance'],
+              ['search', 'Docs, Search & Scraping'],
+              ['db', 'Database & Auth'],
+              ['deploy', 'Deploy, Payments & Email'],
+              ['ops', 'Alerts & Error Triage']
+            ].map(([k, lbl]) => `<button type="button" class="chip chip-btn ${STATE.mcpCatFilter === k ? 'on' : ''}" style="height:30px;padding:0 12px" onclick="STATE.mcpCatFilter='${k}';renderView()">${esc(lbl)}</button>`).join('')}
+          </div>
+
           <div class="panel">
-            ${catalog.map(c => `
-              <div class="row">
-                <div class="row-left"><span class="ico-circle">${brandIco(c.brand)}</span><div><div class="row-title"><span>${esc(c.name)}</span><span class="chip mono">${esc(c.transport)}</span></div><div class="row-sub">${esc(c.desc)} · <span class="tabular">${c.tools} tools</span></div></div></div>
-                <button class="btn btn-sm" type="button" onclick="openQuickMcpModal('${c.slug}')">${DS.plus}<span>Connect</span></button>
-              </div>
-            `).join('')}
+            ${catalog.length ? catalog.map(c => {
+              const modeChip = c.mode === 'credits'
+                ? `<span class="chip chip-green">Fluence Balance · 1-click</span>`
+                : c.mode === 'oauth'
+                  ? `<span class="chip chip-blue">1-Click OAuth</span>`
+                  : `<span class="chip">API Key + .env</span>`;
+              return `
+                <div class="row">
+                  <div class="row-left">
+                    <span class="ico-circle">${brandIco(c.brand)}</span>
+                    <div>
+                      <div class="row-title"><span>${esc(c.name)}</span>${modeChip}<span class="chip mono">${c.tools} tools</span></div>
+                      <div class="row-sub">${esc(c.desc)}</div>
+                    </div>
+                  </div>
+                  <div class="row-right">
+                    ${c.mode === 'credits' ? `<button class="btn btn-sm btn-primary" type="button" onclick="connectInstantIntegration('${c.slug}','credits')">${DS.bolt}<span>1-Click Enable</span></button>` : ''}
+                    <button class="btn btn-sm ${c.mode !== 'credits' ? 'btn-primary' : ''}" type="button" onclick="openQuickMcpModal('${c.slug}')">${c.mode === 'credits' ? 'BYOK' : `${DS.plus}<span>Connect</span>`}</button>
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="empty"><p style="margin:0;color:var(--text-muted)">All integrations in this category are already connected.</p></div>`}
           </div>
         `}
       `;
@@ -2296,27 +2752,90 @@
     function renderSkills() {
       const q = STATE.skillSearch.trim().toLowerCase();
       const list = STATE.skills.filter(s => !q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q));
+      const updSkills = STATE.skills.filter(s => s.latest && s.version !== s.latest);
+
       return `
-        <div class="page-head"><h1>Skills &amp; Rules</h1><button class="btn btn-primary" type="button" onclick="openSkillModal()">${DS.plus}<span>Add from Git</span></button></div>
+        <div class="page-head">
+          <div>
+            <h1>Skills, Plugins &amp; Rules</h1>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:3px">Commit-SHA verified skills, Claude/OpenCode plugin marketplaces &amp; dotfiles synced on idle across machines.</div>
+          </div>
+          <div class="head-actions">
+            ${updSkills.length ? `<button class="btn" type="button" onclick="updateAllSkills()">${DS.arrowUp}<span>Update ${updSkills.length} skills</span></button>` : ''}
+            <button class="btn btn-primary" type="button" onclick="openSkillModal()">${DS.plus}<span>Add Skill or Plugin</span></button>
+          </div>
+        </div>
+
         <div class="stack">
           <div class="panel">
-            <div class="panel-head"><div style="display:flex;align-items:center;gap:8px"><h2 class="sec-h">Global instructions</h2><span class="chip mono">AGENTS.md</span></div><button class="btn btn-sm" type="button" onclick="saveRules(this)">Save</button></div>
-            <div class="panel-pad"><textarea id="rulesEd" class="textarea mono">${esc(STATE.rules)}</textarea></div>
+            <div class="panel-head">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <h2 class="sec-h">Plugin Marketplaces &amp; Auto-Update Policy</h2>
+                <span class="chip chip-green">40-hex commit SHA verified</span>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">
+                <span>Auto-sync tracking packs on idle</span>
+                <button class="switch ${STATE.autoSyncSkills ? 'on' : ''}" type="button" onclick="STATE.autoSyncSkills=!STATE.autoSyncSkills;renderView()"><span class="switch-knob"></span></button>
+              </label>
+            </div>
+            ${STATE.pluginPacks.map(pk => {
+              const hasUpd = pk.rev !== pk.latestRev;
+              return `
+                <div class="row">
+                  <div class="row-left">
+                    <span class="ico-circle">${DS.shield}</span>
+                    <div>
+                      <div class="row-title"><span class="mono">${esc(pk.name)}</span><span class="chip">${esc(pk.kind)}</span><span class="chip mono">${esc(pk.rev)}</span></div>
+                      <div class="row-sub">${esc(pk.count)} · checked ${esc(pk.updated)} · ${pk.channel === 'pinned' ? 'Locked to immutable commit SHA (blocks branch spoofing)' : 'Tracks signed release tags on idle'}</div>
+                    </div>
+                  </div>
+                  <div class="row-right">
+                    ${hasUpd ? `<button class="btn btn-sm" type="button" onclick="bumpPluginPack('${pk.id}')">${DS.arrowUp}<span>Bump ${esc(pk.latestRev)}</span></button>` : ''}
+                    <button type="button" class="chip chip-btn ${pk.channel === 'pinned' ? 'chip-amber' : 'chip-blue'}" style="height:30px;padding:0 11px" onclick="togglePackChannel('${pk.id}')">${pk.channel === 'pinned' ? 'Pinned SHA' : 'Auto (release)'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
+
           <div class="panel">
             <div class="panel-head">
-              <div style="display:flex;align-items:center;gap:10px"><h2 class="sec-h">Skills Library</h2><span class="chip tabular">${STATE.skills.filter(s => s.enabled).length} / ${STATE.skills.length} default on</span></div>
-              <div class="search-box" style="width:240px">${DS.search}<input class="input input-sm" type="text" placeholder="Search ${STATE.skills.length} skills…" value="${esc(STATE.skillSearch)}" oninput="STATE.skillSearch=this.value;renderView()" /></div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="sec-h">Skills Library</h2><span class="chip tabular">${STATE.skills.filter(s => s.enabled).length} / ${STATE.skills.length} default on</span></div>
+              <div class="search-box w-ctrl-md">${DS.search}<input id="inpSkillSearch" class="input input-sm" type="text" placeholder="Search ${STATE.skills.length} skills…" value="${esc(STATE.skillSearch)}" oninput="STATE.skillSearch=this.value;renderView()" /></div>
             </div>
             <div class="picker-list" style="max-height:380px">
-              ${list.map(s => `
-                <div class="row">
-                  <div class="row-left"><span class="ico-circle">${DS.git}</span><div><div class="row-title"><span class="mono">${esc(s.name)}</span><span class="chip">${esc(s.category)}</span><span class="chip mono">${esc(s.version)}</span></div><div class="row-sub mono">${esc(s.source)}</div></div></div>
-                  <button class="switch ${s.enabled ? 'on' : ''}" type="button" onclick="toggleSkill('${s.id}')"><span class="switch-knob"></span></button>
-                </div>
-              `).join('')}
+              ${list.map(s => {
+                const hasUpd = s.latest && s.version !== s.latest;
+                return `
+                  <div class="row">
+                    <div class="row-left">
+                      <span class="ico-circle">${DS.git}</span>
+                      <div>
+                        <div class="row-title">
+                          <span class="mono">${esc(s.name)}</span>
+                          <span class="chip">${esc(s.category)}</span>
+                          <span class="chip mono">${esc(s.version)}</span>
+                          ${s.sha ? `<span class="chip mono" style="color:var(--text-muted)">#${esc(s.sha)}</span>` : ''}
+                        </div>
+                        <div class="row-sub mono">${esc(s.source)}</div>
+                      </div>
+                    </div>
+                    <div class="row-right">
+                      ${hasUpd ? `<button class="btn btn-sm" type="button" onclick="bumpOneSkill('${s.id}')">${DS.arrowUp}<span>${esc(s.latest)}</span></button>` : ''}
+                      <button type="button" class="chip chip-btn ${s.channel === 'pinned' ? 'chip-amber' : 'chip-blue'}" style="height:28px;padding:0 10px" onclick="toggleSkillChannel('${s.id}')">${s.channel === 'pinned' ? 'Pinned' : 'Auto'}</button>
+                      <button class="switch ${s.enabled ? 'on' : ''}" type="button" onclick="toggleSkill('${s.id}')"><span class="switch-knob"></span></button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
+
+          <div class="panel">
+            <div class="panel-head"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 class="sec-h">Global instructions</h2><span class="chip mono">AGENTS.md / CLAUDE.md</span></div><button class="btn btn-sm" type="button" onclick="saveRules(this)">Save</button></div>
+            <div class="panel-pad"><textarea id="rulesEd" class="textarea mono">${esc(STATE.rules)}</textarea></div>
+          </div>
+
           <div class="panel">
             <div class="panel-head"><h2 class="sec-h">Dotfiles</h2><button class="btn btn-sm" type="button" onclick="STATE.dotfilesRepo=document.getElementById('dfRepo').value;toast('Dotfiles saved')">Save</button></div>
             <div class="panel-pad"><label class="field-label" for="dfRepo">Git Repository</label><input id="dfRepo" class="input mono" value="${esc(STATE.dotfilesRepo)}" /></div>
@@ -2326,21 +2845,244 @@
     }
 
     function renderCloudAgents() {
+      const t = term();
       return `
-        <div class="page-head"><h1>Cloud Agents</h1><button class="btn" type="button" onclick="go('profiles')">AI Profiles</button></div>
+        <div class="page-head">
+          <div>
+            <h1>Cloud Agents</h1>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:3px">Ephemeral autonomous task runners (24h TTL) — spawned from your persistent ${esc(t.plural)} or standalone.</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn" type="button" onclick="go('profiles')">AI Profiles</button>
+            <button class="btn btn-primary" type="button" onclick="openSpawnAgentModal(STATE.boxes[0]?.id || null)">${DS.bolt}<span>Spawn Cloud Agent</span></button>
+          </div>
+        </div>
         <div class="box-list">
           ${STATE.cloudAgents.map(a => {
             const p = getProf(a.profileId);
+            const parent = a.parentBoxId ? getBox(a.parentBoxId) : null;
             return `
               <div class="panel">
                 <div class="row">
-                  <div class="row-left"><span class="ico-circle">${brandIco(p?.brand)}</span><div><div class="row-title mono">${esc(a.name)}</div><div class="row-sub">${esc(p?.name)} · ${STATE.mcps.filter(m => m.enabled).length} MCP · ${STATE.skills.filter(s => s.enabled).length} skills</div></div></div>
-                  <span class="status status-green"><span class="dot"></span>Running</span>
+                  <div class="row-left">
+                    <span class="ico-circle">${brandIco(p?.brand)}</span>
+                    <div>
+                      <div class="row-title">
+                        <span class="mono">${esc(a.name)}</span>
+                        ${parent
+                          ? `<button type="button" class="chip chip-btn chip-blue mono" onclick="openBox('${parent.id}')">from ${esc(parent.name)}</button>`
+                          : `<span class="chip">Standalone</span>`}
+                        <span class="chip mono">${esc(a.branch || 'main')}</span>
+                      </div>
+                      <div class="row-sub">${esc(a.task || '')} · ${esc(p?.name)} · ${esc(a.ttl || '24h budget')}</div>
+                    </div>
+                  </div>
+                  <div class="row-right">
+                    <span class="status status-green"><span class="dot"></span>Running</span>
+                    <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Stop ${esc(a.name)}" onclick="STATE.cloudAgents=STATE.cloudAgents.filter(x=>x.id!=='${a.id}');renderAll();toast('Stopped ${esc(a.name)}')">${DS.trash}</button>
+                  </div>
                 </div>
               </div>
             `;
           }).join('')}
         </div>
+      `;
+    }
+
+    const GROK_PROMPT_TEXT = `You have live access to X (Twitter) posts, developer threads, and 2025–2026 product launches. Run an empirical user-research synthesis (NOT generic marketing brainstorm) across real X threads from heavy users of Claude Code, Codex CLI, OpenCode, Cursor Background Agents, Lovable, Bolt.new, Replit, Devin, Fly.io Sprites, Daytona, Ona (Gitpod), Terragon, Conductor, and remote VPS agent setups.
+
+Answer 4 concrete questions with direct quotes/paraphrases of real user complaints, workflows, and terminology from X:
+
+1. PERSISTENT CLOUD HOME vs EPHEMERAL CLOUD AGENTS — NAMING & MENTAL MODEL:
+We have TWO layers in our cloud platform:
+- Layer A (currently working-named "Agentbox"): a persistent, always-ready cloud Linux VM (sleeps at $0/hr compute when idle, wakes in seconds, pre-baked with Node/uv/Rust/Docker/Playwright, holds your logged-in Claude Max / ChatGPT Pro OAuth, MCPs, skills, repos, mobile QR pairing, and acts as the persistent homebase/orchestrator that can spawn ephemeral Cloud Agents & subagents).
+- Layer B ("Cloud Agents"): ephemeral task-scoped background agents (spin up on a branch for 1–24h, open a PR or run a review, then terminate).
+Check how developers on X react to names like "Agentbox", "Devbox", "Sandbox", "Sprites", "Station", "Base", "Studio", "Home", "HQ", "Pod", "Workspace".
+- Does "-box" make people think of a disposable sandbox (like E2B / Docker container) instead of a persistent orchestrator home?
+- Rank the best naming pairs for [Layer A + Layer B] (e.g. Agent Base + Cloud Agents, Agent Station + Cloud Agents, Agent Studio + Cloud Agents, Agent Home + Cloud Agents, etc.) for BOTH hardcore CLI engineers and vibe coders.
+
+2. 1-CLICK INTEGRATIONS VIBE CODERS ACTUALLY USE & BEG FOR:
+Search X threads for "my MCP stack", "best MCP servers", "vibe coding stack", "Claude Code integrations", "Lovable / Bolt integrations".
+- Beyond Context7, Exa, Firecrawl, Supabase, Browserbase, Playwright, Stripe, Resend, Neon, Vercel, Cloudflare, Clerk, Fal.ai, Linear, Sentry, Figma, Telegram: what else are vibe coders wiring up every week?
+- Where do users hit friction connecting them? How strongly would users react to "1-click enable Exa / Firecrawl / Fal / Browserbase billed straight from your cloud balance with zero separate API-key signup" vs BYOK / OAuth?
+
+3. AUTO-UPDATING SKILLS, MCPs, PLUGINS & AUTH ON REMOTE VMs:
+Search X for real complaints about running Claude Code / Codex / OpenCode on a remote VPS or cloud box:
+- Breaking updates, slow npx/uvx cold starts, MCP schema bloat eating context tokens, security fears (skill/MCP rug-pulls, Plugin4Shell, malicious marketplace updates), OAuth sessions expiring headless at 3 AM, and syncing ~/.claude + skills + dotfiles across laptop and cloud.
+- Validate or critique this UX: idle-only atomic generation swaps (with <1s auto-rollback), per-skill Auto vs Pinned 40-hex commit SHA, centralized OAuth 2.1 auto-refresh, and Remote MCP Schema Guard.
+
+4. TOP 5 UNSOLVED "WHY I STILL USE MY OWN HETZNER/VPS OR MAC MINI INSTEAD OF CLOUD AGENT VMs" OBJECTIONS:
+Find the rawest X threads where devs explain why they bought a Mac mini or run raw Hetzner + Tailscale + tmux instead of managed cloud agent products, and state the exact 1-click feature or pricing clarity that flips them.`;
+
+    function renderResearchLab() {
+      const t = term();
+      const rt = STATE.researchTab;
+      return `
+        <div class="page-head">
+          <div>
+            <h1>Product Lab · Research, Naming &amp; Grok Brief</h1>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:3px">Interactive synthesis for #7770: test product names live across the Console UI, review 2025–2026 vibe-coder stack data &amp; copy the Grok X-research prompt.</div>
+          </div>
+          <div class="head-actions">
+            <button class="btn" type="button" onclick="go('boxes')">Back to ${esc(t.nav)}</button>
+            <button class="btn btn-primary" type="button" onclick="copyWithTick(this, GROK_PROMPT_TEXT, 'Grok prompt copied')">${DS.copy}<span>Copy Grok Prompt</span></button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab ${rt === 'naming' ? 'active' : ''}" onclick="STATE.researchTab='naming';writeHash();renderView()">1 · Naming &amp; Live UI Preview</button>
+          <button class="tab ${rt === 'integrations' ? 'active' : ''}" onclick="STATE.researchTab='integrations';writeHash();renderView()">2 · Vibe-Coder 1-Click Stack</button>
+          <button class="tab ${rt === 'updates' ? 'active' : ''}" onclick="STATE.researchTab='updates';writeHash();renderView()">3 · Auto-Updates &amp; Safety</button>
+          <button class="tab ${rt === 'grok' ? 'active' : ''}" onclick="STATE.researchTab='grok';writeHash();renderView()">4 · Grok X-Research Prompt</button>
+        </div>
+
+        ${rt === 'naming' ? `
+          <div class="stack">
+            <div class="panel panel-pad">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+                <h2 class="sec-h">Why "Agentbox" creates friction — and how to click-test replacements live</h2>
+                <span class="chip chip-blue">Active in UI: ${esc(t.singular)}</span>
+              </div>
+              <p style="margin:0 0 16px;color:var(--text-secondary);font-size:13.5px;line-height:1.55;max-width:78ch">
+                In the 2025–2026 landscape, <strong>"-box"</strong> (Sandbox, E2B box, Devbox, Docker box) signals a <em>disposable, isolated container for one run</em>. Users looking at a sidebar with both <strong>Agentbox</strong> and <strong>Cloud Agents</strong> ask: <em>"Don't Cloud Agents already run in a box?"</em> Because this product is actually a <strong>persistent homebase / workstation</strong> that holds your auth, repos, MCPs, and orchestrators (Orca / bb) — and <strong>spawns ephemeral Cloud Agents &amp; subagents</strong> — the name must express permanence and command. Click any card below to switch the entire Console UI live:
+              </p>
+              <div class="name-grid">
+                ${NAMING_OPTIONS.map(opt => {
+                  const sel = STATE.termId === opt.id;
+                  return `
+                    <button type="button" class="name-card ${sel ? 'selected' : ''}" onclick="setNaming('${opt.id}')">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
+                        <span style="font-size:15.5px;font-weight:600;color:#FFFFFF">${esc(opt.singular)}</span>
+                        <span class="chip ${opt.id === 'base' ? 'chip-green' : sel ? 'chip-blue' : ''}">${esc(opt.verdict)}</span>
+                      </div>
+                      <div class="mono" style="font-size:12px;color:#9CC0FF">${esc(opt.pair)}</div>
+                      <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45">${esc(opt.pitch)}</div>
+                      <div style="font-size:12px;color:var(--text-muted);line-height:1.4;margin-top:auto;padding-top:6px;border-top:1px solid var(--border-subtle)">${esc(opt.pros)}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>Competitor (2025–2026)</th><th>Term Used</th><th>Positioning &amp; Takeaway for Fluence</th></tr></thead>
+                <tbody>
+                  <tr><td style="font-weight:500">Fly.io Sprites</td><td><span class="chip mono">Sprites</span></td><td style="color:var(--text-secondary);font-size:13px">Persistent Linux microVMs that sleep on idle ("ephemeral sandboxes are obsolete"). Cute name, but opaque without explanation.</td></tr>
+                  <tr><td style="font-weight:500">Cursor / Anthropic</td><td><span class="chip mono">Background / Cloud Agents</span></td><td style="color:var(--text-secondary);font-size:13px">Task-scoped async workers returning a PR — matches Fluence's <strong>Cloud Agents</strong> layer 1:1. Needs a clear noun for the persistent parent!</td></tr>
+                  <tr><td style="font-weight:500">Daytona / Coder / Ona</td><td><span class="chip mono">Workspaces / Environments</span></td><td style="color:var(--text-secondary);font-size:13px">"Workspace" collides with team billing/org workspaces in Fluence Console (#7027) — avoid "Workspace" for the VM!</td></tr>
+                  <tr><td style="font-weight:500">Fluence Fit</td><td><span class="chip chip-green mono">Agent Base</span> / <span class="chip chip-blue mono">Agent Studio</span></td><td style="color:var(--text-secondary);font-size:13px">Zero collision with team Workspaces; <strong>Base</strong> nails persistent HQ + spawning Cloud Agents; <strong>Studio</strong> nails vibe-coder creation.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : rt === 'integrations' ? `
+          <div class="stack">
+            <div class="panel panel-pad">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+                <h2 class="sec-h">What Vibe Coders &amp; Agent Builders Actually Want in 1 Click (2025–2026)</h2>
+                <button class="btn btn-sm btn-primary" type="button" onclick="STATE.mcpTab='catalog';go('mcps')">Try in 1-Click Catalog →</button>
+              </div>
+              <p style="margin:0;color:var(--text-secondary);font-size:13.5px;line-height:1.55;max-width:78ch">
+                Developers curate lean stacks of <strong>4–6 active integrations</strong> (to avoid blowing 30k+ tokens on MCP tool definitions), and hate opening 5 external dashboards to register accounts and paste API keys. Fluence's unfair moat: <strong>bill metered agent tools (Exa, Firecrawl, Browserbase, Fal.ai) straight from the user's Fluence Balance in 1 click</strong>, with BYOK optional.
+              </p>
+            </div>
+
+            <div class="grid-3">
+              <div class="panel panel-pad">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                  <strong style="font-size:14.5px">Tier 0 · Zero-Key Default</strong>
+                  <span class="chip chip-green">On at boot</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-secondary);line-height:1.55">
+                  <strong>1. Context7 Docs</strong> — #1 installed MCP; feeds live version-exact Next.js/Tailwind/SDK docs.<br/>
+                  <strong>2. Fluence MCP</strong> — manage VMs, GPUs, S3 &amp; spawn Cloud Agents.<br/>
+                  <strong>3. Pre-baked Playwright</strong> — Chromium ready on disk (zero install failure).<br/>
+                  <strong>4. HTTPS Preview URLs</strong> — 1-click <span class="mono">*.preview.fluence.dev</span> for mobile testing.
+                </div>
+              </div>
+
+              <div class="panel panel-pad">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                  <strong style="font-size:14.5px">Tier 1 · Fluence Balance 1-Click</strong>
+                  <span class="chip chip-blue">0 external signup</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-secondary);line-height:1.55">
+                  <strong>5. Exa Search</strong> — neural web, GitHub &amp; X search for coding agents.<br/>
+                  <strong>6. Firecrawl</strong> — scrape &amp; crawl any live docs/competitor URL into clean Markdown.<br/>
+                  <strong>7. Browserbase</strong> — stealth cloud browsers when targets block headless.<br/>
+                  <strong>8. Fal.ai</strong> — instant image/video/voice inference for multimodal apps.
+                </div>
+              </div>
+
+              <div class="panel panel-pad">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                  <strong style="font-size:14.5px">Tier 2 · OAuth + Auto .env</strong>
+                  <span class="chip">MCP + Secrets</span>
+                </div>
+                <div style="font-size:13px;color:var(--text-secondary);line-height:1.55">
+                  <strong>9. Supabase &amp; Neon</strong> — schema/migrations MCP with <em>Read-only safety</em> switch + <span class="mono">DATABASE_URL</span>.<br/>
+                  <strong>10. Stripe &amp; Resend</strong> — #1 SaaS billing &amp; email prompts in Lovable/Bolt.<br/>
+                  <strong>11. Vercel &amp; Cloudflare</strong> — preview deploys, Workers, R2 &amp; DNS.<br/>
+                  <strong>12. Clerk, GitHub, Linear, Sentry, Telegram</strong> — auth, PRs, crash triage &amp; phone alerts.
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : rt === 'updates' ? `
+          <div class="stack">
+            <div class="panel panel-pad">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+                <h2 class="sec-h">4-Layer Auto-Update Architecture: Zero Mid-Turn Breakage, Zero Rug-Pulls</h2>
+                <button class="btn btn-sm" type="button" onclick="openBox('box-backend','harnesses')">Inspect on Machine →</button>
+              </div>
+              <p style="margin:0;color:var(--text-secondary);font-size:13.5px;line-height:1.55;max-width:78ch">
+                Blind background <span class="mono">git pull</span> or <span class="mono">npx @latest</span> breaks active agent sessions and exposes users to supply-chain attacks (e.g., <em>Plugin4Shell</em> branch-SHA spoofing &amp; silent remote MCP tool poisoning). Each layer needs its exact update contract:
+              </p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>Layer</th><th>What Breaks on Raw VPS</th><th>Fluence Auto-Update Contract</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:500">1. Harnesses &amp; Daemons<br/><span class="mono" style="font-size:12px;color:var(--text-muted)">claude, codex, opencode, bb, orca</span></td>
+                    <td style="font-size:13px;color:var(--text-secondary)">Mid-session binary upgrades crash running PTYs or corrupt config state.</td>
+                    <td style="font-size:13px;color:var(--text-secondary)"><strong>Idle-gated Nix GC slots</strong> (<span class="mono" style="white-space:nowrap">tools-current</span> / <span class="mono" style="white-space:nowrap">tools-previous</span>): swaps only after 30m idle (0 PTYs, 0 turns), runs 3s health check, &lt;1s auto-rollback + 1-click UI Rollback.</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">2. Skills &amp; Plugin Packs<br/><span class="mono" style="font-size:12px;color:var(--text-muted)">Git repos &amp; marketplaces</span></td>
+                    <td style="font-size:13px;color:var(--text-secondary)">Silent <span class="mono">main</span> drift or branch-named-like-SHA spoofing (<em>Plugin4Shell</em>).</td>
+                    <td style="font-size:13px;color:var(--text-secondary)">Per-pack <strong>Auto (signed release tags on idle)</strong> vs <strong>Pinned (immutable 40-hex commit object)</strong> with 1-click version bump &amp; diff preview.</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">3. Remote HTTP/SSE MCPs<br/><span class="mono" style="font-size:12px;color:var(--text-muted)">Linear, Supabase, Exa, Stripe</span></td>
+                    <td style="font-size:13px;color:var(--text-secondary)">OAuth tokens expire at 3 AM; vendors silently add 15 new tools (context bloat or prompt injection).</td>
+                    <td style="font-size:13px;color:var(--text-secondary)"><strong>Relay OAuth 2.1 PKCE auto-refresh</strong> pushed live to encrypted <span class="mono">0600</span> files + <strong>Schema Guard</strong> holding unapproved upstream tool deltas.</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:500">4. Local stdio MCPs<br/><span class="mono" style="font-size:12px;color:var(--text-muted)">@playwright/mcp, postgres</span></td>
+                    <td style="font-size:13px;color:var(--text-secondary)"><span class="mono">npx -y @latest</span> adds 8s cold start &amp; breaks offline/reproducibility.</td>
+                    <td style="font-size:13px;color:var(--text-secondary)">Pre-cached inside the machine's atomic tool generation slot; updated on idle alongside harnesses.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : `
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="sec-h">Deep Research Prompt for Grok (Live X / Twitter Developer Synthesis)</h2>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">Specifically engineered to exploit Grok's live X/Twitter firehose for real quotes, naming reactions &amp; MCP friction.</div>
+              </div>
+              <button class="btn btn-sm btn-primary" type="button" onclick="copyWithTick(this, GROK_PROMPT_TEXT, 'Grok prompt copied')">${DS.copy}<span>Copy prompt</span></button>
+            </div>
+            <div class="panel-pad">
+              <pre class="code" style="white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.65">${esc(GROK_PROMPT_TEXT)}</pre>
+            </div>
+          </div>
+        `}
       `;
     }
 
@@ -2402,12 +3144,28 @@
     }
 
     function renderView() {
+      const active = document.activeElement;
+      const focusId = active && document.getElementById('viewRoot')?.contains(active) ? active.id : null;
+      const selStart = focusId && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+      const selEnd = focusId && typeof active.selectionEnd === 'number' ? active.selectionEnd : null;
+
       const map = {
         boxes: renderBoxesList, 'box-detail': renderBoxDetail, 'create-box': renderCreateBox,
-        profiles: renderProfiles, secrets: renderSecrets, mcps: renderMcps, skills: renderSkills, 'cloud-agents': renderCloudAgents
+        profiles: renderProfiles, secrets: renderSecrets, mcps: renderMcps, skills: renderSkills,
+        'cloud-agents': renderCloudAgents, research: renderResearchLab
       };
       document.getElementById('viewRoot').innerHTML = (map[STATE.view] || renderSiblingRoute)();
       bindDropBar();
+
+      if (focusId) {
+        const nextEl = document.getElementById(focusId);
+        if (nextEl) {
+          nextEl.focus({ preventScroll: true });
+          if (selStart !== null && typeof nextEl.setSelectionRange === 'function') {
+            try { nextEl.setSelectionRange(selStart, selEnd); } catch {}
+          }
+        }
+      }
     }
 
     function bindDropBar() {
@@ -2861,35 +3619,277 @@
 
     function openQuickMcpModal(slug) {
       const c = STATE.mcpCatalog.find(x => x.slug === slug);
+      if (!c) return;
+      let readOnly = !!c.supportsReadOnly;
       openModal(
         `Connect ${c.name}`,
-        `<div><label class="field-label">${esc(c.secretName)}</label><input id="qmV" class="input input-sm mono" style="height:42px" type="password" placeholder="Paste token (saved in Secrets automatically)" /></div>`,
-        `<span></span><div style="display:flex;gap:8px"><button class="btn" type="button" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="button" id="qmGo">Connect</button></div>`
+        `
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.5">${esc(c.desc)}. Configures MCP across Claude Code, Codex &amp; OpenCode${c.envExtra ? ` plus <span class="mono">${c.envExtra.map(esc).join(', ')}</span>` : ''}.</div>
+          ${c.mode === 'oauth' ? `
+            <div class="panel panel-pad" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:600">1-Click OAuth 2.1</div>
+                <div style="font-size:12.5px;color:var(--text-muted)">Auto-refreshed in Workspace Vault — never expires mid-session</div>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" id="qmOauth">${DS.bolt}<span>Authorize ${esc(c.name)}</span></button>
+            </div>
+          ` : ''}
+          ${c.supportsReadOnly ? `
+            <div class="panel">
+              <div class="row">
+                <div class="row-left">
+                  <div>
+                    <div class="row-title">Read-only safety guard (<span class="mono">--read-only</span>)</div>
+                    <div class="row-sub">Prevents agents from running destructive DDL/DELETE without explicit override</div>
+                  </div>
+                </div>
+                <button class="switch on" id="qmRoSw" type="button"><span class="switch-knob"></span></button>
+              </div>
+            </div>
+          ` : ''}
+          <div>
+            <label class="field-label">${c.mode === 'oauth' ? `Or paste ${esc(c.secretName)} manually` : esc(c.secretName)}</label>
+            <input id="qmV" class="input input-sm mono" style="height:42px" type="password" placeholder="Paste token (saved encrypted in Secrets)…" />
+          </div>
+        `,
+        `<span></span><div style="display:flex;gap:8px"><button class="btn" type="button" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="button" id="qmGo">Save token</button></div>`
       );
+      const roSw = document.getElementById('qmRoSw');
+      if (roSw) roSw.onclick = () => { readOnly = !readOnly; roSw.classList.toggle('on', readOnly); };
+      const oauthBtn = document.getElementById('qmOauth');
+      if (oauthBtn) oauthBtn.onclick = () => {
+        closeModal();
+        connectInstantIntegration(slug, 'oauth', readOnly);
+      };
       document.getElementById('qmGo').onclick = () => {
-        const v = document.getElementById('qmV').value.trim(); if (!v) { toast('Paste a token', 'warn'); return; }
+        const v = document.getElementById('qmV').value.trim(); if (!v) { toast('Paste a token or use 1-Click OAuth', 'warn'); return; }
         const sid = 'sec-' + Date.now();
         STATE.secrets.unshift({ id: sid, name: c.secretName, kind: 'secret', value: v.slice(0, 6) + '••••••', scope: 'All boxes', updated: 'Just now' });
         const mid = 'mcp-' + Date.now();
-        STATE.mcps.push({ id: mid, name: c.name, slug: c.slug, brand: c.brand, builtin: false, enabled: true, transport: c.transport, url: c.url || '', secretId: sid, secretKey: c.secretName, tools: c.tools });
+        STATE.mcps.push({ id: mid, name: c.name, slug: c.slug, brand: c.brand, builtin: false, enabled: true, transport: c.transport, url: c.url || '', secretId: sid, secretKey: c.secretName, tools: c.tools, authBadge: readOnly ? 'Vault Secret · Read-only' : 'Vault Secret', channel: 'auto', pkgVer: 'live', latestVer: 'live', schemaPending: 0 });
         STATE.draft.mcpIds.push(mid); STATE.mcpTab = 'installed';
         closeModal(); renderAll(); toast(`Connected ${c.name}`);
       };
     }
 
+    function connectInstantIntegration(slug, mode = 'credits', readOnly = false) {
+      const c = STATE.mcpCatalog.find(x => x.slug === slug);
+      if (!c || STATE.mcps.some(m => m.slug === slug)) return;
+      const mid = 'mcp-' + Date.now() + '-' + slug;
+      let sid = null;
+      if (mode === 'oauth') {
+        sid = 'sec-oa-' + Date.now();
+        STATE.secrets.unshift({ id: sid, name: c.secretName, kind: 'secret', value: 'oauth2_••••••••auto', scope: 'All boxes', updated: 'Auto-refreshed' });
+      }
+      const badge = mode === 'credits'
+        ? 'Fluence Balance · 1-click'
+        : (readOnly ? 'OAuth 2.1 · Read-only guard' : 'OAuth 2.1 · Auto-refresh 30d');
+      STATE.mcps.push({
+        id: mid, name: c.name, slug: c.slug, brand: c.brand, builtin: false, enabled: true,
+        transport: c.transport, url: c.url || '', secretId: sid, secretKey: c.secretName,
+        tools: c.tools, authBadge: badge, channel: 'auto', pkgVer: 'live', latestVer: 'live', schemaPending: 0
+      });
+      STATE.draft.mcpIds.push(mid);
+      STATE.bundleGen++;
+      renderAll();
+      toast(`Enabled ${c.name} (${badge})`);
+    }
+
+    function enableVibePack(packId) {
+      const pk = VIBE_PACKS.find(p => p.id === packId);
+      if (!pk) return;
+      let added = 0;
+      pk.slugs.forEach(sl => {
+        if (STATE.mcps.some(m => m.slug === sl)) return;
+        const cat = STATE.mcpCatalog.find(c => c.slug === sl);
+        if (cat) {
+          connectInstantIntegration(sl, cat.mode === 'credits' ? 'credits' : 'oauth', !!cat.supportsReadOnly);
+          added++;
+        }
+      });
+      STATE.mcpTab = 'installed';
+      renderAll();
+      toast(`Enabled ${pk.title} (${added} integrations wired)`);
+    }
+
+    function toggleMcpChannel(id) {
+      const m = STATE.mcps.find(x => x.id === id);
+      if (!m) return;
+      m.channel = m.channel === 'pinned' ? 'auto' : 'pinned';
+      renderView();
+      toast(`${m.name}: ${m.channel === 'pinned' ? 'Pinned version/schema' : 'Auto-update on idle'}`);
+    }
+    function approveMcpSchema(id) {
+      const m = STATE.mcps.find(x => x.id === id);
+      if (!m) return;
+      m.tools += m.schemaPending;
+      m.schemaPending = 0;
+      m.pkgVer = m.latestVer;
+      STATE.bundleGen++;
+      renderAll();
+      toast(`Approved ${m.name} schema (Gen #${STATE.bundleGen})`);
+    }
+    function bumpMcpPkg(id) {
+      const m = STATE.mcps.find(x => x.id === id);
+      if (!m) return;
+      m.pkgVer = m.latestVer;
+      STATE.bundleGen++;
+      renderView();
+      toast(`Updated ${m.name} to ${m.pkgVer}`);
+    }
+    function syncIntegrationsNow(btn) {
+      btn.disabled = true; btn.innerHTML = `<span class="spinner"></span><span>Syncing…</span>`;
+      setTimeout(() => {
+        STATE.boxes.filter(b => b.status === 'running').forEach(b => b.gen = STATE.bundleGen);
+        renderAll();
+        toast(`Synced Gen #${STATE.bundleGen} to running machines`);
+      }, 360);
+    }
+
+    function toggleSkillChannel(id) {
+      const s = STATE.skills.find(x => x.id === id);
+      if (!s) return;
+      s.channel = s.channel === 'pinned' ? 'auto' : 'pinned';
+      renderView();
+      toast(`${s.name}: ${s.channel === 'pinned' ? `Pinned #${s.sha}` : 'Auto-sync on idle'}`);
+    }
+    function bumpOneSkill(id) {
+      const s = STATE.skills.find(x => x.id === id);
+      if (!s) return;
+      s.version = s.latest; s.sha = 'e41b90a'; STATE.bundleGen++;
+      renderView(); toast(`Updated ${s.name} to ${s.version}`);
+    }
+    function updateAllSkills() {
+      let n = 0;
+      STATE.skills.forEach(s => { if (s.latest && s.version !== s.latest) { s.version = s.latest; s.sha = 'e41b90a'; n++; } });
+      STATE.bundleGen++;
+      renderView(); toast(`Updated ${n} skills (Gen #${STATE.bundleGen})`);
+    }
+    function togglePackChannel(id) {
+      const pk = STATE.pluginPacks.find(x => x.id === id);
+      if (!pk) return;
+      pk.channel = pk.channel === 'pinned' ? 'auto' : 'pinned';
+      renderView(); toast(`${pk.name}: ${pk.channel === 'pinned' ? 'Pinned SHA' : 'Auto (release)'}`);
+    }
+    function bumpPluginPack(id) {
+      const pk = STATE.pluginPacks.find(x => x.id === id);
+      if (!pk) return;
+      pk.rev = pk.latestRev; pk.updated = 'Just now'; STATE.bundleGen++;
+      renderView(); toast(`Updated ${pk.name} to ${pk.rev}`);
+    }
+
+    function openSpawnAgentModal(defaultBoxId = null) {
+      const t = term();
+      openModal(
+        'Spawn Cloud Agent',
+        `
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.5">
+            Launches an isolated ephemeral worker (24h budget) that inherits your ${esc(t.singular)}'s AI Profile, MCP integrations, Skills &amp; Rules and returns a PR.
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Parent ${esc(t.singular)} Context</label>
+              <select id="saBox" class="select select-sm" style="height:42px">
+                ${STATE.boxes.map(b => `<option value="${b.id}" ${b.id === defaultBoxId ? 'selected' : ''}>${esc(b.name)} (inherit stack)</option>`).join('')}
+                <option value="" ${!defaultBoxId ? 'selected' : ''}>Standalone (Workspace defaults)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Git Branch</label>
+              <input id="saBr" class="input input-sm mono" style="height:42px" value="agent/exa-firecrawl-sync" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label">Task Prompt</label>
+            <textarea id="saTask" class="textarea" style="min-height:96px" placeholder="Scrape competitor pricing via Firecrawl, add Stripe checkout webhook test and open a PR…">Wire Exa + Firecrawl research route, run Playwright visual check and open a PR.</textarea>
+          </div>
+        `,
+        `<span></span><div style="display:flex;gap:8px"><button class="btn" type="button" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="button" id="saGo">${DS.bolt}<span>Spawn Agent</span></button></div>`
+      );
+      document.getElementById('saGo').onclick = () => {
+        const bId = document.getElementById('saBox').value || null;
+        const br = document.getElementById('saBr').value.trim() || 'agent/task';
+        const task = document.getElementById('saTask').value.trim();
+        if (!task) { toast('Enter a task prompt', 'warn'); return; }
+        const parent = bId ? getBox(bId) : null;
+        const profId = parent?.overrideProfileId || getDefProf()?.id || STATE.profiles[0].id;
+        const slug = br.split('/').pop().slice(0, 26) || ('agent-' + (STATE.cloudAgents.length + 1));
+        STATE.cloudAgents.unshift({ id: 'ca-' + Date.now(), name: slug, parentBoxId: bId, task, branch: br, ttl: '24h budget · just started', profileId: profId, status: 'running' });
+        closeModal();
+        renderAll();
+        toast(`Spawned Cloud Agent "${slug}"${parent ? ` from ${parent.name}` : ''}`);
+      };
+    }
+
+    function openPreviewModal(boxId) {
+      const b = getBox(boxId);
+      openModal(
+        `Expose Live HTTPS Preview · ${b.name}`,
+        `
+          <div class="grid-2">
+            <div><label class="field-label">Local Port on Machine</label><input id="pvPort" class="input input-sm mono" style="height:42px" value="3000" /></div>
+            <div><label class="field-label">Access Control</label><select id="pvAuth" class="select select-sm" style="height:42px"><option>Workspace SSO</option><option>Public share link</option></select></div>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted)">Served over outbound relay tunnel — zero inbound firewall ports opened on the VM.</div>
+        `,
+        `<span></span><div style="display:flex;gap:8px"><button class="btn" type="button" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="button" id="pvGo">Create HTTPS URL</button></div>`
+      );
+      document.getElementById('pvGo').onclick = () => {
+        const port = Number(document.getElementById('pvPort').value) || 3000;
+        const auth = document.getElementById('pvAuth').value;
+        b.previews = b.previews || [];
+        const url = `https://${b.name}-${port}.preview.fluence.dev`;
+        b.previews.push({ port, url, auth });
+        closeModal(); renderView(); toast(`Exposed :${port} → ${url}`);
+      };
+    }
+    function removePreview(boxId, idx) {
+      const b = getBox(boxId);
+      if (b?.previews) { b.previews.splice(idx, 1); renderView(); toast('Closed preview tunnel'); }
+    }
+
+    function openGenChangelogModal(boxId) {
+      const b = getBox(boxId);
+      const gen = b.gen || STATE.bundleGen;
+      openModal(
+        `Generation #${gen} Manifest · ${b.name}`,
+        `
+          <div style="font-size:13px;color:var(--text-secondary)">Atomic Nix profile <span class="mono">/nix/var/nix/profiles/agentbox/tools-gen-${gen}</span> (rollback slot <span class="mono">tools-gen-${gen - 1}</span> retained).</div>
+          <pre class="code">harnesses:
+${b.harnesses.map(h => `  ${h.id}: ${h.ver}`).join('\n')}
+mcp_bundle: ${STATE.mcps.filter(m => m.enabled && !b.disabledMcpIds.includes(m.id)).length} active (OAuth 2.1 auto-refresh + Schema Guard)
+skills_bundle: ${b.skillIds.length} commit-SHA verified skills
+base_runtime: node@22.14, uv@0.6.3, rust@1.98.1, docker@27.5, chromium@134</pre>
+        `,
+        `<span></span><button class="btn" type="button" onclick="closeModal()">Close</button>`
+      );
+    }
+
     function openSkillModal() {
       openModal(
-        'Add skill from Git',
-        `<div class="grid-2"><div><label class="field-label">Git repository / path</label><input id="skSrc" class="input input-sm mono" style="height:42px" placeholder="github.com/org/repo/skills/my-skill" /></div><div><label class="field-label">Category</label><select id="skCat" class="select select-sm" style="height:42px"><option>Backend</option><option>Frontend</option><option>Infra</option><option>Workflow</option><option>Security</option></select></div></div>`,
+        'Add Skill or Plugin Pack from Git',
+        `
+          <div class="grid-2">
+            <div><label class="field-label">Git repository / path</label><input id="skSrc" class="input input-sm mono" style="height:42px" placeholder="github.com/org/repo/skills/my-skill" /></div>
+            <div><label class="field-label">Category</label><select id="skCat" class="select select-sm" style="height:42px"><option>Backend</option><option>Frontend</option><option>Infra</option><option>Workflow</option><option>Security</option></select></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field-label">Update Channel</label><select id="skCh" class="select select-sm" style="height:42px"><option value="auto">Auto-sync signed tags on idle</option><option value="pinned">Pin to exact 40-hex commit SHA</option></select></div>
+            <div><label class="field-label">Tag or Commit SHA (optional)</label><input id="skVer" class="input input-sm mono" style="height:42px" placeholder="v1.0.0 or 8f3c1a9" /></div>
+          </div>
+        `,
         `<span></span><div style="display:flex;gap:8px"><button class="btn" type="button" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="button" id="skGo">Add skill</button></div>`
       );
       document.getElementById('skGo').onclick = () => {
         const src = document.getElementById('skSrc').value.trim(); if (!src) return;
         const name = src.split('/').filter(Boolean).pop() || 'custom-skill';
+        const ch = document.getElementById('skCh').value;
+        const ver = document.getElementById('skVer').value.trim() || 'v1.0.0';
         const id = 'sk-' + Date.now();
-        STATE.skills.unshift({ id, name, category: document.getElementById('skCat').value, source: src, version: 'main', enabled: true });
+        STATE.skills.unshift({ id, name, category: document.getElementById('skCat').value, source: src, version: ver, latest: ver, sha: '9c2f41d', channel: ch, enabled: true });
         STATE.draft.skillIds.push(id);
-        closeModal(); renderAll(); toast(`Added ${name}`);
+        STATE.bundleGen++;
+        closeModal(); renderAll(); toast(`Added ${name} (${ch === 'pinned' ? 'Pinned SHA' : 'Auto on idle'})`);
       };
     }
 
@@ -2952,6 +3952,7 @@
       const b = getBox(boxId);
       const isRun = b.status === 'running';
       openPopover(ev.currentTarget, `
+        <button class="pop-item" type="button" onclick="closePopover();openSpawnAgentModal('${b.id}')">${DS.bolt}<span>Spawn Cloud Agent</span></button>
         <button class="pop-item" type="button" onclick="closePopover();copyWithTick(null,'${esc(b.sshCmd)}','SSH command copied')">${DS.copy}<span>Copy SSH</span></button>
         <button class="pop-item" type="button" ${!isRun ? 'disabled title="Requires running machine"' : ''} onclick="closePopover();toast('Rebooting ${esc(b.name)}…')">${DS.reboot}<span>Reboot</span></button>
         <div class="pop-sep"></div>
@@ -3016,10 +4017,35 @@
 
     function updateHarness(btn, boxId, hId) {
       const b = getBox(boxId); const item = b.harnesses.find(h => h.id === hId); const meta = getHarness(hId);
-      btn.disabled = true; btn.innerHTML = `<span class="spinner"></span><span>Update to ${esc(meta.latest)}</span>`;
-      setTimeout(() => { item.ver = meta.latest; b.canRollback = true; renderView(); toast(`Updated ${meta.name}`); }, 400);
+      const snap = b.harnesses.map(h => ({ ...h }));
+      btn.disabled = true; btn.innerHTML = `<span class="spinner"></span><span>Updating…</span>`;
+      setTimeout(() => { b.prevHarnesses = snap; item.ver = meta.latest; b.gen = (b.gen || STATE.bundleGen) + 1; b.canRollback = true; renderView(); toast(`Updated ${meta.name} to ${meta.latest}`); }, 360);
     }
-    function rollbackBox(id) { const b = getBox(id); const cl = b.harnesses.find(h => h.id === 'claude'); if (cl) cl.ver = '2.1.4'; b.canRollback = false; renderView(); toast('Rolled back'); }
+    function updateAllHarnesses(btn, boxId) {
+      const b = getBox(boxId);
+      const snap = b.harnesses.map(h => ({ ...h }));
+      btn.disabled = true; btn.innerHTML = `<span class="spinner"></span><span>Updating…</span>`;
+      setTimeout(() => {
+        b.prevHarnesses = snap;
+        b.harnesses.forEach(h => { h.ver = getHarness(h.id)?.latest || h.ver; });
+        b.gen = (b.gen || STATE.bundleGen) + 1;
+        b.canRollback = true;
+        renderView();
+        toast(`Updated all harnesses to Gen #${b.gen}`);
+      }, 400);
+    }
+    function rollbackBox(id) {
+      const b = getBox(id);
+      if (b.prevHarnesses && b.prevHarnesses.length) {
+        b.harnesses = b.prevHarnesses.map(h => ({ ...h }));
+      } else {
+        const cl = b.harnesses.find(h => h.id === 'claude'); if (cl) cl.ver = '2.1.4';
+      }
+      b.gen = Math.max(1, (b.gen || STATE.bundleGen) - 1);
+      b.canRollback = false;
+      renderView();
+      toast(`Rolled back ${b.name} to Gen #${b.gen}`);
+    }
     function toggleOrchService(boxId, oid) { const b = getBox(boxId); const o = b.orchestrators.find(x => x.id === oid); o.running = !o.running; renderView(); toast(`${oid} ${o.running ? 'started' : 'stopped'}`); }
     function removeOrch(boxId, oid) { const b = getBox(boxId); b.orchestrators = b.orchestrators.filter(x => x.id !== oid); renderView(); toast(`Removed ${oid}`); }
     function reconnectOauth(btn, id) { btn.disabled = true; btn.innerHTML = `<span class="spinner"></span><span>Reconnect</span>`; setTimeout(() => { const p = getProf(id); p.status = 'active'; p.meta = 'aleksei@fluence.network · 30d left'; renderAll(); toast(`Reconnected ${p.name}`); }, 400); }
