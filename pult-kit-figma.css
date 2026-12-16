@@ -1,0 +1,400 @@
+/*
+ * pult-kit-figma.css — recipes harvested from the Figma file "Console Design System",
+ * frame "Agentbox" (node 2783:172114), for components pult-kit.css does not carry.
+ * Loads after pult-kit.css and reuses its custom properties, class idiom, focus ring
+ * (0 0 0 2px rgb(45 104 255 / 0.4)) and motion tokens (--duration-*, --ease-*).
+ *
+ * Every number comes from figwright get_design_context (bound variables are named on
+ * each block). Where Figma and the installed @fluencelabs/ui 0.1.44 disagree, the
+ * package wins — the shipped console is the truth — and the Figma value is listed in
+ * FIGMA-COMPONENTS.md → «Расхождения с набором».
+ */
+
+:root {
+  /* theme.css tokens the base kit does not expose */
+  --surface-overlay: #222539;                        /* surface/overlay (= --ds-dark-3) */
+  --status-warning-panel: rgb(243 169 83 / 0.2);     /* --status-warning-panel */
+  --status-danger-panel: #3c1e29;                    /* --ds-danger-panel */
+  --overlay-modal: rgb(0 0 0 / 0.9);                 /* --overlay-modal, DialogFrame scrim */
+  --shadow-overlay: 0 30px 20px rgb(0 0 0 / 0.3);    /* shadow/overlay */
+  --shadow-overlay-lg: 0 30px 40px rgb(0 0 0 / 0.3); /* shadow/overlay-lg */
+  --slider-active: #006aff;                          /* --ds-slider-blue */
+  --focus-ring: 0 0 0 2px rgb(45 104 255 / 0.4);
+}
+
+/* ---- Tone text colours (lib/tone.ts toneText) — for status text, values, icons ---- */
+.tone-success { color: var(--status-success); }
+.tone-warning { color: var(--status-warning); }
+.tone-danger  { color: var(--status-danger); }
+.tone-info    { color: var(--primary); }
+.tone-muted   { color: var(--fg-muted); }
+
+/* ---- Menu · Figma "Menu Item" set 64:100 — Type=Default (64:25), Destructive (64:70), Selected (64:40), State=Hover (64:30);
+   popup frames menu/box-actions 2783:161144, menu/terminal-sessions 2783:162663.
+   Figma popup: 240 wide, padding 4/0, fill surface/overlay #222539, 1px border/default #303348 inside, radius/card 20, shadow/overlay.
+   Figma item: height size/compact 40, padding space/10 · space/20, gap space/4, 24px icon (size/icon/24), label body/sm-tall 12/160%,
+   hover fill surface/soft, destructive = status/danger on glyph and label, Selected = 16px CheckMark on the right.
+   Package (primitives/dropdown-menu.tsx, _internal/menu-item-styles.ts) wins: min-width 265, padding 20px 0, item gap 10, icon 15px,
+   destructive hover transparent, radio item checked = brand fill. ---- */
+.menu { min-width: 265px; padding: 20px 0; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface-overlay); color: var(--foreground); box-shadow: var(--shadow-overlay); overflow: hidden auto; }
+.menu-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 9px 20px;
+  border: 0; background: none; color: var(--foreground); font: 500 12px/1.6 var(--font-sans); letter-spacing: -0.006em;
+  text-align: left; white-space: nowrap; cursor: pointer; outline: none; user-select: none;
+  transition: background-color var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default);
+}
+.menu-item svg { width: 15px; height: 15px; flex: none; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--surface-soft); }
+.menu-item[data-variant="destructive"] { color: var(--status-danger); }
+.menu-item[data-variant="destructive"]:hover, .menu-item[data-variant="destructive"]:focus-visible { background: transparent; }
+.menu-item[disabled], .menu-item[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+/* Figma's Selected look: a check mark on the right (menu/terminal-sessions, menu/login-shell) */
+.menu-check { margin-left: auto; width: 16px !important; height: 16px !important; visibility: hidden; }
+.menu-item[aria-checked="true"] .menu-check { visibility: visible; }
+/* the package's look for a select menu (DropdownMenuRadioItem data-checked): brand fill, white text */
+.menu-item[role="menuitemradio"][aria-checked="true"] { background: var(--primary); color: #fff; }
+.menu-sep { height: 1px; margin: 4px 0; background: var(--border-strong); }
+
+/* ---- Tabs · Figma "Tab Item" Type=Detail — State=Active (81:28), Default (81:24); list frame "tabs" 2783:162876.
+   Figma: list gap 32, 1px bottom border/subtle #222539; tab 42 tall, padding 6/0/11/0, label heading/sm 18/600 lh 140%,
+   active = brand/primary text + 2px bottom stroke (strokeWeights bottom 2, INSIDE).
+   Package (primitives/tabs.tsx, variant detail) wins: gap 24, list border --border (#303348), indicator 2px at bottom −1px. ---- */
+.tabs { position: relative; display: flex; gap: 24px; padding: 0; border-bottom: 1px solid var(--border-strong); }
+.tab {
+  position: relative; height: 42px; padding: 6px 0 11px; border: 0; background: none; color: var(--foreground);
+  font: 600 18px/1.4 var(--font-sans); letter-spacing: -0.015em; white-space: nowrap; cursor: pointer; outline: none;
+  transition: color var(--duration-base) var(--ease-default);
+}
+.tab[aria-selected="true"] { color: var(--primary); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--primary); }
+.tab:focus-visible { border-radius: 4px; box-shadow: var(--focus-ring); }
+.tab[disabled] { color: var(--fg-muted); cursor: default; }
+
+/* ---- Tag, small size and extra tones · Figma "Tag" set — Tone=Muted Size=Small (40:68), Success Small (40:44), Warning Small (40:50),
+   Neutral Default (40:2); "Badge" Style=Pill — Warning (39:6), Success (39:2), Danger (39:10).
+   Figma small: height size/badge 20, padding 0/5 (space/5), gap space/4, label body/xs 11/160%; Badge pill: padding 0/8, 8px Status Dot.
+   Package (primitives/tag.tsx size sm, badge.tsx) wins: padding 0 8px, neutral small on surface-panel-hover, dot stays the kit's 6px. ---- */
+.tag-sm { height: 20px; padding: 0 8px; font-size: 11px; line-height: 1.6; }
+.tag-sm.tag-neutral { background: var(--surface-panel-hover); }
+.tag-danger { background: var(--status-danger-soft); color: var(--status-danger); }
+.tag-muted { background: var(--surface-soft); color: var(--fg-muted); }
+
+/* ---- Status text · Figma "Badge" Style=Text (155:8048) inside "Table Cell" Type=Status (158:164):
+   8px Status Dot, label body/sm 12/140%, gap 6, hidden second line "secondary" in fg-muted.
+   Package (patterns/status-text) wins: gap 5 (gap-control), label ds-type-label-strong, sub ds-type-label fg-muted. ---- */
+.status-text { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.status-text-main { display: inline-flex; align-items: center; gap: 5px; }
+.status-text .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: currentColor; }
+.status-text-sub { color: var(--fg-muted); }
+
+/* ---- Skeleton · Figma "Skeleton" set — Shape=Bar 160×20 (54:25), Sub-line 120×10 (54:26), Rounded 140×54 (209:15193), Circle 32 (54:29);
+   fill surface/soft, radius radius/soft 10 (Bar, Sub-line), radius/chip 8 (Rounded), radius/pill (Circle).
+   Package (primitives/skeleton.tsx) wins: radius rounded-md (0.7rem), shimmer 1.8s linear with --surface-panel-hover at 20%;
+   patterns/list-row-skeleton stacks h-4 + h-3 lines with gap 6. ---- */
+.skeleton {
+  position: relative; overflow: hidden; border-radius: 0.7rem;
+  background: var(--surface-soft) linear-gradient(90deg, transparent, var(--surface-panel-hover) 20%, transparent 40%, transparent) no-repeat;
+  background-size: 200% 100%; animation: shimmer 1.8s linear infinite;
+}
+.skeleton-line { height: 16px; }
+.skeleton-sub { height: 12px; }
+.skeleton-bar { height: 20px; }
+.skeleton-block { height: 54px; border-radius: var(--radius-chip); }
+.skeleton-circle { width: 32px; height: 32px; border-radius: 50%; }
+.skeleton-row { display: flex; flex-direction: column; gap: 6px; }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+
+/* ---- Toast · Figma "Toast" Tone=Success (74:18): 312×80, padding space/20, gap space/10, radius/card, fill surface/app + status/success-soft,
+   shadow/overlay, 24px Icon/Done, message body/sm in status/success, close = Icon Button Muted 28 (radius/soft, surface/soft).
+   Package (toast/toaster.tsx) wins: min-height 80, width fit, max-width calc(100vw − 32px), padding 20, gap 10, padding-right 48 with close;
+   success = surface-app + success-soft layer; warning = --status-warning-panel; danger = --status-danger-panel without icon;
+   info = primary/15; default = surface-panel; close = 28px round, rgb(0 0 0 / .15), opacity .7, at 10/10. ---- */
+.toast {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 80px; width: fit-content; max-width: calc(100vw - 32px);
+  padding: 20px; border-radius: var(--radius-card); background: var(--surface-panel); color: var(--foreground);
+  font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; box-shadow: var(--shadow-overlay); overflow: hidden;
+}
+.toast:has(> .toast-close) { padding-right: 48px; }
+.toast[data-tone="success"] { background: linear-gradient(var(--status-success-soft), var(--status-success-soft)) var(--surface-app); color: var(--status-success); }
+.toast[data-tone="warning"] { background: var(--status-warning-panel); color: var(--status-warning); }
+.toast[data-tone="warning"] .toast-icon { border-radius: 50%; background: var(--status-warning-soft); }
+.toast[data-tone="danger"] { background: var(--status-danger-panel); color: var(--status-danger); }
+.toast[data-tone="danger"] .toast-icon { display: none; }
+.toast[data-tone="info"] { background: rgb(45 104 255 / 0.15); color: var(--primary); }
+.toast[data-tone="info"] .toast-icon { border-radius: 50%; background: rgb(45 104 255 / 0.1); }
+.toast-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; }
+.toast-icon svg { width: 24px; height: 24px; }
+.toast-body { min-width: 0; overflow-wrap: anywhere; }
+.toast-desc { font-size: 12px; line-height: 1.62; letter-spacing: -0.01em; }
+.toast-close {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / 0.15); color: currentColor; opacity: 0.7; cursor: pointer; outline: none;
+  transition: opacity var(--duration-base) var(--ease-default);
+}
+.toast-close:hover { opacity: 1; }
+.toast-close:focus-visible { box-shadow: 0 0 0 2px currentColor; }
+.toast-close svg { width: 16px; height: 16px; }
+
+/* ---- Modal dialog · Figma "Dialog/Confirm" (75:24), "Dialog/Form" Width=440 (75:52), "Dialog/Destructive Typed" (76:57):
+   width layout/dialog/440, padding space/40, gap space/20, radius/card, fill surface/app, 24px Icon/ModalClose top-right
+   (surface/inset disc, 8px cross at 50%), title heading/xs 15/600 centered, description body/sm-regular fg-muted centered,
+   footer: two Form buttons FILL, gap 20 (Action 171 + Destructive 169); typed confirmation: label/xs-caps target row + Input Valid
+   (64, radius/control, surface/panel, 1px status/success) + "This will:" bullets (4px dots).
+   Package (primitives/dialog.tsx, patterns/dialog-frame, confirmation-dialog/actions.tsx, destructive-confirmation-dialog) wins:
+   gap 16, scrim --overlay-modal, close 24 at 20/20, actions gap 19 with flex 1 / max 170, cancel on surface-panel,
+   confirm input 66 tall / radius/card / surface-inset, effects as a disc list (ds-type-field, line-height 2, padding-left 19.5).
+   Class names are .modal* so they do not collide with the demo pages' own .dialog rules. ---- */
+.modal-scrim { position: fixed; inset: 0; z-index: 40; background: var(--overlay-modal); }
+.modal {
+  position: relative; display: flex; flex-direction: column; gap: 16px; width: 440px; max-width: calc(100% - 32px); padding: 40px;
+  border-radius: var(--radius-card); background: var(--surface-app); color: var(--foreground); outline: none;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.modal-close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: var(--surface-inset); color: var(--foreground); cursor: pointer; outline: none; }
+.modal-close svg { width: 8px; height: 8px; opacity: 0.5; transition: opacity var(--duration-base) var(--ease-default); }
+.modal-close:hover svg { opacity: 1; }
+.modal-close:focus-visible { box-shadow: var(--focus-ring); }
+.modal-title { align-self: center; width: min(350px, calc(100% - 60px)); text-align: center; overflow-wrap: anywhere; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
+.modal-desc { text-align: center; color: var(--fg-muted); font-size: 12px; line-height: 1.62; letter-spacing: -0.01em; }
+.modal-actions { display: flex; justify-content: center; gap: 19px; }
+.modal-actions .btn { flex: 1; min-width: 0; max-width: 170px; }
+.modal-target { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal-target-label { min-width: 0; overflow-wrap: anywhere; font-size: 11px; line-height: 2; letter-spacing: 0.03em; text-transform: uppercase; }
+.confirm-input {
+  width: 100%; height: 66px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius-card); background: var(--surface-inset);
+  color: var(--foreground); font: 500 12px/1.6 var(--font-sans); letter-spacing: -0.006em; outline: none; caret-color: var(--primary);
+  transition: border-color var(--duration-base) var(--ease-default);
+}
+.confirm-input::placeholder { color: var(--fg-muted); }
+.confirm-input[data-valid] { border-color: var(--status-success); }
+.effects { display: flex; flex-direction: column; gap: 5px; font-size: 12px; line-height: 1.6; letter-spacing: -0.006em; }
+.effects ul { margin: 0; padding-left: 19.5px; color: var(--fg-muted); }
+.effects li { line-height: 2; }
+
+/* ---- Button variants the base kit lacks · Figma "Button/Form" — Secondary (42:22), Destructive (42:102), Primary Disabled (42:18),
+   Primary Loading (198:15208); "Button/Form Action" Action (42:62); "Button/Pill" — Secondary (43:22), Destructive (43:82),
+   Ghost Transparent (43:62); "Button/Link" — Link (43:102), Danger (468:3266), Link Disabled (43:118).
+   Figma: Form 54 / radius/control / padding space/15 / gap 8 / body/md; Pill 40 / radius/pill / gap space/5 / body/sm;
+   Secondary fill surface/control #222539; Form Action fill surface/panel #191C2C; Destructive solid status/danger with text/on-brand;
+   Ghost Transparent text/secondary; Link = brand/primary label (Inter Regular 12 in the file — no such style exists), 40 tall pill;
+   Disabled and Loading = opacity/disabled 50%, 20px Spinner.
+   Package (primitives/button.tsx, _internal/button-text-compounds.ts) wins: pill `destructive` is soft (danger-soft / danger);
+   solid danger exists only in ConfirmationDialogActions (form size); `link` = text-primary, underline on hover, default size h-8. ---- */
+.btn-secondary { background: var(--surface-panel-hover); color: var(--foreground); }
+.btn-secondary:hover { background: var(--surface-soft); }
+.btn-form.btn-action { background: var(--surface-panel); }
+.btn-form.btn-action:hover { background: var(--surface-panel); }
+.btn-danger { background: var(--status-danger); color: #fff; }
+.btn-danger:hover { background: var(--status-danger); }
+.btn-danger-soft { background: var(--status-danger-soft); color: var(--status-danger); }
+.btn-danger-soft:hover { background: rgb(243 83 101 / 0.12); }
+.btn-ghost-transparent { color: var(--fg-muted); }
+.btn-ghost-transparent:hover, .btn-ghost-transparent:active { color: var(--foreground); }
+.btn-link { color: var(--primary); text-underline-offset: 4px; }
+.btn-link:hover { text-decoration: underline; }
+.btn-link.is-danger { color: var(--status-danger); }
+.btn[aria-busy="true"] { opacity: 0.5; pointer-events: none; }
+
+/* ---- Spinner · Figma "Spinner" Size=Medium (37:5): 20px (size/icon/20), open arc, stroke 1.67 text/primary.
+   Package (primitives/spinner.tsx): 24-unit viewBox arc "M21 12a9 9 0 1 1-6.219-8.56", stroke 2, sizes 16 / 20 / 24, animate-spin. ---- */
+.spinner, .btn .spinner { width: 20px; height: 20px; flex: none; animation: spin 1s linear infinite; }
+.spinner-sm { width: 16px; height: 16px; }
+.spinner-lg { width: 24px; height: 24px; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---- Icon button · Figma "Icon Button/Square" — Muted Size=28 (96:3), Muted Size=24 (48:110), Ghost Size=24 (48:126); "Icon Button/Danger" Size=Small (98:788).
+   Figma: 28 = size/xs with radius/soft 10, 24 = size/tag with radius/chip 8; Muted fill surface/soft; Danger fill status/danger-soft, 18px glyph in status/danger; icon 16.
+   Package (button.tsx size icon-sm / icon-square, variant icon-muted / ghost / destructive) wins: muted hover surface-panel-hover, active surface-app; ghost hover surface-panel-hover; focus ring 2px. ---- */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0; border: 0; background: none; color: var(--foreground);
+  cursor: pointer; outline: none; transition: background-color var(--duration-base) var(--ease-default), color var(--duration-base) var(--ease-default);
+}
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn-28 { width: 28px; height: 28px; border-radius: var(--radius-soft); }
+.icon-btn-24 { width: 24px; height: 24px; border-radius: var(--radius-chip); }
+.icon-btn-muted { background: var(--surface-soft); }
+.icon-btn-muted:hover { background: var(--surface-panel-hover); }
+.icon-btn-muted:active { background: var(--surface-app); }
+.icon-btn-ghost:hover { background: var(--surface-panel-hover); }
+.icon-btn-danger { background: var(--status-danger-soft); color: var(--status-danger); }
+.icon-btn-danger:hover { background: rgb(243 83 101 / 0.12); }
+.icon-btn:focus-visible { box-shadow: var(--focus-ring); }
+.icon-btn[disabled] { opacity: 0.5; pointer-events: none; }
+
+/* ---- Checkbox · Figma "Checkbox" Checked=Off (52:17): 20×20 (size/badge), radius/checkbox 5, fill surface/soft, 1px border/strong #7D85B3,
+   24px Icon/CheckMark mark (stroke 2) hidden when off; row "check-row": gap space/10, label body/sm, value body/sm-regular fg-muted.
+   Package (primitives/checkbox.tsx) wins: checked = transparent border + brand fill + white CheckMarkIcon size-5, focus ring 3px ring/15;
+   destructive-confirmation-dialog/checkbox-row.tsx: gap 5 (gap-control), label ds-type-body. ---- */
+.checkbox {
+  position: relative; display: inline-grid; place-content: center; width: 20px; height: 20px; flex: none; padding: 0;
+  border: 1px solid var(--fg-muted); border-radius: 5px; background: var(--surface-soft); color: var(--foreground); cursor: pointer; outline: none;
+  transition: background-color var(--duration-base) var(--ease-default), border-color var(--duration-base) var(--ease-default), box-shadow var(--duration-base) var(--ease-default);
+}
+.checkbox svg { display: none; width: 20px; height: 20px; }
+.checkbox[aria-checked="true"] { border-color: transparent; background: var(--primary); color: #fff; }
+.checkbox[aria-checked="true"] svg { display: block; }
+.checkbox:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 3px rgb(45 104 255 / 0.15); }
+.checkbox[disabled] { opacity: 0.5; cursor: not-allowed; }
+.check-row { display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; cursor: pointer; }
+.check-row .muted { margin-left: auto; line-height: 1.62; letter-spacing: -0.01em; }
+
+/* ---- Progress · Figma "Progress Bar" Progress=75 (287:2054): 3px track surface/soft, radius/pill, fill text/primary (white);
+   row "progress" 2783:162887: bar FILL + caption body/sm fg-muted, gap 12.
+   Package (primitives/progress.tsx) wins: track 4px (h-1) rgb(45 104 255 / .2), indicator brand, width transition. ---- */
+.meter { position: relative; width: 100%; height: 4px; overflow: hidden; border-radius: var(--radius-pill); background: rgb(45 104 255 / 0.2); }
+.meter > i { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--primary); transition: width var(--duration-page) var(--ease-default); }
+.meter-row { display: flex; align-items: center; gap: 12px; color: var(--fg-muted); font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.meter-row .meter { flex: 1; }
+
+/* ---- Event row · Figma "Agentbox/Event row (NEW)" — Tone=Past (2778:12665), Live (2778:12655), Failed (2778:12660); stack "steps" 2783:162890 gap 8.
+   43 tall, padding 12/16, gap 14, radius/control 16, 1px border/subtle; dot 10 (Past fill border/default #303348; Live status/warning fill +
+   4px OUTSIDE stroke in the same solid colour, i.e. an 18px disc; Failed the same in status/danger); text body/sm FILL (Past fg-muted,
+   else text/primary); note label/2xs-caps 9/140% ls 3% uppercase fg-muted; "rail" 1×33 border/default drops from the dot to the next row
+   (hidden on the last / live row).
+   Not in @fluencelabs/ui (designer's NEW component). Border uses the kit's --divider-subtle #26293c (theme.css); Figma border/subtle is #222539. ---- */
+.events { display: flex; flex-direction: column; gap: 8px; }
+.event { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--divider-subtle); border-radius: var(--radius-control); color: var(--foreground); font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.event-dot { position: relative; z-index: 1; width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--border-strong); }
+.event-text { flex: 1; min-width: 0; }
+.event-note { flex: none; color: var(--fg-muted); font-size: 9px; line-height: 1.4; letter-spacing: 0.03em; text-transform: uppercase; }
+.event[data-tone="past"] .event-text { color: var(--fg-muted); }
+.event[data-tone="live"] .event-dot { background: var(--status-warning); box-shadow: 0 0 0 4px var(--status-warning); }
+.event[data-tone="failed"] .event-dot { background: var(--status-danger); box-shadow: 0 0 0 4px var(--status-danger); }
+.event[data-rail]::before { content: ""; position: absolute; left: 20px; top: 50%; width: 1px; height: calc(50% + 10px); background: var(--border-strong); }
+
+/* ---- Code block · Figma "Code Block" (236:69): padding 18/15, gap 6, radius/control 16, fill surface/panel-hover #222539,
+   lines mono/terminal 12/115% (comment fg-muted, command text/primary), hidden 24px Ghost copy button.
+   The kit's .code-well is the device-code well (inset fill, 1px border, tracking); this is the command block. No package primitive;
+   the copy control is patterns/copy-button. ---- */
+.code-block { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 15px; border-radius: var(--radius-control); background: var(--surface-panel-hover); color: var(--foreground); font: 500 12px/1.15 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-block .comment { color: var(--fg-muted); }
+.code-block > .icon-btn { position: absolute; top: 8px; right: 8px; }
+
+/* ---- Stat card / stat tile · Figma "Stat Tile" Size=Large State=Default Style=Outlined (282:1969): 268×89, padding 15/20, gap 10, radius/card,
+   1px border/outline-strong rgb(255 255 255 / .15); label label/sm-caps 12/138% ls 3% uppercase fg-muted; value heading/lg 25/600 lh 120%
+   with heading/xs unit on the baseline; hidden Help Trigger 20 and Button/Caps Small.
+   Package (patterns/stat-card) wins — StatCard: Card surface, 1px --border, radius/card, padding 20, label ds-type-mini-label 9px caps,
+   value ds-type-review-title 15/600 tabular, hint mini-label; StatTile: radius/soft, --field-surface, padding 12/16, value ds-type-section-title 18/600 mono. ---- */
+.stat-card { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface-panel); }
+.stat-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.stat-label { color: var(--fg-muted); font-size: 9px; line-height: 1.4; letter-spacing: 0.03em; text-transform: uppercase; }
+.stat-card .stat-value { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.stat-hint { margin-top: 4px; color: var(--fg-muted); font-size: 9px; line-height: 1.4; letter-spacing: 0.03em; text-transform: uppercase; }
+.stat-tile { padding: 12px 16px; border-radius: var(--radius-soft); background: var(--surface-panel); }
+.stat-tile .stat-value { margin-top: 4px; font: 600 18px/1.4 var(--font-mono); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.stat-tile .stat-value .unit { margin-left: 4px; color: var(--fg-muted); font: 500 12px/1.4 var(--font-sans); letter-spacing: -0.006em; }
+.stat-strip { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---- Select trigger, field size · Figma "Select Trigger" Size=Field — State=Filled (50:42), Open (50:37):
+   64 tall (size/field), padding 0/17/0/20 (16 right when open), gap space/10, radius/control, fill surface/panel, 1px border/panel (transparent)
+   → brand/primary when open; value body/sm-tall 12/160%, sub body/xs 11/160% fg-muted, optional 28px Avatar/Flag disc on surface/soft,
+   chevron-chip 24 radius/chip (no fill) with 12px Icon/16/ChevronDown in fg-muted.
+   Package (patterns/dropdown-select/field-trigger.tsx) wins: min-height 64, padding 0 20, expanded border primary/80, focus ring 2px primary/40,
+   chevron inside IconChip md — 24px, radius/chip, surface/soft fill, chevron 10×5 in foreground. ---- */
+.select {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 64px; padding: 0 20px;
+  border: 1px solid transparent; border-radius: var(--radius-control); background: var(--surface-panel); color: var(--foreground);
+  font: 500 12px/1.6 var(--font-sans); letter-spacing: -0.006em; text-align: left; cursor: pointer; outline: none;
+  transition: border-color var(--duration-base) var(--ease-default);
+}
+.select[aria-expanded="true"] { border-color: rgb(45 104 255 / 0.8); }
+.select:focus-visible { border-color: var(--primary); box-shadow: var(--focus-ring); }
+.select-main { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.select-main > .bubble { width: 28px; height: 28px; margin-right: 5px; }
+.select-value { display: flex; flex-direction: column; min-width: 0; }
+.select-value > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-sub { color: var(--fg-muted); font-size: 11px; }
+.select-chip { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: var(--radius-chip); background: var(--surface-soft); color: var(--foreground); }
+.select-chip svg { width: 10px; height: 5px; transition: rotate var(--duration-base) var(--ease-default); }
+.select[aria-expanded="true"] .select-chip svg { rotate: 180deg; }
+
+/* ---- Group header · Figma "Agentbox/Section header (NEW)" (2616:8801): 32 tall, gap space/12; 32px disc on surface/soft with a body/sm number;
+   title heading/xs 15/600 FILL; meta body/sm-regular fg-muted (hidden by default). Not in @fluencelabs/ui.
+   Named .group-head: the demo pages already own .section-head. ---- */
+.group-head { display: flex; align-items: center; gap: 12px; min-height: 32px; }
+.group-num { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--surface-soft); font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.group-head > .t-heading-xs { flex: 1; min-width: 0; }
+.group-meta { flex: none; color: var(--fg-muted); font-size: 12px; line-height: 1.62; letter-spacing: -0.01em; }
+
+/* ---- Key–value row · Figma "Key Value Row" Density=Compact Value Style=Default (203:955): 21 tall, gap space/10; key body/sm fg-muted (hug);
+   right group FILL, justify end, gap space/5: value body/sm right-aligned, hidden Tag and 18px Icon/Copy action. ---- */
+.kv { display: flex; align-items: center; gap: 10px; min-height: 21px; font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.kv-key { flex: none; color: var(--fg-muted); }
+.kv-val { display: flex; flex: 1; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.kv-val svg { width: 18px; height: 18px; flex: none; color: var(--fg-muted); }
+
+/* ---- Checklist line · Figma "Agentbox/Ready checklist row (NEW)" Status=Done (2616:8806): 16px status/success disc with 12px Icon/16/CheckMark
+   in text/inverse, gap space/10, label body/sm fg-muted FILL, hidden action text in brand/primary. Not in @fluencelabs/ui. ---- */
+.check-line { display: flex; align-items: center; gap: 10px; color: var(--fg-muted); font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.check-line-mark { display: grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--status-success); color: var(--surface-app); }
+.check-line-mark svg { width: 12px; height: 12px; }
+.check-line .link { color: var(--primary); }
+
+/* ---- Removable chip and multi-select shell · Figma "Multi-select Field" (79:37): shell min-height size/field 64, padding 16/17/16/20, gap 10,
+   radius/card 20, fill surface/panel, 1px border/panel; chips wrap gap 8; chip 28 tall (size/xs) pill on surface/soft, padding 0/10, gap space/5,
+   label body/sm, 16px Icon/16/CloseSmall; 16px clear-all; 24px chevron-chip.
+   patterns/multi-select-field exists in the package but was not read in depth — these are the Figma values. ---- */
+.chip-x { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: var(--radius-pill); background: var(--surface-soft); color: var(--foreground); font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; white-space: nowrap; }
+.chip-x button { display: inline-grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; outline: none; }
+.chip-x button:focus-visible { box-shadow: var(--focus-ring); }
+.chip-x svg { width: 16px; height: 16px; }
+.multi { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 16px 17px 16px 20px; border: 1px solid transparent; border-radius: var(--radius-card); background: var(--surface-panel); }
+.multi-chips { display: flex; flex: 1; flex-wrap: wrap; gap: 8px; min-width: 0; }
+
+/* ---- Form field: helper, small label, invalid state · Figma "Form Field" — State=Default / Error, Label Size=Configurator (208:15189 / 208:15196),
+   Label Size=Default (77:18 / 77:25): gap space/10; label label/sm-caps 12/138% (Configurator) or label/xs-caps 11/200% (Default);
+   control Input 64; helper body/sm-regular fg-muted → status/danger in Error; Error control 1px status/danger (stroke/hairline).
+   Package: input.tsx / textarea.tsx aria-invalid:border-destructive. The kit already has .field-label and .input. ---- */
+.field { display: flex; flex-direction: column; gap: 10px; }
+.field > .field-label { margin-bottom: 0; }
+.field-label-sm { display: block; font-size: 11px; line-height: 2; letter-spacing: 0.03em; text-transform: uppercase; }
+.field-helper { color: var(--fg-muted); font-size: 12px; line-height: 1.62; letter-spacing: -0.01em; }
+.input[aria-invalid="true"], .textarea[aria-invalid="true"], .card .input[aria-invalid="true"], .card .textarea[aria-invalid="true"] { border-color: var(--status-danger); }
+.field[data-invalid] .field-helper { color: var(--status-danger); }
+
+/* ---- Radio card, plan layout · Figma "Radio Card" Type=Plan — State=Selected (78:51), Default (78:29): horizontal, 85 tall, padding 16/20,
+   gap space/10; summary column gap 8: title body/md 14/140 + Resource Chips row gap space/5; price body/md right-aligned (hidden hourly line);
+   selected = 1px brand/primary inside stroke on surface/panel. The kit's .option carries the surface and the ring; this is the row layout. ---- */
+.option-plan { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; min-height: 85px; padding: 16px 20px; }
+.option-plan .option-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.option-plan .option-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.option-plan .option-price { flex: none; text-align: right; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; }
+
+/* ---- Slider · Figma "Slider" (79:60): card padding 20, gap space/15; header body/md value + 1×16 divider (border/default) + 24px −/+ chips
+   (radius/chip, 16px glyphs in fg-muted); track rail 2px surface/track radius 1, fill brand/primary, thumb 20 brand/primary with 3px palette/white
+   inside stroke; min/max body/sm-regular fg-muted.
+   Package (primitives/slider.tsx) wins: control 16 tall, track 3px --fg-muted, indicator --slider-active #006aff, thumb 22 with 3px white border,
+   hover scale 1.1, active .95, focus ring 2px primary/40. Native range input; set --pct to the value share for the filled part. ---- */
+.slider { -webkit-appearance: none; appearance: none; width: 100%; height: 16px; margin: 0; background: transparent; outline: none; cursor: pointer; --pct: 0%; }
+.slider::-webkit-slider-runnable-track { height: 3px; border-radius: var(--radius-pill); background: linear-gradient(var(--slider-active), var(--slider-active)) 0 0 / var(--pct) 100% no-repeat var(--fg-muted); }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9.5px; border: 3px solid #fff; border-radius: 50%; background: var(--slider-active); transition: transform var(--duration-fast) var(--ease-default); }
+.slider:hover::-webkit-slider-thumb { transform: scale(1.1); }
+.slider:active::-webkit-slider-thumb { transform: scale(0.95); }
+.slider:focus-visible::-webkit-slider-thumb { box-shadow: var(--focus-ring); }
+.slider::-moz-range-track { height: 3px; border-radius: var(--radius-pill); background: var(--fg-muted); }
+.slider::-moz-range-progress { height: 3px; border-radius: var(--radius-pill); background: var(--slider-active); }
+.slider::-moz-range-thumb { width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: var(--slider-active); }
+.slider-head { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.4; letter-spacing: -0.006em; }
+.slider-head .value { flex: 1; }
+.slider-head .vsep { width: 1px; height: 16px; background: var(--border-strong); }
+.slider-range { display: flex; justify-content: space-between; color: var(--fg-muted); font-size: 12px; line-height: 1.62; letter-spacing: -0.01em; }
+
+/* ---- Terminal panel · Figma "Terminal Panel" (83:7): column gap 16; header 28 tall, space-between, gap 20, 24px expand chip (radius/chip);
+   panel radius/card, fill palette/black #000, padding 12; body mono/terminal 12/115%. ---- */
+.terminal { display: flex; flex-direction: column; gap: 16px; }
+.terminal-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 28px; }
+.terminal-panel { min-height: 200px; padding: 12px; border-radius: var(--radius-card); background: #000; color: var(--foreground); font: 500 12px/1.15 var(--font-mono); white-space: pre-wrap; }
+
+/* ---- Page state (error / empty) · Figma frame "error-state" (2783:162833 — a plain frame, not a component): column centered gap 12;
+   48px disc on surface/panel with 1px border/subtle and a 22px glyph in fg-muted; title heading/sm 18/600; description body/md 14/140 fg-muted
+   centered; actions gap 12 (Button/Form Primary + Secondary).
+   Package (patterns/page-error-card) wins: card surface radius/card, padding 64/32, gap 12, title ds-type-section-title, message ds-type-body 12
+   fg-muted max 448, detail ds-type-helper, action Button size form. patterns/empty-state is the dashed "no data yet" block (rounded-xl,
+   1px dashed --border/70, --field-surface at 40 %, padding 64) — .state-empty mirrors it. The disc sits on surface-panel-hover so it stays visible on the card. ---- */
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 64px 32px; border-radius: var(--radius-card); background: var(--surface-panel); text-align: center; }
+.state-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--divider-subtle); border-radius: 50%; background: var(--surface-panel-hover); color: var(--fg-muted); }
+.state-icon svg { width: 22px; height: 22px; }
+.state-msg { max-width: 448px; color: var(--fg-muted); font-size: 12px; line-height: 1.4; letter-spacing: -0.006em; }
+.state-detail { max-width: 448px; color: var(--fg-muted); font-size: 12px; line-height: 1.62; letter-spacing: -0.01em; }
+.state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
+.state-empty { border: 1px dashed rgb(48 51 72 / 0.7); border-radius: 12px; background: rgb(25 28 44 / 0.4); }
