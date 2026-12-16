@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="demo-build" content="demo-map-v4" />
+  <meta name="demo-build" content="demo-map-v4.1" />
   <title>Fluence Console · Agents</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232d68ff'/%3E%3Cpath d='M20.74 8H18.96V11.9C15.05 12.32 12 15.64 12 19.67C12 23.69 15.05 27.01 18.96 27.43V31.33H20.74V27.42C24.61 26.96 27.61 23.66 27.61 19.67C27.61 15.67 24.61 12.37 20.74 11.91V8Z' fill='white'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="pult-kit.css" />
@@ -1255,8 +1255,57 @@
       opacity: 1;
       transform: scale(1) translateY(0);
     }
+    .modal-overlay.open:has(.modal-box.is-confirm) {
+      background: var(--overlay-modal);
+    }
     .modal-box.wide { width: min(640px, 100%); }
     .modal-box.wide-lg { width: min(880px, 100%); }
+    .modal-box.is-confirm {
+      position: relative;
+      width: 440px;
+      max-width: 100%;
+      padding: 40px;
+      gap: 16px;
+      background: var(--surface-app);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1), 0 24px 64px rgb(0 0 0 / 0.55);
+      overflow-y: auto;
+    }
+    .modal-box.is-confirm .modal-head {
+      position: static;
+      padding: 0;
+      border-bottom: 0;
+      justify-content: center;
+    }
+    .modal-box.is-confirm #modalTitle {
+      width: min(350px, calc(100% - 48px));
+      margin: 0 auto;
+      text-align: center;
+      overflow-wrap: anywhere;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+    }
+    .modal-box.is-confirm .modal-body {
+      flex: 0 1 auto;
+      overflow: visible;
+      padding: 0;
+      gap: 16px;
+    }
+    .modal-box.is-confirm .modal-foot {
+      padding: 0;
+      border-top: 0;
+      background: transparent;
+      justify-content: center;
+      gap: 19px;
+      flex-wrap: nowrap;
+    }
+    .modal-box.is-confirm .modal-foot .btn-form {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 170px;
+      padding: 0 15px;
+    }
     .modal-head {
       position: relative;
       padding: 20px 52px 16px 22px;
@@ -1935,9 +1984,21 @@
       .row-rich .row-right { margin-left: auto; }
       .setup-row { flex-wrap: wrap; }
       .setup-status { max-width: 100%; order: 3; flex-basis: 100%; justify-content: flex-start; padding-left: 48px; text-align: left; }
-      .code-well-cmd { gap: 8px; }
-      .code-well-cmd code { overflow-x: auto; text-overflow: clip; scrollbar-width: none; flex: 1; min-width: 0; }
-      .code-well-cmd code::-webkit-scrollbar { display: none; }
+      .code-well-cmd { gap: 8px; padding: 8px 8px 8px 12px; }
+      .code-well-cmd code {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+        line-height: 1.45;
+        flex: 1;
+        min-width: 0;
+      }
+      .toasts {
+        right: 16px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+      }
       .seg-inline-cap, .seg-inline-topup, .seg-inline-2 { width: 100%; min-width: 0; }
       .row:has(.segmented) { flex-wrap: wrap; padding: 10px 0; }
       .seg-inline-3 { width: 174px; min-width: 174px; }
@@ -1963,6 +2024,12 @@
       .tab[aria-selected="true"]::after { bottom: 0; }
       .demo-dock { padding: 10px 12px; gap: 8px; }
       .spend-chart { gap: 3px; }
+    }
+    @media (max-width: 480px) {
+      .modal-overlay { padding: 16px; }
+      .modal-box.is-confirm { padding: 28px 20px; }
+      .modal-box.is-confirm .modal-foot { gap: 12px; }
+      .modal-box.is-confirm .modal-foot .btn-form { padding: 0 10px; font-size: 12px; }
     }
     @media (max-width: 360px) {
       .seg-inline-3 { width: 100%; min-width: 0; }
@@ -4421,33 +4488,19 @@
       openModal(
         'Turn off Fluence MCP?',
         `
-          <p class="t-body-sm muted">Fluence MCP wires a box-scoped key into your agents automatically. Without it, agents on this box lose:</p>
-          <div class="card rows" style="background:var(--surface-inset)">
-            <div class="row row-rich">
-              ${glyphBubble(DS.bolt)}
-              <div class="row-main">
-                <div class="t-body-md">Delegate to Cloud agents</div>
-                <div class="row-desc">Agents on this box won't be able to launch parallel Cloud agents on branches and PRs from chat.</div>
-              </div>
-            </div>
-            <div class="row row-rich">
-              ${bubble('fluence')}
-              <div class="row-main">
-                <div class="t-body-md">Provision VMs, GPUs &amp; storage</div>
-                <div class="row-desc">No 1-command access to spin up test VMs, GPU sandboxes, or inspect billing and logs.</div>
-              </div>
-            </div>
-            <div class="row row-rich">
-              ${glyphBubble(DS.key)}
-              <div class="row-main">
-                <div class="t-body-md">Automatic scoped key</div>
-                <div class="row-desc">Skips zero-config <code>X-API-KEY</code> wiring across Claude Code, Codex, and OpenCode.</div>
-              </div>
-            </div>
+          <p class="modal-desc">Fluence MCP wires a box-scoped key into your agents automatically.</p>
+          <div class="effects">
+            <span>Without it, agents on this box lose:</span>
+            <ul>
+              <li>Delegating parallel Cloud agents on branches and PRs</li>
+              <li>1-command access to VMs, GPUs, storage, billing, and logs</li>
+              <li>Automatic <code>X-API-KEY</code> wiring across Claude Code, Codex, and OpenCode</li>
+            </ul>
           </div>
         `,
-        `<button class="btn btn-pill btn-outline" type="button" id="btnTurnOffFluenceMcp">Turn off anyway</button>
-         <button class="btn btn-pill btn-primary" type="button" id="btnKeepFluenceMcp">Keep Fluence MCP on</button>`
+        `<button class="btn btn-form btn-action" type="button" id="btnTurnOffFluenceMcp">Turn off anyway</button>
+         <button class="btn btn-form btn-primary" type="button" id="btnKeepFluenceMcp">Keep Fluence MCP on</button>`,
+        'confirm'
       );
       requestAnimationFrame(() => {
         document.getElementById('btnKeepFluenceMcp')?.focus({ preventScroll: true });
@@ -6701,15 +6754,13 @@
                   return `
                     <div class="event" ${toneAttr} ${railAttr}>
                       <span class="event-dot" aria-hidden="true"></span>
-                      <div class="event-body">
-                        <span class="event-title">${esc(lbl)}</span>
-                        <span class="event-meta">${metaTxt}</span>
-                      </div>
+                      <span class="event-text">${esc(lbl)}</span>
+                      <span class="event-note">${metaTxt}</span>
                     </div>
                   `;
                 }).join('')}
               </div>
-              ${!done ? `<p class="t-helper muted">You can close this tab — your box keeps starting in the background.</p>` : ''}
+              ${!done ? `<p class="t-helper muted">Keep this tab open until the machine connects — secrets are sealed straight to its key.</p>` : ''}
             </div>
           `;
         }
@@ -6985,7 +7036,7 @@
               ['billing', 'Billing'],
               ['activity', 'Activity']
             ].map(([id, lbl]) => `
-              <button class="tab" role="tab" data-box-tab="${id}" aria-selected="${STATE.boxTab === id}" type="button" onclick="switchBoxTab('${id}')">${lbl}</button>
+              <button class="tab" role="tab" data-box-tab="${id}" aria-selected="${STATE.boxTab === id}" tabindex="${STATE.boxTab === id ? '0' : '-1'}" type="button" onclick="switchBoxTab('${id}')">${lbl}</button>
             `).join('')}
           </div>
 
@@ -7131,6 +7182,7 @@
         const on = btn.dataset.boxTab === STATE.boxTab;
         btn.classList.toggle('active', on);
         btn.setAttribute('aria-selected', String(on));
+        btn.setAttribute('tabindex', on ? '0' : '-1');
       });
       VALID_BOX_TABS.forEach(k => {
         const pane = document.getElementById(`bdTab_${k}`);
@@ -7552,7 +7604,10 @@
       const spanRange = Math.max(1, 500 - (b.diskGb + 1));
       const pct = Math.max(0, Math.min(100, Math.round(((check.value - (b.diskGb + 1)) / spanRange) * 100)));
       const rng = document.getElementById('rngDiskTargetGb');
-      if (rng) rng.value = String(check.value);
+      if (rng) {
+        rng.value = String(check.value);
+        rng.style.setProperty('--pct', `${pct}%`);
+      }
       const track = document.getElementById('trkDiskTargetGb');
       if (track) track.style.setProperty('--pct', `${pct}%`);
       document.querySelectorAll('[data-disk-preset]').forEach(btn => {
@@ -7683,7 +7738,7 @@
         const diskOpen = STATE.computeOpen === 'disk';
         const minAllowed = Math.min(500, b.diskGb + 1);
         const defaultTarget = Math.min(500, b.diskGb + 40);
-        const rawStr = STATE.diskExpandRaw !== undefined && STATE.diskExpandRaw !== '' ? String(STATE.diskExpandRaw) : String(STATE.diskExpandTargetGb || defaultTarget);
+        const rawStr = STATE.diskExpandRaw !== undefined ? String(STATE.diskExpandRaw) : String(STATE.diskExpandTargetGb || defaultTarget);
         const diskCheck = validateDiskExpandValue(b, diskOpen ? rawStr : String(defaultTarget));
         const targetGb = diskCheck.value;
         const addGb = Math.max(0, targetGb - b.diskGb);
@@ -7714,23 +7769,29 @@
             <div class="collapse ${shouldBeOpen ? 'open' : ''}" ${shouldBeOpen ? '' : 'inert'}>
               <div class="collapse-inner">
                 <div style="border-top:1px solid var(--divider-subtle);margin-top:16px;padding-top:16px;display:flex;flex-direction:column;gap:14px">
-                  <div class="slider">
-                    <button class="icon-btn icon-btn-muted" type="button" aria-label="Decrease target disk by 10 GB" onclick="stepDiskExpandTarget('${b.id}',-10)">${DS.i16Minus}</button>
-                    <div class="slider-track" id="trkDiskTargetGb" style="--pct:${sliderPct}%">
-                      <label class="sr-only" for="rngDiskTargetGb">Target disk size slider</label>
-                      <input id="rngDiskTargetGb" type="range" min="${minAllowed}" max="500" step="1" value="${targetGb}" oninput="handleDiskExpandInput('${b.id}',this.value,true)" />
+                  <div class="slider-head">
+                    <div class="value" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                      <label class="t-body-sm muted" for="inpDiskTargetGb">Target GB</label>
+                      <input id="inpDiskTargetGb" name="inpDiskTargetGb" type="number" step="1" aria-valuemin="${minAllowed}" aria-valuemax="500" class="input input-inset input-compact tabular" style="width:108px" value="${esc(diskOpen ? diskCheck.raw : String(targetGb))}" aria-invalid="${String(!diskCheck.valid)}" aria-describedby="diskExpandError" oninput="handleDiskExpandInput('${b.id}',this.value,false)" onchange="handleDiskExpandInput('${b.id}',this.value,false)" onblur="handleDiskExpandInput('${b.id}',this.value,false)" />
                     </div>
-                    <button class="icon-btn icon-btn-muted" type="button" aria-label="Increase target disk by 10 GB" onclick="stepDiskExpandTarget('${b.id}',10)">${DS.i16Plus}</button>
+                    <span class="vsep" aria-hidden="true"></span>
+                    <button class="icon-btn icon-btn-24 icon-btn-muted" type="button" aria-label="Decrease target disk by 10 GB" onclick="stepDiskExpandTarget('${b.id}',-10)">${DS.i16Minus}</button>
+                    <button class="icon-btn icon-btn-24 icon-btn-muted" type="button" aria-label="Increase target disk by 10 GB" onclick="stepDiskExpandTarget('${b.id}',10)">${DS.i16Plus}</button>
+                  </div>
+
+                  <div>
+                    <label class="sr-only" for="rngDiskTargetGb">Target disk size slider</label>
+                    <input id="rngDiskTargetGb" class="slider" type="range" min="${minAllowed}" max="500" step="1" value="${targetGb}" style="--pct:${sliderPct}%" oninput="handleDiskExpandInput('${b.id}',this.value,true)" />
+                    <div class="slider-range tabular" style="margin-top:6px">
+                      <span>${minAllowed} GB</span>
+                      <span>500 GB</span>
+                    </div>
                   </div>
 
                   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                     ${[40, 80, 120].filter(inc => b.diskGb + inc <= 500).map(inc => `
                       <button class="btn btn-pill btn-action tool-pill" type="button" data-disk-preset="${b.diskGb + inc}" aria-pressed="${diskCheck.valid && targetGb === b.diskGb + inc}" onclick="handleDiskExpandInput('${b.id}','${b.diskGb + inc}',true)">+${inc} GB (${b.diskGb + inc} GB)</button>
                     `).join('')}
-                    <div style="display:inline-flex;align-items:center;gap:8px;margin-left:auto">
-                      <label class="t-body-sm muted" for="inpDiskTargetGb">Target GB</label>
-                      <input id="inpDiskTargetGb" name="inpDiskTargetGb" type="number" min="${minAllowed}" max="500" step="1" class="input input-inset input-compact tabular" style="width:108px" value="${esc(diskOpen ? diskCheck.raw : String(targetGb))}" aria-invalid="${String(!diskCheck.valid)}" aria-describedby="diskExpandError" oninput="handleDiskExpandInput('${b.id}',this.value,false)" />
-                    </div>
                   </div>
 
                   <p class="field-helper is-danger" id="diskExpandError" role="alert" style="color:var(--status-danger)" ${diskCheck.valid ? 'hidden' : ''}>${diskCheck.valid ? '' : `Enter a size between ${b.diskGb + 1} GB and 500 GB.`}</p>
@@ -8073,10 +8134,8 @@
               return `
                 <div class="event" data-tone="${tone}" ${rail}>
                   <span class="event-dot" aria-hidden="true"></span>
-                  <div class="event-body">
-                    <span class="event-title">${esc(ev.text)}</span>
-                    <span class="event-meta">${esc(ev.time)}</span>
-                  </div>
+                  <span class="event-text">${esc(ev.text)}</span>
+                  <span class="event-note tabular">${esc(ev.time)}</span>
                 </div>
               `;
             }).join('')}
@@ -8233,22 +8292,25 @@
       openModal(
         'Delete box?',
         `
-          <div class="modal-target mono">${esc(b.name)}</div>
-          <ul class="effects">
-            <li>Permanently deletes this VM and its ${b.diskGb} GB NVMe volume.</li>
-            <li>Removes box-scoped credentials and stops all billing immediately.</li>
-            <li>Account secrets, skills, and integrations remain in your account.</li>
-          </ul>
+          <p class="modal-desc">Permanently remove <span class="mono" style="color:var(--foreground)">${esc(b.name)}</span> and stop billing immediately.</p>
+          <div class="effects">
+            <span>This will:</span>
+            <ul>
+              <li>Permanently delete this VM and its ${b.diskGb} GB NVMe volume</li>
+              <li>Remove box-scoped credentials and stop all billing</li>
+              <li>Keep account secrets, skills, and integrations in your account</li>
+            </ul>
+          </div>
           <div class="field">
-            <label class="field-label" for="inpConfirmDeleteBox">Type <span class="mono" style="color:var(--foreground)">${esc(b.name)}</span> to confirm</label>
+            <div class="modal-target">
+              <label class="modal-target-label muted" for="inpConfirmDeleteBox">Type <span class="mono" style="color:var(--foreground);text-transform:none">${esc(b.name)}</span> to confirm</label>
+            </div>
             <input id="inpConfirmDeleteBox" name="inpConfirmDeleteBox" class="confirm-input mono" autocomplete="off" spellcheck="false" placeholder="${esc(b.name)}" />
           </div>
         `,
-        `<span></span>
-         <div class="row-right">
-           <button class="btn btn-pill btn-ghost" type="button" onclick="closeModal()">Cancel</button>
-           <button class="btn btn-pill btn-danger" type="button" id="btnConfirmDeleteBoxTyped" disabled>Delete box</button>
-         </div>`
+        `<button class="btn btn-form btn-action" type="button" onclick="closeModal()">Cancel</button>
+         <button class="btn btn-form btn-danger" type="button" id="btnConfirmDeleteBoxTyped" disabled>Delete box</button>`,
+        'confirm'
       );
       const inp = document.getElementById('inpConfirmDeleteBox');
       const btn = document.getElementById('btnConfirmDeleteBoxTyped');
@@ -8713,8 +8775,8 @@
     function renderCaSubTabsHtml(activeTab = 'runs') {
       return `
         <div class="tabs" role="tablist" aria-label="Cloud agents navigation">
-          <button class="tab ${activeTab === 'runs' ? 'active' : ''}" role="tab" aria-selected="${activeTab === 'runs'}" type="button" onclick="go('runs')">Agents</button>
-          <button class="tab ${activeTab === 'presets' ? 'active' : ''}" role="tab" aria-selected="${activeTab === 'presets'}" type="button" onclick="go('presets')">Presets</button>
+          <button class="tab ${activeTab === 'runs' ? 'active' : ''}" role="tab" aria-selected="${activeTab === 'runs'}" tabindex="${activeTab === 'runs' ? '0' : '-1'}" type="button" onclick="go('runs')">Agents</button>
+          <button class="tab ${activeTab === 'presets' ? 'active' : ''}" role="tab" aria-selected="${activeTab === 'presets'}" tabindex="${activeTab === 'presets' ? '0' : '-1'}" type="button" onclick="go('presets')">Presets</button>
         </div>
       `;
     }
@@ -12102,9 +12164,9 @@
           </div>
 
           <div class="tabs" role="tablist" aria-label="Integration tabs">
-            <button class="tab ${tab === 'connected' ? 'active' : ''}" role="tab" aria-selected="${tab === 'connected'}" type="button" onclick="if(${connCnt}>0){STATE.mcpTab='connected';saveState();writeHash(true);renderView(false);}">Enabled ${connCnt}</button>
-            <button class="tab ${tab === 'catalog' ? 'active' : ''}" role="tab" aria-selected="${tab === 'catalog'}" type="button" onclick="STATE.mcpTab='catalog';saveState();writeHash(true);renderView(false)">Catalog</button>
-            <button class="tab ${tab === 'plugins' ? 'active' : ''}" role="tab" aria-selected="${tab === 'plugins'}" type="button" onclick="STATE.mcpTab='plugins';saveState();writeHash(true);renderView(false)">OpenCode plugins ${plugCnt}</button>
+            <button class="tab ${tab === 'connected' ? 'active' : ''}" role="tab" aria-selected="${tab === 'connected'}" ${connCnt === 0 ? 'disabled' : ''} tabindex="${tab === 'connected' ? '0' : '-1'}" type="button" onclick="if(${connCnt}>0){STATE.mcpTab='connected';saveState();writeHash(true);renderView(false);}">Enabled ${connCnt}</button>
+            <button class="tab ${tab === 'catalog' ? 'active' : ''}" role="tab" aria-selected="${tab === 'catalog'}" tabindex="${tab === 'catalog' ? '0' : '-1'}" type="button" onclick="STATE.mcpTab='catalog';saveState();writeHash(true);renderView(false)">Catalog</button>
+            <button class="tab ${tab === 'plugins' ? 'active' : ''}" role="tab" aria-selected="${tab === 'plugins'}" tabindex="${tab === 'plugins' ? '0' : '-1'}" type="button" onclick="STATE.mcpTab='plugins';saveState();writeHash(true);renderView(false)">OpenCode plugins ${plugCnt}</button>
           </div>
 
           ${tab === 'plugins' ? renderOpenCodePluginsCardHtml() : tab === 'connected' && connCnt > 0 ? `
@@ -12878,7 +12940,11 @@
       if (moshiCountdownTimer) { clearInterval(moshiCountdownTimer); moshiCountdownTimer = null; }
       const wasOpen = modalOverlay.classList.contains('open');
       if (!wasOpen) {
-        lastModalTrigger = document.activeElement;
+        const activeEl = document.activeElement;
+        const fromMenu = !activeEl || activeEl === document.body || popoverEl.contains(activeEl) || popoverEl.classList.contains('open');
+        const menuOrigin = lastPopoverTrigger || lastMenuTriggerEl;
+        lastModalTrigger = (fromMenu && menuOrigin) ? menuOrigin : activeEl;
+        lastMenuTriggerEl = null;
       }
       if (pendingModalHistoryCleanup) {
         pendingModalHistoryCleanup = false;
@@ -12893,7 +12959,9 @@
       const foot = document.getElementById('modalFoot');
       foot.innerHTML = footHtml;
       foot.style.display = footHtml ? 'flex' : 'none';
-      modalBox.className = wide === 'wide-lg' ? 'modal-box wide-lg' : (wide ? 'modal-box wide' : 'modal-box');
+      modalBox.className = wide === 'confirm'
+        ? 'modal-box is-confirm'
+        : (wide === 'wide-lg' ? 'modal-box wide-lg' : (wide ? 'modal-box wide' : 'modal-box'));
       modalOverlay.classList.add('open');
       requestAnimationFrame(() => {
         const focusable = modalBox.querySelector('.modal-body input:not([disabled]), .modal-body textarea:not([disabled]), .modal-body select:not([disabled]), .modal-body button:not([disabled]), .modal-foot .btn-primary:not([disabled]), .modal-foot .btn-danger:not([disabled]), #modalClose');
@@ -12924,7 +12992,7 @@
       }
       const target = lastModalTrigger;
       lastModalTrigger = null;
-      if (target && target !== document.body && document.contains(target) && typeof target.focus === 'function') {
+      if (target && target !== document.body && document.contains(target) && !popoverEl.contains(target) && target.offsetParent !== null && typeof target.focus === 'function') {
         target.focus({ preventScroll: true });
       } else {
         // Fallback when underlying view re-rendered while modal was open so focus NEVER drops onto <body>!
@@ -12938,12 +13006,10 @@
     function confirmAction({ title, message, confirmLabel = 'Confirm', danger = false, onConfirm }) {
       openModal(
         title,
-        `<p class="t-body-md muted">${esc(message)}</p>`,
-        `<span></span>
-         <div class="row-right">
-           <button class="btn btn-pill btn-ghost" type="button" onclick="closeModal()">Cancel</button>
-           <button class="btn btn-pill ${danger ? 'btn-danger' : 'btn-primary'}" type="button" id="btnConfirmModalGo">${esc(confirmLabel)}</button>
-         </div>`
+        `<p class="modal-desc">${esc(message)}</p>`,
+        `<button class="btn btn-form btn-action" type="button" onclick="closeModal()">Cancel</button>
+         <button class="btn btn-form ${danger ? 'btn-danger' : 'btn-primary'}" type="button" id="btnConfirmModalGo">${esc(confirmLabel)}</button>`,
+        'confirm'
       );
       document.getElementById('btnConfirmModalGo').onclick = () => {
         closeModal();
@@ -13919,12 +13985,14 @@
     // Popovers
     const popoverEl = document.getElementById('popover');
     let lastPopoverTrigger = null;
+    let lastMenuTriggerEl = null;
 
     function openPopover(anchor, html, alignLeft = false) {
       if (lastPopoverTrigger && lastPopoverTrigger !== anchor) {
         lastPopoverTrigger.setAttribute('aria-expanded', 'false');
       }
       lastPopoverTrigger = anchor;
+      lastMenuTriggerEl = anchor;
       anchor.setAttribute('aria-expanded', 'true');
       popoverEl.style.minWidth = alignLeft ? Math.max(265, Math.round(anchor.getBoundingClientRect().width)) + 'px' : '';
       popoverEl.style.transformOrigin = alignLeft ? 'top left' : 'top right';
@@ -13938,7 +14006,7 @@
       const openAbove = r.bottom + ph + 14 > window.innerHeight && r.top > ph + 14;
       popoverEl.style.top = (openAbove ? (r.top - ph - 6) : Math.min(window.innerHeight - ph - 12, r.bottom + 6)) + 'px';
       requestAnimationFrame(() => {
-        popoverEl.querySelector('.menu-item:not([disabled]), .pop-item:not([disabled])')?.focus({ preventScroll: true });
+        (popoverEl.querySelector('.menu-item[role="menuitemradio"][aria-checked="true"]:not([disabled])') || popoverEl.querySelector('.menu-item:not([disabled]), .pop-item:not([disabled])'))?.focus({ preventScroll: true });
       });
     }
 
@@ -13948,7 +14016,12 @@
       popoverEl.classList.remove('open');
       lastPopoverTrigger = null;
       if (restoreFocus && prev && document.contains(prev) && typeof prev.focus === 'function') {
+        lastMenuTriggerEl = null;
         prev.focus({ preventScroll: true });
+      } else {
+        queueMicrotask(() => {
+          if (!modalOverlay.classList.contains('open')) lastMenuTriggerEl = null;
+        });
       }
     }
 
@@ -14365,6 +14438,23 @@
         return;
       }
 
+      // Keyboard navigation inside open .menu popover (WAI-ARIA menu pattern)
+      if (popoverEl.classList.contains('open') && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+        const items = [...popoverEl.querySelectorAll('.menu-item:not([disabled]):not([aria-disabled="true"])')];
+        if (items.length) {
+          e.preventDefault();
+          const curIdx = items.indexOf(document.activeElement);
+          let nextIdx = 0;
+          if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = items.length - 1;
+          else if (e.key === 'ArrowDown') nextIdx = curIdx < 0 ? 0 : (curIdx + 1) % items.length;
+          else if (e.key === 'ArrowUp') nextIdx = curIdx < 0 ? items.length - 1 : (curIdx - 1 + items.length) % items.length;
+          items[nextIdx]?.focus({ preventScroll: true });
+          items[nextIdx]?.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+
       // Focus trap inside open modal dialog
       if (e.key === 'Tab' && modalOverlay.classList.contains('open')) {
         const focusables = [...modalBox.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
@@ -14377,6 +14467,33 @@
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
           first.focus();
+        }
+        return;
+      }
+
+      // Keyboard navigation inside .tabs (WAI-ARIA tablist with roving tabindex)
+      const tablist = e.target.closest?.('[role="tablist"]');
+      if (tablist && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+        const tabs = [...tablist.querySelectorAll('[role="tab"]:not([disabled]):not([aria-disabled="true"])')];
+        if (!tabs.length) return;
+        e.preventDefault();
+        const curTab = e.target.closest('[role="tab"]');
+        const idx = Math.max(0, tabs.indexOf(curTab));
+        const nextIdx = e.key === 'Home'
+          ? 0
+          : e.key === 'End'
+            ? tabs.length - 1
+            : (idx + (e.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
+        const listLabel = tablist.getAttribute('aria-label') || '';
+        const targetTab = tabs[nextIdx];
+        targetTab.click();
+        if (document.contains(targetTab)) {
+          targetTab.focus({ preventScroll: true });
+        } else if (listLabel) {
+          const liveList = [...document.querySelectorAll('[role="tablist"]')].find(el => el.getAttribute('aria-label') === listLabel);
+          const liveTabs = liveList ? [...liveList.querySelectorAll('[role="tab"]:not([disabled]):not([aria-disabled="true"])')] : [];
+          const liveActive = liveList?.querySelector('[role="tab"][aria-selected="true"]') || liveTabs[nextIdx];
+          liveActive?.focus({ preventScroll: true });
         }
         return;
       }
